@@ -1,0 +1,26 @@
+#pragma once
+
+#include <glm/glm.hpp>
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+class Polygon {
+public:
+    Polygon(std::vector<glm::vec3> exteriorPoints, glm::vec3 normal, std::size_t triangleCount);
+
+    const std::vector<glm::vec3>& exteriorPoints() const;
+    const glm::vec3& normal() const;
+    std::size_t triangleCount() const;
+    double area() const;
+    std::vector<Polygon> splitVoronoi(std::size_t regionCount) const;
+    std::uint64_t positionSeed() const;
+
+private:
+    std::vector<glm::vec3> exteriorPoints_;
+    glm::vec3 normal_;
+    std::size_t triangleCount_;
+    double area_;
+};
