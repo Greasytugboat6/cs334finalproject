@@ -3,21 +3,427 @@
 #include "obj.hpp"
 
 #include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #include <algorithm>
-#include <array>
+#include <charconv>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <iterator>
 #include <limits>
+#include <random>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
 namespace {
+
+std::string trim(const std::string& value)
+{
+    const std::size_t first = value.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) {
+        return {};
+    }
+    const std::size_t last = value.find_last_not_of(" \t\r\n");
+    return value.substr(first, last - first + 1);
+}
+
+std::string parseTomlString(const std::string& value,
+                            const std::string& context,
+                            const std::string& key)
+{
+    if (value.empty() || (value.front() != '"' && value.front() != '\'')) {
+        throw std::runtime_error(context + ": " + key + " must be a string");
+    }
+    if (value.front() == '"') {
+        std::istringstream parser(value);
+        std::string result;
+        parser >> std::quoted(result);
+        parser >> std::ws;
+        if (!parser || !parser.eof()) {
+            throw std::runtime_error(context + ": invalid " + key + " string");
+        }
+        return result;
+    }
+
+    const std::size_t closingQuote = value.find('\'', 1);
+    if (closingQuote == std::string::npos ||
+        !trim(value.substr(closingQuote + 1)).empty()) {
+        throw std::runtime_error(context + ": invalid " + key + " string");
+    }
+    return value.substr(1, closingQuote - 1);
+}
+
+RotationMode parseRotationMode(const std::string& value, const std::string& context)
+{
+    const std::string mode = parseTomlString(value, context, "rotation_mode");
+    if (mode == "individual") {
+        return RotationMode::Individual;
+    }
+    if (mode == "quarter_turn") {
+        return RotationMode::QuarterTurn;
+    }
+    if (mode == "layout") {
+        return RotationMode::Layout;
+    }
+    if (mode == "constant") {
+        return RotationMode::Constant;
+    }
+    throw std::runtime_error(
+        context + ": rotation_mode must be individual, quarter_turn, layout, or constant");
+}
+
+struct Config {
+    std::string baseModel;
+    float modelScale{1.0f};
+    std::size_t faceCount{};
+    double voronoiDensity{1.0};
+    LayoutConfig layout;
+};
+
+Config readConfig(const std::string& configPath)
+{
+    std::ifstream config(configPath);
+    if (!config) {
+        throw std::runtime_error("could not open configuration file: " + configPath);
+    }
+
+    Config result;
+    bool foundBaseModel = false;
+    bool foundModelScale = false;
+    bool foundFaceCount = false;
+    bool foundVoronoiDensity = false;
+    bool foundAttemptsPerArea = false;
+    bool foundMinFootprintSize = false;
+    bool foundMaxFootprintSize = false;
+    bool foundMinHeight = false;
+    bool foundMaxHeight = false;
+    bool foundRotationMode = false;
+    bool foundRotationDegrees = false;
+    struct ObjectFields {
+        bool path{};
+        bool weight{};
+        bool minScale{};
+        bool maxScale{};
+        bool rotationMode{};
+    };
+    std::vector<ObjectFields> objectFields;
+    std::string section;
+    std::string line;
+    std::size_t lineNumber = 0;
+    while (std::getline(config, line)) {
+        ++lineNumber;
+        char quote = '\0';
+        bool escaped = false;
+        std::size_t contentEnd = line.size();
+        for (std::size_t i = 0; i < line.size(); ++i) {
+            const char character = line[i];
+            if (quote != '\0') {
+                if (quote == '"' && character == '\\' && !escaped) {
+                    escaped = true;
+                    continue;
+                }
+                if (character == quote && !escaped) {
+                    quote = '\0';
+                }
+                escaped = false;
+            } else if (character == '"' || character == '\'') {
+                quote = character;
+            } else if (character == '#') {
+                contentEnd = i;
+                break;
+            }
+        }
+
+        const std::string content = trim(line.substr(0, contentEnd));
+        if (content.empty()) {
+            continue;
+        }
+        if (content.front() == '[') {
+            if (content == "[layout]") {
+                section = "layout";
+            } else if (content == "[[layout.objects]]") {
+                section = "layout.objects";
+                result.layout.objects.emplace_back();
+                objectFields.emplace_back();
+            } else {
+                section = "other";
+            }
+            continue;
+        }
+
+        const std::size_t assignment = content.find('=');
+        if (assignment == std::string::npos) {
+            continue;
+        }
+        const std::string key = trim(content.substr(0, assignment));
+        const std::string context = configPath + ":" + std::to_string(lineNumber);
+        const std::string value = trim(content.substr(assignment + 1));
+        if (section.empty() &&
+            (key == "base_model" || key == "face_count" ||
+             key == "voronoi_density" || key == "model_scale")) {
+            if (key == "base_model") {
+                if (foundBaseModel) {
+                    throw std::runtime_error(context + ": duplicate base_model attribute");
+                }
+                if (value.empty() || (value.front() != '"' && value.front() != '\'')) {
+                    throw std::runtime_error(context + ": base_model must be a TOML string");
+                }
+                if (value.front() == '"') {
+                    std::istringstream parser(value);
+                    parser >> std::quoted(result.baseModel);
+                    parser >> std::ws;
+                    if (!parser || !parser.eof()) {
+                        throw std::runtime_error(context + ": invalid base_model string");
+                    }
+                } else {
+                    const std::size_t closingQuote = value.find('\'', 1);
+                    if (closingQuote == std::string::npos ||
+                        !trim(value.substr(closingQuote + 1)).empty()) {
+                        throw std::runtime_error(context + ": invalid base_model string");
+                    }
+                    result.baseModel = value.substr(1, closingQuote - 1);
+                }
+                if (result.baseModel.empty()) {
+                    throw std::runtime_error(
+                        context + ": base_model filepath must not be empty");
+                }
+                foundBaseModel = true;
+            } else if (key == "model_scale") {
+                if (foundModelScale) {
+                    throw std::runtime_error(context + ": duplicate model_scale attribute");
+                }
+                double scale = 0.0;
+                std::istringstream parser(value);
+                parser >> scale;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": model_scale must be a positive number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(scale) || scale <= 0.0 ||
+                    scale > std::numeric_limits<float>::max()) {
+                    throw std::runtime_error(
+                        context + ": model_scale must be a positive finite number");
+                }
+                result.modelScale = static_cast<float>(scale);
+                foundModelScale = true;
+            } else if (key == "face_count") {
+                if (foundFaceCount) {
+                    throw std::runtime_error(context + ": duplicate face_count attribute");
+                }
+                const char* begin = value.data();
+                const char* end = begin + value.size();
+                const auto parsed = std::from_chars(begin, end, result.faceCount);
+                if (value.empty() || parsed.ec != std::errc{} || parsed.ptr != end) {
+                    throw std::runtime_error(
+                        context + ": face_count must be a non-negative integer");
+                }
+                foundFaceCount = true;
+            } else {
+                if (foundVoronoiDensity) {
+                    throw std::runtime_error(
+                        context + ": duplicate voronoi_density attribute");
+                }
+                std::istringstream parser(value);
+                parser >> result.voronoiDensity;
+                if (parser.fail()) {
+                    throw std::runtime_error(
+                        context + ": voronoi_density must be a positive finite number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(result.voronoiDensity) ||
+                    result.voronoiDensity <= 0.0) {
+                    throw std::runtime_error(
+                        context + ": voronoi_density must be a positive finite number");
+                }
+                foundVoronoiDensity = true;
+            }
+        } else if (section == "layout") {
+            const auto parseLayoutNumber = [&](double& destination, bool& found,
+                                               bool allowZero) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                std::istringstream parser(value);
+                parser >> destination;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": " + key + " must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(destination) ||
+                    (allowZero ? destination < 0.0 : destination <= 0.0)) {
+                    throw std::runtime_error(context + ": invalid value for " + key);
+                }
+                found = true;
+            };
+            if (key == "attempts_per_area") {
+                parseLayoutNumber(result.layout.attemptsPerArea,
+                                  foundAttemptsPerArea, true);
+            } else if (key == "min_footprint_size") {
+                parseLayoutNumber(result.layout.minFootprintSize,
+                                  foundMinFootprintSize, false);
+            } else if (key == "max_footprint_size") {
+                parseLayoutNumber(result.layout.maxFootprintSize,
+                                  foundMaxFootprintSize, false);
+            } else if (key == "min_height") {
+                parseLayoutNumber(result.layout.minHeight, foundMinHeight, false);
+            } else if (key == "max_height") {
+                parseLayoutNumber(result.layout.maxHeight, foundMaxHeight, false);
+            } else if (key == "rotation_mode") {
+                if (foundRotationMode) {
+                    throw std::runtime_error(context + ": duplicate rotation_mode attribute");
+                }
+                result.layout.rotationMode = parseRotationMode(value, context);
+                foundRotationMode = true;
+            } else if (key == "rotation_degrees") {
+                if (foundRotationDegrees) {
+                    throw std::runtime_error(context + ": duplicate rotation_degrees attribute");
+                }
+                double degrees = 0.0;
+                std::istringstream parser(value);
+                parser >> degrees;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": rotation_degrees must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(degrees) ||
+                    std::abs(degrees) > std::numeric_limits<float>::max()) {
+                    throw std::runtime_error(context + ": invalid rotation_degrees value");
+                }
+                foundRotationDegrees = true;
+                result.layout.constantRotationRadians =
+                    glm::radians(static_cast<float>(degrees));
+            }
+        } else if (section == "layout.objects") {
+            LayoutObjectConfig& object = result.layout.objects.back();
+            ObjectFields& fields = objectFields.back();
+            const auto parseObjectNumber = [&](double& destination, bool& found,
+                                               bool positive) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                std::istringstream parser(value);
+                parser >> destination;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": " + key + " must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(destination) ||
+                    (positive ? destination <= 0.0 : destination < 0.0)) {
+                    throw std::runtime_error(context + ": invalid value for " + key);
+                }
+                found = true;
+            };
+            if (key == "path") {
+                if (fields.path) {
+                    throw std::runtime_error(context + ": duplicate path attribute");
+                }
+                object.path = parseTomlString(value, context, "path");
+                if (object.path.empty()) {
+                    throw std::runtime_error(context + ": object path must not be empty");
+                }
+                fields.path = true;
+            } else if (key == "weight") {
+                parseObjectNumber(object.weight, fields.weight, true);
+            } else if (key == "min_scale") {
+                parseObjectNumber(object.minScale, fields.minScale, true);
+            } else if (key == "max_scale") {
+                parseObjectNumber(object.maxScale, fields.maxScale, true);
+            } else if (key == "rotation_mode") {
+                if (fields.rotationMode) {
+                    throw std::runtime_error(context + ": duplicate rotation_mode attribute");
+                }
+                object.rotationMode = parseRotationMode(value, context);
+                fields.rotationMode = true;
+            } else {
+                throw std::runtime_error(context + ": unknown layout object setting '" + key + "'");
+            }
+        } else if (section == "other" &&
+                   (key == "base_model" || key == "model_scale" ||
+                    key == "face_count" ||
+                    key == "voronoi_density" || key == "attempts_per_area" ||
+                    key == "min_footprint_size" || key == "max_footprint_size" ||
+                    key == "min_height" || key == "max_height" ||
+                    key == "rotation_mode" || key == "rotation_degrees")) {
+            throw std::runtime_error(context + ": " + key + " is in the wrong TOML section");
+        } else if (section == "layout.objects" &&
+                   (key == "base_model" || key == "model_scale" ||
+                    key == "face_count" || key == "voronoi_density" ||
+                    key == "attempts_per_area" || key == "min_footprint_size" ||
+                    key == "max_footprint_size" || key == "min_height" ||
+                    key == "max_height" || key == "rotation_degrees")) {
+            throw std::runtime_error(context + ": " + key + " is in the wrong TOML section");
+        }
+    }
+
+    if (!foundBaseModel) {
+        throw std::runtime_error(configPath + ": missing top-level base_model string");
+    }
+    if (!foundModelScale) {
+        throw std::runtime_error(configPath + ": missing top-level model_scale number");
+    }
+    if (!foundFaceCount) {
+        throw std::runtime_error(configPath + ": missing top-level face_count integer");
+    }
+    if (!foundVoronoiDensity) {
+        throw std::runtime_error(configPath + ": missing top-level voronoi_density number");
+    }
+    if (!foundAttemptsPerArea || !foundMinFootprintSize || !foundMaxFootprintSize ||
+        !foundMinHeight || !foundMaxHeight || !foundRotationMode) {
+        throw std::runtime_error(configPath +
+                                 ": [layout] must define attempts_per_area, "
+                                 "min_footprint_size, max_footprint_size, min_height, "
+                                 "max_height, and rotation_mode");
+    }
+    if (result.layout.minFootprintSize > result.layout.maxFootprintSize) {
+        throw std::runtime_error(configPath +
+                                 ": min_footprint_size cannot exceed max_footprint_size");
+    }
+    if (result.layout.minHeight > result.layout.maxHeight) {
+        throw std::runtime_error(configPath + ": min_height cannot exceed max_height");
+    }
+    if ((result.layout.rotationMode == RotationMode::Constant ||
+         result.layout.rotationMode == RotationMode::QuarterTurn) &&
+        !foundRotationDegrees) {
+        throw std::runtime_error(
+            configPath +
+            ": [layout] rotation_mode = \"constant\" or \"quarter_turn\" requires "
+            "rotation_degrees");
+    }
+    for (std::size_t i = 0; i < result.layout.objects.size(); ++i) {
+        const LayoutObjectConfig& object = result.layout.objects[i];
+        const ObjectFields& fields = objectFields[i];
+        if (!fields.path || !fields.weight || !fields.minScale ||
+            !fields.maxScale || !fields.rotationMode) {
+            throw std::runtime_error(configPath +
+                                     ": each [[layout.objects]] entry must define path, "
+                                     "weight, min_scale, max_scale, and rotation_mode");
+        }
+        if (object.minScale > object.maxScale) {
+            throw std::runtime_error(configPath +
+                                     ": object min_scale cannot exceed max_scale");
+        }
+        if (object.maxScale > std::numeric_limits<float>::max() * 0.5) {
+            throw std::runtime_error(configPath +
+                                     ": object max_scale is too large for model coordinates");
+        }
+        if ((object.rotationMode == RotationMode::Constant ||
+             object.rotationMode == RotationMode::QuarterTurn) &&
+            !foundRotationDegrees) {
+            throw std::runtime_error(
+                configPath +
+                ": object constant or quarter_turn rotation requires layout rotation_degrees");
+        }
+    }
+    return result;
+}
 
 struct Camera {
     glm::vec3 position{2.8f, 2.1f, 3.8f};
@@ -66,10 +472,6 @@ struct Camera {
     }
 };
 
-struct Mat4 {
-    std::array<float, 16> values{};
-};
-
 struct RenderVertex {
     glm::vec3 position;
     glm::vec3 normal;
@@ -79,6 +481,7 @@ struct RenderVertex {
 struct SplitMesh {
     std::vector<RenderVertex> vertices;
     std::vector<std::uint32_t> indices;
+    std::size_t objectPlacementCount{};
 };
 
 std::vector<std::size_t> allocateRegionCounts(const std::vector<Polygon>& polygons,
@@ -134,6 +537,19 @@ std::vector<std::size_t> allocateRegionCounts(const std::vector<Polygon>& polygo
         ++counts[remainders[i].index];
     }
     return counts;
+}
+
+std::size_t scaleRegionBudget(std::size_t baseRegionCount,
+                              double density,
+                              std::size_t polygonCount)
+{
+    const long double scaledCount = std::round(
+        static_cast<long double>(baseRegionCount) * density);
+    if (!std::isfinite(scaledCount) ||
+        scaledCount >= static_cast<long double>(std::numeric_limits<std::size_t>::max())) {
+        throw std::runtime_error("voronoi_density produces too many regions");
+    }
+    return std::max(static_cast<std::size_t>(scaledCount), polygonCount);
 }
 
 glm::vec3 polygonColor(std::size_t index)
@@ -216,119 +632,128 @@ SplitMesh buildSplitMesh(const std::vector<Polygon>& regions)
     return mesh;
 }
 
-SplitMesh buildLayoutMesh(const std::vector<Polygon>& regions)
+glm::vec3 layoutBasisU(const glm::vec3& normal)
+{
+    const glm::vec3 axes[] = {
+        {1.0f, 0.0f, 0.0f},
+        {0.0f, 1.0f, 0.0f},
+        {0.0f, 0.0f, 1.0f}
+    };
+    const glm::vec3 referenceAxis = *std::min_element(
+        std::begin(axes), std::end(axes),
+        [&](const glm::vec3& a, const glm::vec3& b) {
+            return std::abs(glm::dot(normal, a)) < std::abs(glm::dot(normal, b));
+        });
+    const glm::vec3 basis = referenceAxis - normal * glm::dot(referenceAxis, normal);
+    if (glm::length(basis) <= std::numeric_limits<float>::epsilon()) {
+        throw std::runtime_error("could not construct layout orientation basis");
+    }
+    return glm::normalize(basis);
+}
+
+SplitMesh buildLayoutMesh(const std::vector<Polygon>& polygons,
+                          const std::vector<Polygon>& regions,
+                          const std::vector<std::size_t>& regionCounts,
+                          std::size_t faceCount,
+                          const LayoutConfig& config,
+                          const std::vector<LayoutObjectModel>& objectModels)
 {
     SplitMesh mesh;
-    for (const Polygon& region : regions) {
-        const auto& boundary = region.exteriorPoints();
-        if (boundary.size() < 3) {
-            continue;
-        }
+    std::size_t firstRegion = 0;
+    std::uniform_real_distribution<float> rotationDistribution(
+        0.0f, 2.0f * 3.14159265358979323846f);
+    for (std::size_t faceIndex = 0; faceIndex < faceCount; ++faceIndex) {
+        const Polygon& polygon = polygons[faceIndex];
+        const glm::vec3 polygonNormal = glm::normalize(polygon.normal());
+        const glm::vec3 referenceBasisU = layoutBasisU(polygonNormal);
+        std::mt19937_64 rotationGenerator(polygon.positionSeed());
+        const float objectLayoutRotation = rotationDistribution(rotationGenerator);
+        const float layoutRotation = config.rotationMode == RotationMode::Layout
+            ? objectLayoutRotation : config.constantRotationRadians;
 
-        glm::vec3 origin{};
-        for (const glm::vec3& point : boundary) {
-            origin += point;
-        }
-        origin /= static_cast<float>(boundary.size());
-
-        const glm::vec3 normal = glm::normalize(region.normal());
-        glm::vec3 basisU{};
-        for (std::size_t i = 0; i < boundary.size(); ++i) {
-            basisU = boundary[(i + 1) % boundary.size()] - boundary[i];
-            basisU -= normal * glm::dot(basisU, normal);
-            if (glm::length(basisU) > std::numeric_limits<float>::epsilon()) {
-                basisU = glm::normalize(basisU);
-                break;
+        for (std::size_t regionIndex = firstRegion;
+             regionIndex < firstRegion + regionCounts[faceIndex];
+             ++regionIndex) {
+            const Polygon& region = regions[regionIndex];
+            const auto& boundary = region.exteriorPoints();
+            if (boundary.size() < 3) {
+                continue;
             }
-        }
-        if (glm::length(basisU) <= std::numeric_limits<float>::epsilon()) {
-            continue;
-        }
-        const glm::vec3 basisV = glm::normalize(glm::cross(normal, basisU));
 
-        const Layout layout(region);
-        for (const Layout::Placement& placement : layout.placements()) {
-            const glm::vec3& offset = std::get<0>(placement);
-            const float rotation = std::get<1>(placement);
-            const Obj& object = std::get<2>(placement);
-            const float cosine = std::cos(rotation);
-            const float sine = std::sin(rotation);
-            const glm::vec3 center = origin + offset;
-            const std::uint32_t firstVertex =
-                static_cast<std::uint32_t>(mesh.vertices.size());
+            glm::vec3 origin{};
+            for (const glm::vec3& point : boundary) {
+                origin += point;
+            }
+            origin /= static_cast<float>(boundary.size());
 
-            if (object.vertices().size() >
-                std::numeric_limits<std::uint32_t>::max() - mesh.vertices.size()) {
-                throw std::runtime_error("Layout mesh has too many vertices");
-            }
-            for (const Obj::Vertex& vertex : object.vertices()) {
-                const glm::vec3 localPosition{vertex.position[0], vertex.position[1],
-                                              vertex.position[2]};
-                const glm::vec3 localNormal{vertex.normal[0], vertex.normal[1],
-                                            vertex.normal[2]};
-                const float x = localPosition.x * cosine - localPosition.z * sine;
-                const float z = localPosition.x * sine + localPosition.z * cosine;
-                const glm::vec3 worldPosition = center +
-                    basisU * x + basisV * z + normal * localPosition.y;
-                const glm::vec3 worldNormal = glm::normalize(
-                    basisU * (localNormal.x * cosine - localNormal.z * sine) +
-                    basisV * (localNormal.x * sine + localNormal.z * cosine) +
-                    normal * localNormal.y);
-                mesh.vertices.push_back({worldPosition, worldNormal,
-                                         glm::vec3{0.72f, 0.48f, 0.28f}});
-            }
-            for (const Obj::Triangle& triangle : object.triangles()) {
-                for (std::uint32_t index : triangle) {
-                    if (index > std::numeric_limits<std::uint32_t>::max() - firstVertex) {
-                        throw std::runtime_error("Layout mesh has too many indices");
+            const glm::vec3 normal = glm::normalize(region.normal());
+            const glm::vec3 basisU = glm::normalize(
+                referenceBasisU - normal * glm::dot(referenceBasisU, normal));
+            const glm::vec3 basisV = glm::normalize(glm::cross(normal, basisU));
+
+            const Layout layout(region, config, referenceBasisU, layoutRotation,
+                                objectLayoutRotation, objectModels);
+            mesh.objectPlacementCount += layout.objectPlacementCount();
+            for (const Layout::Placement& placement : layout.placements()) {
+                const glm::vec3& offset = std::get<0>(placement);
+                const float rotation = std::get<1>(placement);
+                const Layout::PlacementObject& placementObject = std::get<2>(placement);
+                const Obj* object = nullptr;
+                double objectScale = 1.0;
+                float objectMinimumY = 0.0f;
+                if (const Obj* generatedObject = std::get_if<Obj>(&placementObject)) {
+                    object = generatedObject;
+                } else {
+                    const Layout::ObjectInstance& instance =
+                        std::get<Layout::ObjectInstance>(placementObject);
+                    object = instance.model;
+                    objectScale = instance.scale;
+                    objectMinimumY = instance.minimumY;
+                }
+                const glm::mat3 rotationMatrix =
+                    glm::mat3(glm::rotate(glm::mat4{1.0f}, -rotation,
+                                          glm::vec3{0.0f, 1.0f, 0.0f}));
+                const glm::vec3 center = origin + offset;
+                const std::uint32_t firstVertex =
+                    static_cast<std::uint32_t>(mesh.vertices.size());
+
+                if (object->vertices().size() >
+                    std::numeric_limits<std::uint32_t>::max() - mesh.vertices.size()) {
+                    throw std::runtime_error("Layout mesh has too many vertices");
+                }
+                for (const Obj::Vertex& vertex : object->vertices()) {
+                    const glm::vec3 localPosition{
+                        static_cast<float>(vertex.position[0] * objectScale),
+                        static_cast<float>((vertex.position[1] - objectMinimumY) *
+                                           objectScale),
+                        static_cast<float>(vertex.position[2] * objectScale)
+                    };
+                    const glm::vec3 localNormal{vertex.normal[0], vertex.normal[1],
+                                                vertex.normal[2]};
+                    const glm::vec3 rotatedPosition = rotationMatrix * localPosition;
+                    const glm::vec3 rotatedNormal = rotationMatrix * localNormal;
+                    const glm::vec3 worldPosition = center +
+                        basisU * rotatedPosition.x + basisV * rotatedPosition.z +
+                        normal * rotatedPosition.y;
+                    const glm::vec3 worldNormal = glm::normalize(
+                        basisU * rotatedNormal.x + basisV * rotatedNormal.z +
+                        normal * rotatedNormal.y);
+                    mesh.vertices.push_back({worldPosition, worldNormal,
+                                             glm::vec3{0.72f, 0.48f, 0.28f}});
+                }
+                for (const Obj::Triangle& triangle : object->triangles()) {
+                    for (std::uint32_t index : triangle) {
+                        if (index > std::numeric_limits<std::uint32_t>::max() - firstVertex) {
+                            throw std::runtime_error("Layout mesh has too many indices");
+                        }
+                        mesh.indices.push_back(firstVertex + index);
                     }
-                    mesh.indices.push_back(firstVertex + index);
                 }
             }
         }
+        firstRegion += regionCounts[faceIndex];
     }
     return mesh;
-}
-
-Mat4 identity()
-{
-    Mat4 result;
-    result.values[0] = result.values[5] = result.values[10] = result.values[15] = 1.0f;
-    return result;
-}
-
-Mat4 perspective(float fovRadians, float aspect, float nearPlane, float farPlane)
-{
-    Mat4 result;
-    const float f = 1.0f / std::tan(fovRadians * 0.5f);
-    result.values[0] = f / aspect;
-    result.values[5] = f;
-    result.values[10] = (farPlane + nearPlane) / (nearPlane - farPlane);
-    result.values[11] = -1.0f;
-    result.values[14] = (2.0f * farPlane * nearPlane) / (nearPlane - farPlane);
-    return result;
-}
-
-Mat4 lookAt(glm::vec3 eye, glm::vec3 target, glm::vec3 up)
-{
-    const glm::vec3 forward = glm::normalize(target - eye);
-    const glm::vec3 right = glm::normalize(glm::cross(forward, up));
-    const glm::vec3 cameraUp = glm::cross(right, forward);
-
-    Mat4 result = identity();
-    result.values[0] = right.x;
-    result.values[4] = right.y;
-    result.values[8] = right.z;
-    result.values[1] = cameraUp.x;
-    result.values[5] = cameraUp.y;
-    result.values[9] = cameraUp.z;
-    result.values[2] = -forward.x;
-    result.values[6] = -forward.y;
-    result.values[10] = -forward.z;
-    result.values[12] = -glm::dot(right, eye);
-    result.values[13] = -glm::dot(cameraUp, eye);
-    result.values[14] = glm::dot(forward, eye);
-    return result;
 }
 
 GLuint compileShader(GLenum type, const char* source)
@@ -395,21 +820,45 @@ void framebufferSizeCallback(GLFWwindow*, int width, int height)
 int main(int argc, char** argv)
 {
     try {
-        if (argc > 2) {
-            std::cerr << "Usage: " << argv[0] << " [model.obj]\n";
+        if (argc != 2) {
+            std::cerr << "Usage: " << argv[0] << " <config.toml>\n";
             return 2;
         }
-        const std::string objPath = argc == 2 ? argv[1] : "assets/cube.obj";
-        const Obj obj(objPath);
+        const Config config = readConfig(argv[1]);
+        const std::filesystem::path configPath(argv[1]);
+        const std::filesystem::path configuredModelPath(config.baseModel);
+        const std::filesystem::path objPath = configuredModelPath.is_absolute()
+            ? configuredModelPath
+            : configPath.parent_path() / configuredModelPath;
+        const std::string modelPath = objPath.lexically_normal().string();
+        const Obj obj(modelPath, config.modelScale);
+        std::vector<LayoutObjectModel> layoutObjectModels;
+        layoutObjectModels.reserve(config.layout.objects.size());
+        for (const LayoutObjectConfig& objectConfig : config.layout.objects) {
+            const std::filesystem::path objectPath(objectConfig.path);
+            const std::filesystem::path resolvedObjectPath = objectPath.is_absolute()
+                ? objectPath
+                : configPath.parent_path() / objectPath;
+            layoutObjectModels.emplace_back(resolvedObjectPath.lexically_normal().string());
+        }
         const std::vector<Polygon> polygons = obj.polygons();
+        if (config.faceCount > polygons.size()) {
+            throw std::runtime_error("face_count (" + std::to_string(config.faceCount) +
+                                     ") exceeds the model polygon count (" +
+                                     std::to_string(polygons.size()) + ")");
+        }
         const auto& vertices = obj.vertices();
         const auto& triangles = obj.triangles();
+        const std::size_t regionBudget =
+            scaleRegionBudget(triangles.size(), config.voronoiDensity, polygons.size());
         const std::vector<std::size_t> regionCounts =
-            allocateRegionCounts(polygons, triangles.size());
+            allocateRegionCounts(polygons, regionBudget);
         const std::vector<Polygon> regions = buildVoronoiRegions(polygons, regionCounts);
         const SplitMesh splitMesh = buildSplitMesh(regions);
-        const SplitMesh layoutMesh = buildLayoutMesh(regions);
-        std::cout << "Detected " << polygons.size() << " polygons in " << objPath << ":\n";
+        const SplitMesh layoutMesh =
+            buildLayoutMesh(polygons, regions, regionCounts,
+                            config.faceCount, config.layout, layoutObjectModels);
+        std::cout << "Detected " << polygons.size() << " polygons in " << modelPath << ":\n";
         for (std::size_t i = 0; i < polygons.size(); ++i) {
             const Polygon& polygon = polygons[i];
             std::cout << "Polygon " << i << " (normal "
@@ -523,7 +972,7 @@ int main(int argc, char** argv)
         const GLint lightLocation = gl.GetUniformLocation(program, "uLightDirection");
         const GLint cameraLocation = gl.GetUniformLocation(program, "uViewPosition");
         const GLint polygonColorsLocation = gl.GetUniformLocation(program, "uUsePolygonColors");
-        const Mat4 model = identity();
+        const glm::mat4 model{1.0f};
         Camera camera;
         int framebufferWidth = 1000;
         int framebufferHeight = 720;
@@ -535,10 +984,11 @@ int main(int argc, char** argv)
         bool layoutsEnabled = true;
         bool lKeyWasPressed = false;
 
-        std::cout << "Loaded " << triangles.size() << " triangles from " << objPath
+        std::cout << "Loaded " << triangles.size() << " triangles from " << modelPath
                   << " and generated " << splitMesh.indices.size() / 3
-                  << " Voronoi triangles and " << layoutMesh.vertices.size()
-                  << " layout vertices. WASD move, Space/Shift rise/descend, arrows look, "
+                  << " Voronoi triangles, " << layoutMesh.vertices.size()
+                  << " layout vertices, and " << layoutMesh.objectPlacementCount
+                  << " configured OBJ placements. WASD move, Space/Shift rise/descend, arrows look, "
                      "V toggles colored Voronoi view, L toggles region layouts, Escape quits.\n";
         while (glfwWindowShouldClose(window) == GLFW_FALSE) {
             if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
@@ -568,16 +1018,18 @@ int main(int argc, char** argv)
             gl.Clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             gl.UseProgram(program);
             glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
-            const Mat4 projection = perspective(
-                45.0f * 3.1415926535f / 180.0f,
+            const glm::mat4 projection = glm::perspective(
+                glm::radians(45.0f),
                 static_cast<float>(std::max(framebufferWidth, 1)) /
                     static_cast<float>(std::max(framebufferHeight, 1)),
                 0.1f, 100.0f);
-            const Mat4 view = lookAt(camera.position, camera.position + camera.forward(),
-                                         {0.0f, 1.0f, 0.0f});
-            gl.UniformMatrix4fv(modelLocation, 1, GL_FALSE, model.values.data());
-            gl.UniformMatrix4fv(viewLocation, 1, GL_FALSE, view.values.data());
-            gl.UniformMatrix4fv(projectionLocation, 1, GL_FALSE, projection.values.data());
+            const glm::mat4 view = glm::lookAt(camera.position,
+                                               camera.position + camera.forward(),
+                                               glm::vec3{0.0f, 1.0f, 0.0f});
+            gl.UniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(model));
+            gl.UniformMatrix4fv(viewLocation, 1, GL_FALSE, glm::value_ptr(view));
+            gl.UniformMatrix4fv(projectionLocation, 1, GL_FALSE,
+                                glm::value_ptr(projection));
             gl.Uniform3f(lightLocation, -0.5f, -1.0f, -0.4f);
             gl.Uniform3f(cameraLocation, camera.position.x, camera.position.y,
                          camera.position.z);

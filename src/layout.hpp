@@ -5,15 +5,69 @@
 #include <glm/glm.hpp>
 
 #include <tuple>
+#include <string>
+#include <variant>
 #include <vector>
+
+enum class RotationMode {
+    Individual,
+    QuarterTurn,
+    Layout,
+    Constant
+};
+
+struct LayoutObjectModel {
+    explicit LayoutObjectModel(const std::string& path);
+    LayoutObjectModel(const LayoutObjectModel&) = delete;
+    LayoutObjectModel& operator=(const LayoutObjectModel&) = delete;
+    LayoutObjectModel(LayoutObjectModel&&) = default;
+    LayoutObjectModel& operator=(LayoutObjectModel&&) = default;
+
+    Obj model;
+    glm::vec3 minimum;
+    glm::vec3 maximum;
+};
+
+struct LayoutObjectConfig {
+    std::string path;
+    double weight{1.0};
+    double minScale{0.1};
+    double maxScale{0.2};
+    RotationMode rotationMode{RotationMode::Individual};
+};
+
+struct LayoutConfig {
+    double attemptsPerArea{25.0};
+    double minFootprintSize{0.02};
+    double maxFootprintSize{0.6};
+    double minHeight{0.02};
+    double maxHeight{0.56};
+    RotationMode rotationMode{RotationMode::Individual};
+    float constantRotationRadians{};
+    std::vector<LayoutObjectConfig> objects;
+};
 
 class Layout {
 public:
-    using Placement = std::tuple<glm::vec3, float, Obj>;
-    explicit Layout(const Polygon& polygon);
+    struct ObjectInstance {
+        const Obj* model;
+        double scale;
+        float minimumY;
+    };
+
+    using PlacementObject = std::variant<Obj, ObjectInstance>;
+    using Placement = std::tuple<glm::vec3, float, PlacementObject>;
+    Layout(const Polygon& polygon,
+           const LayoutConfig& config,
+           const glm::vec3& basisU,
+           float layoutRotation,
+           float objectLayoutRotation,
+           const std::vector<LayoutObjectModel>& objectModels);
 
     const std::vector<Placement>& placements() const;
+    std::size_t objectPlacementCount() const;
 
 private:
     std::vector<Placement> placements_;
+    std::size_t objectPlacementCount_{};
 };

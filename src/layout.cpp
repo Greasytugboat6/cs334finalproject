@@ -4,6 +4,7 @@
 #include <cmath>
 #include <limits>
 #include <random>
+#include <stdexcept>
 
 namespace {
 
@@ -43,11 +44,87 @@ bool segmentsIntersect(const glm::dvec2& a,
 }
 
 bool rectanglesOverlap(const glm::dvec2& aCenter, double aWidth, double aDepth,
-                       const glm::dvec2& bCenter, double bWidth, double bDepth)
+                       double aRotation, const glm::dvec2& bCenter,
+                       double bWidth, double bDepth, double bRotation)
 {
     constexpr double epsilon = 1.0e-8;
-    return std::abs(aCenter.x - bCenter.x) < (aWidth + bWidth) * 0.5 - epsilon &&
-           std::abs(aCenter.y - bCenter.y) < (aDepth + bDepth) * 0.5 - epsilon;
+    const glm::dvec2 axes[] = {
+        {std::cos(aRotation), std::sin(aRotation)},
+        {-std::sin(aRotation), std::cos(aRotation)},
+        {std::cos(bRotation), std::sin(bRotation)},
+        {-std::sin(bRotation), std::cos(bRotation)}
+    };
+    const glm::dvec2 centerDifference = bCenter - aCenter;
+    for (const glm::dvec2& axis : axes) {
+        const double aRadius = aWidth * 0.5 *
+                                   std::abs(glm::dot(axis, axes[0])) +
+                               aDepth * 0.5 *
+                                   std::abs(glm::dot(axis, axes[1]));
+        const double bRadius = bWidth * 0.5 *
+                                   std::abs(glm::dot(axis, axes[2])) +
+                               bDepth * 0.5 *
+                                   std::abs(glm::dot(axis, axes[3]));
+        if (std::abs(glm::dot(centerDifference, axis)) >=
+            aRadius + bRadius - epsilon) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool fitsPolygon(const glm::dvec2& center,
+                 double width,
+                 double depth,
+                 double rotation,
+                 const std::vector<glm::dvec2>& polygon)
+{
+    const double cosine = std::cos(rotation);
+    const double sine = std::sin(rotation);
+    const auto rotateCorner = [&](const glm::dvec2& corner) {
+        return center + glm::dvec2{corner.x * cosine - corner.y * sine,
+                                   corner.x * sine + corner.y * cosine};
+    };
+    const glm::dvec2 corners[] = {
+        rotateCorner({-width * 0.5, -depth * 0.5}),
+        rotateCorner({width * 0.5, -depth * 0.5}),
+        rotateCorner({width * 0.5, depth * 0.5}),
+        rotateCorner({-width * 0.5, depth * 0.5})
+    };
+
+    const bool allCornersInside = std::all_of(
+        std::begin(corners), std::end(corners),
+        [&](const glm::dvec2& corner) { return pointInPolygon(corner, polygon); });
+    if (!allCornersInside) {
+        return false;
+    }
+
+    for (std::size_t i = 0; i < 4; ++i) {
+        for (std::size_t j = 0; j < polygon.size(); ++j) {
+            if (segmentsIntersect(corners[i], corners[(i + 1) % 4],
+                                  polygon[j], polygon[(j + 1) % polygon.size()])) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool overlapsPlaced(const glm::dvec2& center,
+                    double width,
+                    double depth,
+                    double rotation,
+                    const std::vector<glm::dvec2>& placedCenters,
+                    const std::vector<glm::dvec2>& placedDimensions,
+                    const std::vector<double>& placedRotations)
+{
+    for (std::size_t i = 0; i < placedCenters.size(); ++i) {
+        if (rectanglesOverlap(center, width, depth, rotation, placedCenters[i],
+                              placedDimensions[i].x, placedDimensions[i].y,
+                              placedRotations[i])) {
+            return true;
+        }
+    }
+    return false;
 }
 
 Obj makePrism(double width, double depth, double height)
@@ -79,7 +156,25 @@ Obj makePrism(double width, double depth, double height)
 
 } // namespace
 
-Layout::Layout(const Polygon& polygon)
+LayoutObjectModel::LayoutObjectModel(const std::string& path)
+    : model(path),
+      minimum(std::numeric_limits<float>::max()),
+      maximum(-std::numeric_limits<float>::max())
+{
+    for (const Obj::Vertex& vertex : model.vertices()) {
+        const glm::vec3 position{vertex.position[0], vertex.position[1],
+                                 vertex.position[2]};
+        minimum = glm::min(minimum, position);
+        maximum = glm::max(maximum, position);
+    }
+}
+
+Layout::Layout(const Polygon& polygon,
+               const LayoutConfig& config,
+               const glm::vec3& layoutBasisU,
+               float layoutRotation,
+               float objectLayoutRotation,
+               const std::vector<LayoutObjectModel>& objectModels)
 {
     const auto& exterior = polygon.exteriorPoints();
     if (exterior.size() < 3) {
@@ -98,18 +193,11 @@ Layout::Layout(const Polygon& polygon)
         return;
     }
 
-    glm::vec3 basisU{};
-    for (std::size_t i = 0; i < exterior.size(); ++i) {
-        basisU = exterior[(i + 1) % exterior.size()] - exterior[i];
-        basisU -= normal * glm::dot(basisU, normal);
-        if (glm::length(basisU) > std::numeric_limits<float>::epsilon()) {
-            basisU = glm::normalize(basisU);
-            break;
-        }
-    }
+    glm::vec3 basisU = layoutBasisU - normal * glm::dot(layoutBasisU, normal);
     if (glm::length(basisU) <= std::numeric_limits<float>::epsilon()) {
         return;
     }
+    basisU = glm::normalize(basisU);
     const glm::vec3 basisV = glm::normalize(glm::cross(normal, basisU));
 
     std::vector<glm::dvec2> localPolygon;
@@ -141,83 +229,147 @@ Layout::Layout(const Polygon& polygon)
     std::uniform_real_distribution<double> uDistribution(minU, maxU);
     std::uniform_real_distribution<double> vDistribution(minV, maxV);
     std::uniform_real_distribution<double> aspectDistribution(0.65, 1.55);
+    std::uniform_real_distribution<float> rotationDistribution(
+        0.0f, 2.0f * 3.14159265358979323846f);
 
     std::vector<glm::dvec2> placedCenters;
     std::vector<glm::dvec2> placedDimensions;
+    std::vector<double> placedRotations;
     constexpr std::size_t desiredCount = 32;
-
+    const double area = std::abs(polygon.area());
+    const double attemptsPerStep = std::ceil(area * config.attemptsPerArea);
+    if (!std::isfinite(attemptsPerStep) ||
+        attemptsPerStep >= static_cast<double>(std::numeric_limits<std::size_t>::max())) {
+        throw std::runtime_error("layout attempt count is too large");
+    }
+    const std::size_t attemptCount = static_cast<std::size_t>(attemptsPerStep);
     for (int sizeStep = 0; sizeStep < 5 && placements_.size() < desiredCount; ++sizeStep) {
         const double sizeFactor = 1.0 - sizeStep * 0.16;
-        const double maxWidth = spanU * 0.30 * sizeFactor;
-        const double maxDepth = spanV * 0.30 * sizeFactor;
-        const double maxHeight = std::sqrt(std::abs(polygon.area())) * 0.28 * sizeFactor;
-        if (maxWidth <= 0.01 || maxDepth <= 0.01 || maxHeight <= 0.01) {
+        const double maxWidth = std::min(config.maxFootprintSize,
+                                         spanU * 0.30 * sizeFactor);
+        const double maxDepth = std::min(config.maxFootprintSize,
+                                         spanV * 0.30 * sizeFactor);
+        const double maxHeight = std::min(config.maxHeight,
+                                          std::sqrt(area) * 0.28 * sizeFactor);
+        if (maxWidth < config.minFootprintSize ||
+            maxDepth < config.minFootprintSize ||
+            maxHeight < config.minHeight) {
             break;
         }
 
         for (std::size_t attempt = 0;
-             attempt < 100 && placements_.size() < desiredCount;
+             attempt < attemptCount && placements_.size() < desiredCount;
              ++attempt) {
             const double aspect = aspectDistribution(generator);
-            const double width = std::max(0.02, maxWidth *
-                std::uniform_real_distribution<double>(0.65, 1.0)(generator));
-            const double depth = std::max(0.02,
-                std::min(maxDepth, width / aspect));
-            const double height = maxHeight *
-                std::uniform_real_distribution<double>(0.55, 1.0)(generator);
+            const double width = std::uniform_real_distribution<double>(
+                config.minFootprintSize, maxWidth)(generator);
+            const double depth = std::clamp(width / aspect,
+                                            config.minFootprintSize, maxDepth);
+            const double height = std::uniform_real_distribution<double>(
+                config.minHeight, maxHeight)(generator);
+            float rotation = layoutRotation;
+            if (config.rotationMode == RotationMode::Individual) {
+                rotation = rotationDistribution(generator);
+            } else if (config.rotationMode == RotationMode::QuarterTurn) {
+                const int quarterTurns =
+                    std::uniform_int_distribution<int>(0, 3)(generator);
+                rotation = config.constantRotationRadians +
+                    glm::radians(90.0f * static_cast<float>(quarterTurns));
+            }
 
             const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
-            const glm::dvec2 corners[] = {
-                {center.x - width * 0.5, center.y - depth * 0.5},
-                {center.x + width * 0.5, center.y - depth * 0.5},
-                {center.x + width * 0.5, center.y + depth * 0.5},
-                {center.x - width * 0.5, center.y + depth * 0.5}
-            };
-
-            bool valid = std::all_of(std::begin(corners), std::end(corners),
-                                     [&](const glm::dvec2& corner) {
-                                         return pointInPolygon(corner, localPolygon);
-                                     });
-
-            if (valid) {
-                for (std::size_t i = 0; i < 4 && valid; ++i) {
-                    for (std::size_t j = 0; j < localPolygon.size() && valid; ++j) {
-                        valid = !segmentsIntersect(corners[i], corners[(i + 1) % 4],
-                                                   localPolygon[j],
-                                                   localPolygon[(j + 1) % localPolygon.size()]);
-                    }
-                }
-            }
-
-            if (valid) {
-                for (std::size_t i = 0; i < placedCenters.size(); ++i) {
-                    if (rectanglesOverlap(center, width, depth,
-                                          placedCenters[i],
-                                          placedDimensions[i].x,
-                                          placedDimensions[i].y)) {
-                        valid = false;
-                        break;
-                    }
-                }
-            }
-
-            if (!valid) {
+            if (!fitsPolygon(center, width, depth, rotation, localPolygon) ||
+                overlapsPlaced(center, width, depth, rotation,
+                               placedCenters, placedDimensions, placedRotations)) {
                 continue;
             }
 
             placedCenters.push_back(center);
             placedDimensions.push_back({width, depth});
+            placedRotations.push_back(rotation);
 
             const glm::vec3 worldPosition = origin +
                 basisU * static_cast<float>(center.x) +
                 basisV * static_cast<float>(center.y);
             Obj prism = makePrism(width, depth, height);
-            placements_.push_back({worldPosition - origin, 0.0f, std::move(prism)});
+            placements_.push_back({worldPosition - origin, rotation, std::move(prism)});
         }
+    }
+
+    if (config.objects.empty() || attemptCount == 0) {
+        return;
+    }
+    if (objectModels.size() != config.objects.size()) {
+        throw std::invalid_argument("layout object model/configuration count does not match");
+    }
+
+    std::vector<double> objectWeights;
+    objectWeights.reserve(config.objects.size());
+    for (const LayoutObjectConfig& object : config.objects) {
+        objectWeights.push_back(object.weight);
+    }
+    std::discrete_distribution<std::size_t> objectDistribution(
+        objectWeights.begin(), objectWeights.end());
+    std::uniform_real_distribution<double> unitDistribution(0.0, 1.0);
+    std::size_t placedObjectCount = 0;
+    for (std::size_t attempt = 0;
+         attempt < attemptCount && placedObjectCount < desiredCount;
+         ++attempt) {
+        const std::size_t objectIndex = objectDistribution(generator);
+        const LayoutObjectConfig& objectConfig = config.objects[objectIndex];
+        const LayoutObjectModel& sourceObject = objectModels[objectIndex];
+        const glm::vec3 extent = sourceObject.maximum - sourceObject.minimum;
+        if (extent.x <= std::numeric_limits<float>::epsilon() ||
+            extent.z <= std::numeric_limits<float>::epsilon()) {
+            continue;
+        }
+
+        const double scale = objectConfig.minScale +
+            unitDistribution(generator) * (objectConfig.maxScale - objectConfig.minScale);
+        const double width = extent.x * scale;
+        const double depth = extent.z * scale;
+        if (width > config.maxFootprintSize || depth > config.maxFootprintSize) {
+            continue;
+        }
+        float rotation = config.constantRotationRadians;
+        if (objectConfig.rotationMode == RotationMode::Individual) {
+            rotation = rotationDistribution(generator);
+        } else if (objectConfig.rotationMode == RotationMode::QuarterTurn) {
+            const int quarterTurns = std::uniform_int_distribution<int>(0, 3)(generator);
+            rotation += glm::radians(90.0f * static_cast<float>(quarterTurns));
+        } else if (objectConfig.rotationMode == RotationMode::Layout) {
+            rotation = objectLayoutRotation;
+        }
+        const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
+        if (!fitsPolygon(center, width, depth, rotation, localPolygon) ||
+            overlapsPlaced(center, width, depth, rotation,
+                           placedCenters, placedDimensions, placedRotations)) {
+            continue;
+        }
+
+        placedCenters.push_back(center);
+        placedDimensions.push_back({width, depth});
+        placedRotations.push_back(rotation);
+
+        const glm::vec3 worldPosition = origin +
+            basisU * static_cast<float>(center.x) +
+            basisV * static_cast<float>(center.y);
+        placements_.push_back({
+            worldPosition - origin,
+            rotation,
+            ObjectInstance{&sourceObject.model, scale, sourceObject.minimum.y}
+        });
+        ++placedObjectCount;
+        ++objectPlacementCount_;
     }
 }
 
 const std::vector<Layout::Placement>& Layout::placements() const
 {
     return placements_;
+}
+
+std::size_t Layout::objectPlacementCount() const
+{
+    return objectPlacementCount_;
 }

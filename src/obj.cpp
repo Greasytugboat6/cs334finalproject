@@ -120,8 +120,11 @@ Obj::Obj(std::vector<Vertex> vertices, std::vector<Triangle> triangles)
 {
 }
 
-Obj::Obj(const std::string& path)
+Obj::Obj(const std::string& path, float coordinateScale)
 {
+    if (!std::isfinite(coordinateScale) || coordinateScale <= 0.0f) {
+        throw std::invalid_argument("OBJ coordinate scale must be a positive finite number");
+    }
     std::ifstream input(path);
     if (!input) {
         throw std::runtime_error("could not open OBJ file: " + path);
@@ -218,7 +221,8 @@ Obj::Obj(const std::string& path)
                 const glm::vec3 normal = index.normal >= 0
                     ? glm::normalize(normals[static_cast<std::size_t>(index.normal)])
                     : glm::normalize(generatedNormals[index.position]);
-                const glm::vec3 position = (positions[index.position] - center) * fitScale;
+                const glm::vec3 position =
+                    ((positions[index.position] - center) * fitScale) * coordinateScale;
                 const auto vertexIndex = static_cast<std::uint32_t>(vertices_.size());
                 vertices_.push_back({{position.x, position.y, position.z},
                                      {normal.x, normal.y, normal.z}});
@@ -283,6 +287,7 @@ std::vector<Polygon> Obj::polygons() const
     struct ComponentData {
         glm::vec3 weightedNormal{};
         std::map<EdgeKey, std::vector<DirectedEdge>> edges;
+        std::vector<std::size_t> triangles;
         std::size_t triangleCount{};
     };
     std::map<std::size_t, ComponentData> componentData;
@@ -293,6 +298,7 @@ std::vector<Polygon> Obj::polygons() const
         const std::size_t root = components.find(i);
         ComponentData& component = componentData[root];
         ++component.triangleCount;
+        component.triangles.push_back(i);
         component.weightedNormal =
             component.weightedNormal + triangleInfo[i].normal * triangleInfo[i].areaTwice;
 
@@ -325,7 +331,9 @@ std::vector<Polygon> Obj::polygons() const
 
         std::vector<bool> used(boundary.size(), false);
         std::vector<PointKey> exterior;
+        std::vector<float> loopWindings;
         float largestArea = 0.0f;
+        float exteriorWinding = 0.0f;
         for (std::size_t startEdge = 0; startEdge < boundary.size(); ++startEdge) {
             if (used[startEdge]) {
                 continue;
@@ -367,10 +375,32 @@ std::vector<Polygon> Obj::polygons() const
                     glm::cross(glm::make_vec3(loop[i].data()),
                                glm::make_vec3(loop[(i + 1) % loop.size()].data())));
             }
+            loopWindings.push_back(signedAreaTwice);
             if (std::abs(signedAreaTwice) > largestArea) {
                 largestArea = std::abs(signedAreaTwice);
+                exteriorWinding = signedAreaTwice;
                 exterior = std::move(loop);
             }
+        }
+
+        const bool hasHole = std::any_of(
+            loopWindings.begin(), loopWindings.end(),
+            [exteriorWinding](float winding) {
+                return winding != 0.0f && exteriorWinding != 0.0f &&
+                       std::signbit(winding) != std::signbit(exteriorWinding);
+            });
+        if (hasHole) {
+            for (std::size_t triangleIndex : component.triangles) {
+                const Triangle& triangle = triangles_[triangleIndex];
+                std::vector<glm::vec3> trianglePoints;
+                trianglePoints.reserve(triangle.size());
+                for (std::uint32_t vertexIndex : triangle) {
+                    const auto& position = vertices_[vertexIndex].position;
+                    trianglePoints.emplace_back(position[0], position[1], position[2]);
+                }
+                result.emplace_back(std::move(trianglePoints), normal, 1);
+            }
+            continue;
         }
 
         if (!exterior.empty()) {

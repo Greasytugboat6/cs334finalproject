@@ -16,7 +16,7 @@ public:
 
     using Triangle = std::array<std::uint32_t, 3>;
 
-    explicit Obj(const std::string& path);
+    explicit Obj(const std::string& path, float coordinateScale = 1.0f);
     Obj(std::vector<Vertex> vertices, std::vector<Triangle> triangles);
 
     const std::vector<Vertex>& vertices() const { return vertices_; }
