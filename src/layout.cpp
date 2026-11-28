@@ -174,8 +174,14 @@ Layout::Layout(const Polygon& polygon,
                const glm::vec3& layoutBasisU,
                float layoutRotation,
                float objectLayoutRotation,
-               const std::vector<LayoutObjectModel>& objectModels)
+               const std::vector<LayoutObjectModel>& objectModels,
+               bool includeObjects,
+               const std::vector<Placement>* initialPrisms,
+               const std::atomic<bool>& cancelRequested)
 {
+    if (cancelRequested.load(std::memory_order_relaxed)) {
+        return;
+    }
     const auto& exterior = polygon.exteriorPoints();
     if (exterior.size() < 3) {
         return;
@@ -236,6 +242,32 @@ Layout::Layout(const Polygon& polygon,
     std::vector<glm::dvec2> placedDimensions;
     std::vector<double> placedRotations;
     constexpr std::size_t desiredCount = 32;
+    if (initialPrisms != nullptr) {
+        placements_ = *initialPrisms;
+        placedCenters.reserve(initialPrisms->size());
+        placedDimensions.reserve(initialPrisms->size());
+        placedRotations.reserve(initialPrisms->size());
+        for (const Placement& placement : *initialPrisms) {
+            const Obj* prism = std::get_if<Obj>(&std::get<2>(placement));
+            if (prism == nullptr || prism->vertices().empty()) {
+                continue;
+            }
+            glm::vec3 minimum{std::numeric_limits<float>::max()};
+            glm::vec3 maximum{-std::numeric_limits<float>::max()};
+            for (const Obj::Vertex& vertex : prism->vertices()) {
+                const glm::vec3 position{vertex.position[0], vertex.position[1],
+                                         vertex.position[2]};
+                minimum = glm::min(minimum, position);
+                maximum = glm::max(maximum, position);
+            }
+            const glm::vec3& offset = std::get<0>(placement);
+            placedCenters.push_back({glm::dot(offset, basisU),
+                                     glm::dot(offset, basisV)});
+            placedDimensions.push_back({maximum.x - minimum.x,
+                                        maximum.z - minimum.z});
+            placedRotations.push_back(std::get<1>(placement));
+        }
+    }
     const double area = std::abs(polygon.area());
     const double attemptsPerStep = std::ceil(area * config.attemptsPerArea);
     if (!std::isfinite(attemptsPerStep) ||
@@ -243,7 +275,9 @@ Layout::Layout(const Polygon& polygon,
         throw std::runtime_error("layout attempt count is too large");
     }
     const std::size_t attemptCount = static_cast<std::size_t>(attemptsPerStep);
-    for (int sizeStep = 0; sizeStep < 5 && placements_.size() < desiredCount; ++sizeStep) {
+    for (int sizeStep = 0;
+         initialPrisms == nullptr && sizeStep < 5 && placements_.size() < desiredCount;
+         ++sizeStep) {
         const double sizeFactor = 1.0 - sizeStep * 0.16;
         const double maxWidth = std::min(config.maxFootprintSize,
                                          spanU * 0.30 * sizeFactor);
@@ -260,6 +294,9 @@ Layout::Layout(const Polygon& polygon,
         for (std::size_t attempt = 0;
              attempt < attemptCount && placements_.size() < desiredCount;
              ++attempt) {
+            if (cancelRequested.load(std::memory_order_relaxed)) {
+                return;
+            }
             const double aspect = aspectDistribution(generator);
             const double width = std::uniform_real_distribution<double>(
                 config.minFootprintSize, maxWidth)(generator);
@@ -296,7 +333,7 @@ Layout::Layout(const Polygon& polygon,
         }
     }
 
-    if (config.objects.empty() || attemptCount == 0) {
+    if (!includeObjects || config.objects.empty() || attemptCount == 0) {
         return;
     }
     if (objectModels.size() != config.objects.size()) {
@@ -315,6 +352,9 @@ Layout::Layout(const Polygon& polygon,
     for (std::size_t attempt = 0;
          attempt < attemptCount && placedObjectCount < desiredCount;
          ++attempt) {
+        if (cancelRequested.load(std::memory_order_relaxed)) {
+            return;
+        }
         const std::size_t objectIndex = objectDistribution(generator);
         const LayoutObjectConfig& objectConfig = config.objects[objectIndex];
         const LayoutObjectModel& sourceObject = objectModels[objectIndex];

@@ -249,7 +249,10 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: \
  /usr/include/linux/errno.h /usr/include/asm/errno.h \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
- /usr/include/c++/16/bits/basic_string.tcc /usr/include/c++/16/variant \
+ /usr/include/c++/16/bits/basic_string.tcc /usr/include/c++/16/atomic \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/variant \
  /usr/include/c++/16/bits/enable_special_members.h \
  /usr/include/c++/16/bits/monostate.h \
  /usr/include/c++/16/bits/parse_numbers.h \

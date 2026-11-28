@@ -4,12 +4,14 @@ face_count = 25
 voronoi_density = 1.0
 
 [layout]
+object_range = 5.0
+prism_range = 10.0
 attempts_per_area = 5.0
 min_footprint_size = 0.15
 max_footprint_size = 1.5
 min_height = 0.02
 max_height = 0.15
-# individual, constant, or layout
+# individual, quarter_turn, constant, or layout
 rotation_mode = "constant"
 rotation_degrees = 0.0
 
@@ -26,4 +28,11 @@ path = "assets/70-boschwasher/BOSCH_WLG.obj"
 weight = 0.5
 min_scale = 0.03
 max_scale = 0.06
+rotation_mode = "quarter_turn"
+
+[[layout.objects]]
+path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
+weight = 0.5
+min_scale = 0.1
+max_scale = 0.2
 rotation_mode = "quarter_turn"

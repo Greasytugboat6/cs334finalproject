@@ -250,7 +250,10 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: \
  /usr/include/linux/errno.h /usr/include/asm/errno.h \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
- /usr/include/c++/16/bits/basic_string.tcc /usr/include/c++/16/variant \
+ /usr/include/c++/16/bits/basic_string.tcc /usr/include/c++/16/atomic \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/variant \
  /usr/include/c++/16/bits/enable_special_members.h \
  /usr/include/c++/16/bits/monostate.h \
  /usr/include/c++/16/bits/parse_numbers.h \
@@ -372,8 +375,16 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: \
  /usr/include/c++/16/x86_64-redhat-linux/bits/c++io.h \
  /usr/include/c++/16/bits/fstream.tcc /usr/include/c++/16/iostream \
  /usr/include/c++/16/iterator /usr/include/c++/16/bits/stream_iterator.h \
- /usr/include/c++/16/random /usr/include/c++/16/bits/random.h \
+ /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/16/bits/align.h \
+ /usr/include/c++/16/bits/shared_ptr_atomic.h \
+ /usr/include/c++/16/backward/auto_ptr.h \
+ /usr/include/c++/16/pstl/glue_memory_defs.h /usr/include/c++/16/random \
+ /usr/include/c++/16/bits/random.h \
  /usr/include/c++/16/x86_64-redhat-linux/bits/opt_random.h \
  /usr/include/c++/16/bits/random.tcc /usr/include/c++/16/numeric \
  /usr/include/c++/16/bits/stl_numeric.h \
- /usr/include/c++/16/pstl/glue_numeric_defs.h
+ /usr/include/c++/16/pstl/glue_numeric_defs.h /usr/include/c++/16/thread \
+ /usr/include/c++/16/bits/std_thread.h \
+ /usr/include/c++/16/bits/this_thread_sleep.h

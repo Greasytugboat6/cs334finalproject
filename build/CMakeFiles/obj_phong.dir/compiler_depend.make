@@ -95,11 +95,14 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/16/algorithm \
   /usr/include/c++/16/array \
+  /usr/include/c++/16/atomic \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/algorithmfwd.h \
   /usr/include/c++/16/bits/alloc_traits.h \
   /usr/include/c++/16/bits/allocator.h \
+  /usr/include/c++/16/bits/atomic_base.h \
+  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
   /usr/include/c++/16/bits/basic_string.h \
   /usr/include/c++/16/bits/basic_string.tcc \
   /usr/include/c++/16/bits/char_traits.h \
@@ -108,6 +111,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -122,12 +126,14 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334
   /usr/include/c++/16/bits/localefwd.h \
   /usr/include/c++/16/bits/memory_resource.h \
   /usr/include/c++/16/bits/memoryfwd.h \
+  /usr/include/c++/16/bits/monostate.h \
   /usr/include/c++/16/bits/move.h \
   /usr/include/c++/16/bits/nested_exception.h \
   /usr/include/c++/16/bits/new_allocator.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/new_throw.h \
   /usr/include/c++/16/bits/ostream_insert.h \
+  /usr/include/c++/16/bits/parse_numbers.h \
   /usr/include/c++/16/bits/postypes.h \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
@@ -179,6 +185,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
   /usr/include/c++/16/exception \
+  /usr/include/c++/16/ext/aligned_buffer.h \
   /usr/include/c++/16/ext/alloc_traits.h \
   /usr/include/c++/16/ext/atomicity.h \
   /usr/include/c++/16/ext/numeric_traits.h \
@@ -213,6 +220,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-redhat-linux/bits/atomic_word.h \
   /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h \
@@ -491,12 +499,17 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/16/algorithm \
   /usr/include/c++/16/array \
+  /usr/include/c++/16/atomic \
+  /usr/include/c++/16/backward/auto_ptr.h \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/algorithmfwd.h \
+  /usr/include/c++/16/bits/align.h \
   /usr/include/c++/16/bits/alloc_traits.h \
   /usr/include/c++/16/bits/allocated_ptr.h \
   /usr/include/c++/16/bits/allocator.h \
+  /usr/include/c++/16/bits/atomic_base.h \
+  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
   /usr/include/c++/16/bits/basic_ios.h \
   /usr/include/c++/16/bits/basic_ios.tcc \
   /usr/include/c++/16/bits/basic_string.h \
@@ -509,6 +522,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
   /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
@@ -534,6 +548,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/bits/localefwd.h \
   /usr/include/c++/16/bits/memory_resource.h \
   /usr/include/c++/16/bits/memoryfwd.h \
+  /usr/include/c++/16/bits/monostate.h \
   /usr/include/c++/16/bits/move.h \
   /usr/include/c++/16/bits/nested_exception.h \
   /usr/include/c++/16/bits/new_allocator.h \
@@ -554,10 +569,12 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/shared_ptr.h \
+  /usr/include/c++/16/bits/shared_ptr_atomic.h \
   /usr/include/c++/16/bits/shared_ptr_base.h \
   /usr/include/c++/16/bits/specfun.h \
   /usr/include/c++/16/bits/sstream.tcc \
   /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/std_thread.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -572,6 +589,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
   /usr/include/c++/16/bits/stl_numeric.h \
   /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
   /usr/include/c++/16/bits/stl_tempbuf.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
@@ -580,6 +598,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/bits/streambuf_iterator.h \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
+  /usr/include/c++/16/bits/this_thread_sleep.h \
   /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/uses_allocator.h \
@@ -627,11 +646,13 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/iterator \
   /usr/include/c++/16/limits \
   /usr/include/c++/16/locale \
+  /usr/include/c++/16/memory \
   /usr/include/c++/16/new \
   /usr/include/c++/16/numeric \
   /usr/include/c++/16/ostream \
   /usr/include/c++/16/pstl/execution_defs.h \
   /usr/include/c++/16/pstl/glue_algorithm_defs.h \
+  /usr/include/c++/16/pstl/glue_memory_defs.h \
   /usr/include/c++/16/pstl/glue_numeric_defs.h \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/random \
@@ -642,6 +663,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/string \
   /usr/include/c++/16/string_view \
   /usr/include/c++/16/system_error \
+  /usr/include/c++/16/thread \
   /usr/include/c++/16/tr1/bessel_function.tcc \
   /usr/include/c++/16/tr1/beta_function.tcc \
   /usr/include/c++/16/tr1/ell_integral.tcc \
@@ -657,6 +679,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/F
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/variant \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-redhat-linux/bits/atomic_word.h \
   /usr/include/c++/16/x86_64-redhat-linux/bits/basic_file.h \
@@ -1798,19 +1821,23 @@ obj_phong: /lib64/ld-linux-x86-64.so.2 \
   CMakeFiles/obj_phong.dir/src/polygon.cpp.o
 
 
-/usr/include/bits/waitstatus.h:
+CMakeFiles/obj_phong.dir/src/main.cpp.o:
+
+/usr/lib64/libglfw.so.3.4:
+
+/usr/lib64/libc_nonshared.a:
+
+/usr/lib64/libatomic.so.1.2.0:
+
+/usr/lib64/libXext.so.6:
+
+/usr/lib64/libOpenGL.so:
+
+/usr/lib64/libGLdispatch.so.0:
+
+/usr/lib64/libGLX.so:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libgcc_s.so:
-
-/usr/include/glm/detail/type_mat3x4.hpp:
-
-/usr/include/glm/detail/type_mat3x3.inl:
-
-/usr/include/c++/16/bits/allocated_ptr.h:
-
-/usr/include/glm/detail/type_mat2x4.hpp:
-
-/usr/include/linux/types.h:
 
 /usr/include/glm/detail/type_mat2x3.inl:
 
@@ -1832,9 +1859,9 @@ obj_phong: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/glm/detail/func_packing.inl:
 
-/usr/include/glm/detail/func_geometric.inl:
+/usr/include/c++/16/variant:
 
-/usr/include/bits/fp-fast.h:
+/usr/include/glm/detail/func_geometric.inl:
 
 /usr/include/sched.h:
 
@@ -1854,8 +1881,6 @@ obj_phong: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/c++/16/bits/vector.tcc:
 
-/usr/lib64/libXext.so.6:
-
 /usr/include/c++/16/initializer_list:
 
 /usr/include/c++/16/tr1/poly_laguerre.tcc:
@@ -1864,23 +1889,17 @@ obj_phong: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/c++/16/tr1/poly_hermite.tcc:
 
-/usr/lib64/libOpenGL.so:
-
 /usr/include/c++/16/tr1/legendre_function.tcc:
 
 /usr/include/c++/16/bits/erase_if.h:
 
 /usr/include/c++/16/tr1/exp_integral.tcc:
 
+/usr/include/c++/16/bits/enable_special_members.h:
+
 /usr/include/c++/16/tr1/beta_function.tcc:
 
 /usr/include/c++/16/tr1/bessel_function.tcc:
-
-CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
-
-/usr/include/glm/detail/type_mat3x2.hpp:
-
-/usr/include/bits/libm-simd-decl-stubs.h:
 
 /usr/include/c++/16/stdexcept:
 
@@ -1910,13 +1929,7 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/glm/ext/scalar_int_sized.hpp:
 
-/usr/include/glm/detail/type_mat2x4.inl:
-
 /usr/include/bits/thread-shared-types.h:
-
-/usr/include/c++/16/iosfwd:
-
-/usr/include/c++/16/tr1/ell_integral.tcc:
 
 /usr/include/glm/detail/func_common.inl:
 
@@ -1944,7 +1957,9 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/cstdint:
 
-/usr/include/c++/16/cstddef:
+/usr/lib64/libxcb.so.1:
+
+/usr/include/c++/16/concepts:
 
 /usr/include/c++/16/bits/locale_classes.h:
 
@@ -1953,10 +1968,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/c++/16/utility:
 
 /usr/include/c++/16/tuple:
-
-/usr/include/c++/16/concepts:
-
-/usr/lib64/libxcb.so.1:
 
 /usr/include/c++/16/compare:
 
@@ -1990,10 +2001,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/strings.h:
 
-/usr/include/glm/detail/type_mat3x4.inl:
-
-/usr/include/c++/16/bits/stl_pair.h:
-
 /usr/include/bits/locale.h:
 
 /usr/include/glm/detail/type_half.inl:
@@ -2005,10 +2012,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/c++/16/bits/stl_iterator_base_types.h:
 
 /usr/include/c++/16/bits/stl_relops.h:
-
-/usr/include/glm/ext/vector_uint4_sized.hpp:
-
-/usr/include/c++/16/ext/numeric_traits.h:
 
 /usr/include/c++/16/bits/stl_function.h:
 
@@ -2042,11 +2045,25 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/bits/predefined_ops.h:
 
+/usr/include/c++/16/bits/parse_numbers.h:
+
+/usr/include/c++/16/bits/new_except.h:
+
+/usr/include/glm/ext/vector_float4_precision.hpp:
+
+/usr/include/c++/16/map:
+
+/usr/include/c++/16/string_view:
+
+/usr/lib64/crti.o:
+
+/usr/include/bits/types/__fpos64_t.h:
+
+/usr/include/c++/16/bits/nested_exception.h:
+
 /usr/include/asm/errno.h:
 
 /usr/include/bits/stdint-uintn.h:
-
-/home/gdurrett/Documents/school/CS334/FinalProject/src/polygon.hpp:
 
 /usr/include/bits/types/__FILE.h:
 
@@ -2060,9 +2077,11 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/numeric:
 
-/usr/include/c++/16/bits/new_except.h:
+/usr/include/bits/waitstatus.h:
 
-/usr/include/glm/ext/vector_float4_precision.hpp:
+/usr/include/c++/16/bits/stl_pair.h:
+
+/usr/include/glm/detail/type_mat3x4.inl:
 
 /usr/include/bits/floatn-common.h:
 
@@ -2072,9 +2091,9 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/bits/select.h:
 
-/usr/include/c++/16/clocale:
+/usr/include/c++/16/ext/aligned_buffer.h:
 
-/usr/include/asm-generic/errno-base.h:
+/usr/include/sys/select.h:
 
 /usr/include/bits/types/cookie_io_functions_t.h:
 
@@ -2085,6 +2104,12 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/bits/mathcalls-narrow.h:
 
 /usr/include/c++/16/bits/refwrap.h:
+
+/usr/include/c++/16/bits/ostream_insert.h:
+
+/usr/include/c++/16/tr1/riemann_zeta.tcc:
+
+/usr/include/bits/types/timer_t.h:
 
 /usr/include/c++/16/ext/type_traits.h:
 
@@ -2109,6 +2134,8 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/c++/16/bits/cxxabi_init_exception.h:
 
 /usr/include/bits/long-double.h:
+
+/home/gdurrett/Documents/school/CS334/FinalProject/src/polygon.hpp:
 
 /usr/include/c++/16/new:
 
@@ -2140,8 +2167,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/glm/mat2x4.hpp:
 
-/usr/include/glm/detail/type_mat3x2.inl:
-
 /usr/include/ctype.h:
 
 /usr/include/c++/16/bits/stl_tempbuf.h:
@@ -2157,6 +2182,10 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/c++/16/tr1/hypergeometric.tcc:
 
 /usr/include/asm-generic/int-ll64.h:
+
+/usr/include/asm-generic/errno-base.h:
+
+/usr/include/c++/16/clocale:
 
 /usr/include/c++/16/bits/postypes.h:
 
@@ -2188,14 +2217,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/bits/locale_facets.h:
 
-/usr/include/glm/ext/vector_double3.hpp:
-
-/usr/include/c++/16/cstdlib:
-
-/usr/include/bits/errno.h:
-
-/usr/include/bits/cpu-set.h:
-
 /usr/include/c++/16/bits/stdexcept_except.h:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h:
@@ -2214,6 +2235,12 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/bits/timex.h:
 
+/usr/include/bits/errno.h:
+
+/usr/include/glm/ext/vector_double3.hpp:
+
+/usr/include/c++/16/cstdlib:
+
 /usr/include/bits/flt-eval-method.h:
 
 /usr/include/bits/types/FILE.h:
@@ -2221,14 +2248,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/glm/detail/type_mat2x3.hpp:
 
 /usr/include/linux/posix_types.h:
-
-/usr/lib64/crti.o:
-
-/usr/include/bits/types/__fpos64_t.h:
-
-/usr/include/c++/16/string_view:
-
-/usr/include/c++/16/map:
 
 /usr/include/bits/types/__locale_t.h:
 
@@ -2245,6 +2264,10 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 /usr/include/bits/types/locale_t.h:
 
 /usr/include/c++/16/tr1/modified_bessel_func.tcc:
+
+CMakeFiles/obj_phong.dir/src/obj.cpp.o:
+
+/usr/include/bits/types/mbstate_t.h:
 
 /usr/include/c++/16/bits/exception.h:
 
@@ -2284,9 +2307,11 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/bits/uses_allocator_args.h:
 
-/usr/include/glm/ext/vector_relational.inl:
-
 /usr/include/bits/xopen_lim.h:
+
+CMakeFiles/obj_phong.dir/src/layout.cpp.o:
+
+/usr/include/c++/16/bits/stl_construct.h:
 
 /usr/include/c++/16/cfloat:
 
@@ -2302,6 +2327,12 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/include/float.h:
 
+/usr/include/c++/16/atomic:
+
+/usr/include/asm-generic/errno.h:
+
+/usr/include/sys/single_threaded.h:
+
 /usr/include/c++/16/backward/binders.h:
 
 /usr/include/c++/16/bits/fs_path.h:
@@ -2310,9 +2341,29 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/bit:
 
+/usr/lib64/libXau.so.6:
+
+/usr/include/bits/stdlib-float.h:
+
 /usr/include/bits/time64.h:
 
-/usr/include/c++/16/bits/nested_exception.h:
+/lib64/libm.so.6:
+
+/usr/include/bits/cpu-set.h:
+
+/usr/include/glm/ext/vector_relational.inl:
+
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+
+/usr/include/bits/endian.h:
+
+/usr/include/glm/ext/scalar_uint_sized.hpp:
+
+/usr/include/c++/16/bits/memoryfwd.h:
+
+/usr/include/glm/ext/quaternion_float_precision.hpp:
+
+/usr/include/glm/detail/type_vec4.inl:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/c++config.h:
 
@@ -2340,15 +2391,27 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/bits/functexcept.h:
 
+/usr/include/c++/16/iosfwd:
+
+/usr/include/c++/16/tr1/ell_integral.tcc:
+
+/usr/include/c++/16/thread:
+
 /usr/include/c++/16/bits/utility.h:
 
 /usr/include/c++/16/bits/hash_bytes.h:
 
-/usr/include/c++/16/bits/memoryfwd.h:
+/usr/include/c++/16/cstddef:
 
-/usr/include/glm/ext/quaternion_float_precision.hpp:
+/usr/include/c++/16/bits/align.h:
 
-/usr/include/glm/detail/type_vec4.inl:
+/usr/include/c++/16/bits/monostate.h:
+
+/usr/include/glm/detail/type_mat3x3.inl:
+
+/usr/include/c++/16/ext/numeric_traits.h:
+
+/usr/include/glm/ext/vector_uint4_sized.hpp:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:
 
@@ -2356,17 +2419,31 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/ctype_inline.h:
 
-/usr/include/c++/16/tr1/riemann_zeta.tcc:
+/usr/include/glm/detail/type_mat2x4.hpp:
 
-/usr/include/bits/types/timer_t.h:
+/usr/include/linux/types.h:
 
-/usr/include/c++/16/bits/ostream_insert.h:
+/usr/include/glm/detail/type_mat2x4.inl:
+
+CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
+
+/usr/include/bits/libm-simd-decl-stubs.h:
+
+/usr/include/glm/detail/type_mat3x2.hpp:
+
+/usr/include/c++/16/bits/allocated_ptr.h:
+
+/usr/include/glm/detail/type_mat3x2.inl:
+
+/usr/include/glm/detail/type_mat3x4.hpp:
 
 /usr/include/glm/detail/func_exponential.inl:
 
 /usr/include/glm/detail/type_mat4x2.hpp:
 
 /usr/include/glm/detail/type_mat4x2.inl:
+
+/usr/include/c++/16/bits/this_thread_sleep.h:
 
 /usr/include/glm/detail/type_mat4x3.hpp:
 
@@ -2418,13 +2495,13 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/glm/ext/matrix_double4x2.hpp:
 
+/usr/include/c++/16/bits/std_thread.h:
+
 /usr/include/c++/16/ctime:
 
 /usr/include/glm/common.hpp:
 
 /usr/include/glm/gtc/type_ptr.inl:
-
-/usr/lib64/libc_nonshared.a:
 
 /usr/include/c++/16/tr1/gamma.tcc:
 
@@ -2458,10 +2535,6 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 
 /usr/include/glm/ext/matrix_float2x3.hpp:
 
-/usr/include/c++/16/bits/stl_construct.h:
-
-CMakeFiles/obj_phong.dir/src/layout.cpp.o:
-
 /usr/include/c++/16/bits/stl_multimap.h:
 
 /usr/include/glm/ext/matrix_float2x4.hpp:
@@ -2492,6 +2565,8 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/glm/ext/matrix_float3x4_precision.hpp:
 
+/usr/include/c++/16/backward/auto_ptr.h:
+
 /usr/include/glm/ext/matrix_float4x2.hpp:
 
 /usr/include/sys/cdefs.h:
@@ -2516,13 +2591,9 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/glm/ext/matrix_float4x4_precision.hpp:
 
-/usr/include/bits/endian.h:
-
-/usr/include/glm/ext/scalar_uint_sized.hpp:
+/usr/include/asm/types.h:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/ctype_base.h:
-
-/usr/include/asm/types.h:
 
 /usr/include/glm/ext/vector_bool2_precision.hpp:
 
@@ -2600,6 +2671,8 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/glm/mat2x3.hpp:
 
+/usr/include/c++/16/memory:
+
 /usr/include/glm/exponential.hpp:
 
 /usr/include/glm/mat3x3.hpp:
@@ -2642,14 +2715,6 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/linux/stddef.h:
 
-/usr/include/sys/select.h:
-
-/usr/include/c++/16/ext/aligned_buffer.h:
-
-/usr/include/asm-generic/errno.h:
-
-/usr/include/sys/single_threaded.h:
-
 /usr/include/c++/16/bits/random.h:
 
 /usr/include/sys/types.h:
@@ -2669,8 +2734,6 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 /usr/include/c++/16/bits/basic_ios.h:
 
 /usr/include/glm/ext/matrix_projection.inl:
-
-/usr/lib64/libGLdispatch.so.0:
 
 /usr/include/c++/16/bits/fs_fwd.h:
 
@@ -2692,15 +2755,19 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/c++/16/bits/ostream_print.h:
 
-/usr/include/c++/16/bits/parse_numbers.h:
-
 /usr/include/c++/16/bits/quoted_string.h:
+
+/usr/include/c++/16/bits/shared_ptr_atomic.h:
 
 /usr/include/glm/detail/type_vec4.hpp:
 
 /usr/include/glm/simd/platform.h:
 
 /usr/include/c++/16/bits/sstream.tcc:
+
+/usr/include/bits/fp-fast.h:
+
+/usr/include/c++/16/bits/stl_raw_storage_iter.h:
 
 /usr/include/GLFW/glfw3.h:
 
@@ -2724,8 +2791,6 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/c++/16/codecvt:
 
-/usr/lib64/libGLX.so:
-
 /usr/include/c++/16/bits/stl_uninitialized.h:
 
 /usr/include/c++/16/cstring:
@@ -2743,6 +2808,10 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 /usr/include/c++/16/istream:
 
 /usr/include/c++/16/locale:
+
+/usr/include/c++/16/pstl/glue_memory_defs.h:
+
+/usr/include/glm/ext/quaternion_geometric.inl:
 
 /usr/include/c++/16/ratio:
 
@@ -2764,9 +2833,9 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/time_members.h:
 
-/usr/include/c++/16/bits/exception_defines.h:
-
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
+
+/usr/include/c++/16/bits/exception_defines.h:
 
 /usr/include/glm/detail/type_quat.hpp:
 
@@ -2778,7 +2847,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/include/glm/ext/quaternion_double.hpp:
 
-/usr/include/glm/ext/quaternion_geometric.inl:
+/usr/include/c++/16/bits/atomic_base.h:
 
 /usr/include/glm/ext/matrix_float3x2_precision.hpp:
 
@@ -2848,13 +2917,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /lib64/ld-linux-x86-64.so.2:
 
-/usr/include/bits/stdlib-float.h:
-
-/usr/lib64/libXau.so.6:
-
 /lib64/libc.so.6:
-
-/lib64/libm.so.6:
 
 /usr/lib64/crt1.o:
 
@@ -2871,13 +2934,3 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 /usr/lib/gcc/x86_64-redhat-linux/16/libatomic_asneeded.so:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libgcc.a:
-
-/usr/lib64/libatomic.so.1.2.0:
-
-/usr/lib64/libglfw.so.3.4:
-
-CMakeFiles/obj_phong.dir/src/main.cpp.o:
-
-/usr/include/bits/types/mbstate_t.h:
-
-CMakeFiles/obj_phong.dir/src/obj.cpp.o:

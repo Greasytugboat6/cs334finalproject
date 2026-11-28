@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(OpenGL REQUIRED)
 find_package(glfw3 3.3 REQUIRED)
 find_package(glm REQUIRED)
+find_package(Threads REQUIRED)
 
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/assets")
 configure_file(assets/cube.obj assets/cube.obj COPYONLY)
@@ -22,7 +23,7 @@ add_executable(obj_phong
     src/layout.cpp
 )
 
-target_link_libraries(obj_phong PRIVATE glfw OpenGL::GL glm::glm)
+target_link_libraries(obj_phong PRIVATE glfw OpenGL::GL glm::glm Threads::Threads)
 target_compile_options(obj_phong PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
 )

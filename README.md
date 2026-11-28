@@ -51,6 +51,8 @@ face_count = 6
 voronoi_density = 1.0
 
 [layout]
+object_range = 5.0
+prism_range = 10.0
 attempts_per_area = 25.0
 min_footprint_size = 0.02
 max_footprint_size = 0.6
@@ -72,6 +74,18 @@ minimum.
 
 The `[layout]` section controls box placement. `attempts_per_area` is multiplied
 by each polygon's area to determine the placement attempts per box-size step.
+`object_range` and `prism_range` control camera-distance LOD in model/world
+units, measured in 3D from each Voronoi region's center. Full layouts, including
+configured OBJ objects, are generated within `object_range`; rectangular
+prisms only are generated between `object_range` and `prism_range`. Layouts are
+unloaded when the camera moves beyond `prism_range`, and `object_range` must
+not exceed `prism_range`. Generation runs asynchronously, one dedicated thread
+per region layout, with at most eight layout threads running concurrently;
+OpenGL upload and unloading remain on the main thread.
+When a region upgrades from prism-only to full detail, it reuses its existing
+prism placements as the object-placement starting point and keeps the current
+GPU layout visible until the upgraded mesh is ready, avoiding a blank flicker
+while objects are generated.
 `min_footprint_size` and `max_footprint_size` bound both footprint dimensions
 (width and depth) in model units; `min_height` and `max_height` separately bound
 box height. `rotation_mode` accepts `"individual"` (random angle per box),
@@ -112,5 +126,6 @@ proportion to their area. The split view uses flat colors without Phong lighting
 
 ## Model sources
 Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
+Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
+Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
 
-# cs334finalproject

@@ -4,6 +4,7 @@
 
 #include <glm/glm.hpp>
 
+#include <atomic>
 #include <tuple>
 #include <string>
 #include <variant>
@@ -37,6 +38,8 @@ struct LayoutObjectConfig {
 };
 
 struct LayoutConfig {
+    double objectRange{5.0};
+    double prismRange{10.0};
     double attemptsPerArea{25.0};
     double minFootprintSize{0.02};
     double maxFootprintSize{0.6};
@@ -62,7 +65,10 @@ public:
            const glm::vec3& basisU,
            float layoutRotation,
            float objectLayoutRotation,
-           const std::vector<LayoutObjectModel>& objectModels);
+           const std::vector<LayoutObjectModel>& objectModels,
+           bool includeObjects,
+           const std::vector<Placement>* initialPrisms,
+           const std::atomic<bool>& cancelRequested);
 
     const std::vector<Placement>& placements() const;
     std::size_t objectPlacementCount() const;
