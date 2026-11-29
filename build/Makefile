@@ -129,6 +129,30 @@ obj_phong/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/obj_phong.dir/build.make CMakeFiles/obj_phong.dir/build
 .PHONY : obj_phong/fast
 
+src/config.o: src/config.cpp.o
+.PHONY : src/config.o
+
+# target to build an object file
+src/config.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/obj_phong.dir/build.make CMakeFiles/obj_phong.dir/src/config.cpp.o
+.PHONY : src/config.cpp.o
+
+src/config.i: src/config.cpp.i
+.PHONY : src/config.i
+
+# target to preprocess a source file
+src/config.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/obj_phong.dir/build.make CMakeFiles/obj_phong.dir/src/config.cpp.i
+.PHONY : src/config.cpp.i
+
+src/config.s: src/config.cpp.s
+.PHONY : src/config.s
+
+# target to generate assembly for a file
+src/config.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/obj_phong.dir/build.make CMakeFiles/obj_phong.dir/src/config.cpp.s
+.PHONY : src/config.cpp.s
+
 src/layout.o: src/layout.cpp.o
 .PHONY : src/layout.o
 
@@ -234,6 +258,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... obj_phong"
+	@echo "... src/config.o"
+	@echo "... src/config.i"
+	@echo "... src/config.s"
 	@echo "... src/layout.o"
 	@echo "... src/layout.i"
 	@echo "... src/layout.s"

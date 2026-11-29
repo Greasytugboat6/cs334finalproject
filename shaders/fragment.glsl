@@ -3,6 +3,7 @@
 in vec3 vWorldPosition;
 in vec3 vWorldNormal;
 in vec3 vColor;
+in vec4 vPhong;
 
 uniform vec3 uLightDirection;
 uniform vec3 uViewPosition;
@@ -24,8 +25,8 @@ void main()
     vec3 reflectedDirection = reflect(-lightDirection, normal);
 
     float diffuse = max(dot(faceNormal, lightDirection), 0.0);
-    float specular = pow(max(dot(viewDirection, reflectedDirection), 0.0), 32.0);
-    vec3 albedo = vec3(0.72, 0.48, 0.28);
-    vec3 color = albedo * (0.16 + 0.78 * diffuse) + vec3(0.35) * specular;
+    float specular = pow(max(dot(viewDirection, reflectedDirection), 0.0), vPhong.w);
+    vec3 color = vColor * (vPhong.x + vPhong.y * diffuse) +
+                 vec3(vPhong.z * specular);
     fragmentColor = vec4(color, 1.0);
 }

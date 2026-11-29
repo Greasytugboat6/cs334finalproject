@@ -21,6 +21,8 @@ events:
       - "uname"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -28,15 +30,20 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/uname"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/uname"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/uname"
       - "/home/gdurrett/.local/bin/uname"
       - "/home/gdurrett/bin/uname"
       - "/usr/local/bin/uname"
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -45,7 +52,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "message-v1"
     backtrace:
@@ -75,6 +82,8 @@ events:
       - "smake"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -82,15 +91,20 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/gmake"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gmake"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gmake"
       - "/home/gdurrett/.local/bin/gmake"
       - "/home/gdurrett/bin/gmake"
       - "/usr/local/bin/gmake"
     found: "/usr/bin/gmake"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -99,7 +113,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -130,6 +144,8 @@ events:
       - "clang++"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -137,15 +153,20 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/c++"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/c++"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/c++"
       - "/home/gdurrett/.local/bin/c++"
       - "/home/gdurrett/bin/c++"
       - "/usr/local/bin/c++"
     found: "/usr/bin/c++"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -154,7 +175,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -183,6 +204,10 @@ events:
     search_context:
       ENV{PATH}:
         - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
         - "/usr/local/bin"
@@ -190,7 +215,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "message-v1"
     backtrace:
@@ -235,16 +260,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -253,7 +283,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -276,16 +306,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/ranlib"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -294,7 +329,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -317,16 +352,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -335,7 +375,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -358,16 +398,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -376,7 +421,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -399,16 +444,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/nm"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -417,7 +467,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -440,16 +490,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/objdump"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -458,7 +513,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -481,16 +536,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/objcopy"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -499,7 +559,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -522,16 +582,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/readelf"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -540,7 +605,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -563,26 +628,32 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/usr/bin/dlltool"
       - "/home/gdurrett/.krew/bin/dlltool"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/dlltool"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/dlltool"
       - "/home/gdurrett/.local/bin/dlltool"
       - "/home/gdurrett/bin/dlltool"
       - "/usr/local/bin/dlltool"
       - "/bin/dlltool"
       - "/var/lib/snapd/snap/bin/dlltool"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/dlltool"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/dlltool"
     found: false
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -591,7 +662,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -614,16 +685,21 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     found: "/usr/bin/addr2line"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -632,7 +708,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -655,26 +731,32 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/usr/bin/tapi"
       - "/home/gdurrett/.krew/bin/tapi"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/tapi"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/tapi"
       - "/home/gdurrett/.local/bin/tapi"
       - "/home/gdurrett/bin/tapi"
       - "/usr/local/bin/tapi"
       - "/bin/tapi"
       - "/var/lib/snapd/snap/bin/tapi"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/tapi"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/tapi"
     found: false
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -683,7 +765,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -709,44 +791,52 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/usr/bin/gcc-ar-16.2"
       - "/home/gdurrett/.krew/bin/gcc-ar-16.2"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ar-16.2"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ar-16.2"
       - "/home/gdurrett/.local/bin/gcc-ar-16.2"
       - "/home/gdurrett/bin/gcc-ar-16.2"
       - "/usr/local/bin/gcc-ar-16.2"
       - "/bin/gcc-ar-16.2"
       - "/var/lib/snapd/snap/bin/gcc-ar-16.2"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ar-16.2"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ar-16.2"
       - "/usr/bin/gcc-ar-16"
       - "/home/gdurrett/.krew/bin/gcc-ar-16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ar-16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ar-16"
       - "/home/gdurrett/.local/bin/gcc-ar-16"
       - "/home/gdurrett/bin/gcc-ar-16"
       - "/usr/local/bin/gcc-ar-16"
       - "/bin/gcc-ar-16"
       - "/var/lib/snapd/snap/bin/gcc-ar-16"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ar-16"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ar-16"
       - "/usr/bin/gcc-ar16"
       - "/home/gdurrett/.krew/bin/gcc-ar16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ar16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ar16"
       - "/home/gdurrett/.local/bin/gcc-ar16"
       - "/home/gdurrett/bin/gcc-ar16"
       - "/usr/local/bin/gcc-ar16"
       - "/bin/gcc-ar16"
       - "/var/lib/snapd/snap/bin/gcc-ar16"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ar16"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ar16"
     found: "/usr/bin/gcc-ar"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -755,7 +845,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "find-v1"
     backtrace:
@@ -781,44 +871,52 @@ events:
     candidate_directories:
       - "/usr/bin/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-16.2"
       - "/home/gdurrett/.krew/bin/gcc-ranlib-16.2"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ranlib-16.2"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ranlib-16.2"
       - "/home/gdurrett/.local/bin/gcc-ranlib-16.2"
       - "/home/gdurrett/bin/gcc-ranlib-16.2"
       - "/usr/local/bin/gcc-ranlib-16.2"
       - "/bin/gcc-ranlib-16.2"
       - "/var/lib/snapd/snap/bin/gcc-ranlib-16.2"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ranlib-16.2"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ranlib-16.2"
       - "/usr/bin/gcc-ranlib-16"
       - "/home/gdurrett/.krew/bin/gcc-ranlib-16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ranlib-16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ranlib-16"
       - "/home/gdurrett/.local/bin/gcc-ranlib-16"
       - "/home/gdurrett/bin/gcc-ranlib-16"
       - "/usr/local/bin/gcc-ranlib-16"
       - "/bin/gcc-ranlib-16"
       - "/var/lib/snapd/snap/bin/gcc-ranlib-16"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ranlib-16"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ranlib-16"
       - "/usr/bin/gcc-ranlib16"
       - "/home/gdurrett/.krew/bin/gcc-ranlib16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gcc-ranlib16"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gcc-ranlib16"
       - "/home/gdurrett/.local/bin/gcc-ranlib16"
       - "/home/gdurrett/bin/gcc-ranlib16"
       - "/usr/local/bin/gcc-ranlib16"
       - "/bin/gcc-ranlib16"
       - "/var/lib/snapd/snap/bin/gcc-ranlib16"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/gcc-ranlib16"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/gcc-ranlib16"
     found: "/usr/bin/gcc-ranlib"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -827,7 +925,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
   -
     kind: "try_compile-v1"
     backtrace:
@@ -837,8 +935,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv"
-      binary: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv"
+      source: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5"
+      binary: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -849,13 +947,13 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv'
+        Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ea54d/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_ea54d.dir/build.make CMakeFiles/cmTC_ea54d.dir/build
-        gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv'
-        Building CXX object CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -v -o CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_62911/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_62911.dir/build.make CMakeFiles/cmTC_62911.dir/build
+        gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5'
+        Building CXX object CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -v -o CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -865,8 +963,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 16.2.1 20260819 (Red Hat 16.2.1-2) (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/'
-         /usr/libexec/gcc/x86_64-redhat-linux/16/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_ea54d.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -mtls-dialect=gnu2 -version -o /tmp/cc0Cv27F.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/'
+         /usr/libexec/gcc/x86_64-redhat-linux/16/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_62911.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -mtls-dialect=gnu2 -version -o /tmp/ccL5Kcxa.s
         GNU C++20 (GCC) version 16.2.1 20260819 (Red Hat 16.2.1-2) (x86_64-redhat-linux)
         	compiled by GNU C version 16.2.1 20260819 (Red Hat 16.2.1-2), GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.4.1, isl version isl-0.24-GMP
         
@@ -883,14 +981,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 65ab9aa42e0ee60985a3e473fe6610c4
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/'
-         as -v --64 -o CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc0Cv27F.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/'
+         as -v --64 -o CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccL5Kcxa.s
         GNU assembler version 2.46.1 (x86_64-redhat-linux) using BFD version version 2.46.1-1.fc44
         COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_ea54d
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ea54d.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_62911
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_62911.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper
@@ -903,14 +1001,14 @@ events:
         gcc version 16.2.1 20260819 (Red Hat 16.2.1-2) (GCC) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_ea54d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_ea54d.'
-         /usr/libexec/gcc/x86_64-redhat-linux/16/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccEVe0Fk.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_ea54d /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62911' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_62911.'
+         /usr/libexec/gcc/x86_64-redhat-linux/16/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccXXFcNy.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62911 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o
         collect2 version 16.2.1 20260819 (Red Hat 16.2.1-2)
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccEVe0Fk.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_ea54d /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccXXFcNy.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62911 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o
         GNU ld version 2.46.1-1.fc44
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_ea54d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_ea54d.'
-        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_ea54d
-        gmake[1]: Leaving directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62911' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_62911.'
+        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_62911
+        gmake[1]: Leaving directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5'
         
       exitCode: 0
   -
@@ -949,13 +1047,13 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv']
+        ignore line: [Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ea54d/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_ea54d.dir/build.make CMakeFiles/cmTC_ea54d.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-HjPAAv']
-        ignore line: [Building CXX object CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_62911/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_62911.dir/build.make CMakeFiles/cmTC_62911.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-fUjMG5']
+        ignore line: [Building CXX object CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -965,8 +1063,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 16.2.1 20260819 (Red Hat 16.2.1-2) (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-redhat-linux/16/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_ea54d.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -mtls-dialect=gnu2 -version -o /tmp/cc0Cv27F.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-redhat-linux/16/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_62911.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -mtls-dialect=gnu2 -version -o /tmp/ccL5Kcxa.s]
         ignore line: [GNU C++20 (GCC) version 16.2.1 20260819 (Red Hat 16.2.1-2) (x86_64-redhat-linux)]
         ignore line: [	compiled by GNU C version 16.2.1 20260819 (Red Hat 16.2.1-2)  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.4.1  isl version isl-0.24-GMP]
         ignore line: []
@@ -983,14 +1081,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 65ab9aa42e0ee60985a3e473fe6610c4]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc0Cv27F.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccL5Kcxa.s]
         ignore line: [GNU assembler version 2.46.1 (x86_64-redhat-linux) using BFD version version 2.46.1-1.fc44]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_ea54d]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ea54d.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_62911]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_62911.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper]
@@ -1003,13 +1101,13 @@ events:
         ignore line: [gcc version 16.2.1 20260819 (Red Hat 16.2.1-2) (GCC) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/16/:/usr/libexec/gcc/x86_64-redhat-linux/:/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-redhat-linux/16/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/usr/lib/gcc/x86_64-redhat-linux/16/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_ea54d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_ea54d.']
-        link line: [ /usr/libexec/gcc/x86_64-redhat-linux/16/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccEVe0Fk.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_ea54d /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62911' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-mtls-dialect=gnu2' '-dumpdir' 'cmTC_62911.']
+        link line: [ /usr/libexec/gcc/x86_64-redhat-linux/16/collect2 -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccXXFcNy.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62911 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o]
           arg [/usr/libexec/gcc/x86_64-redhat-linux/16/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccEVe0Fk.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccXXFcNy.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
@@ -1025,7 +1123,7 @@ events:
           arg [-dynamic-linker] ==> ignore
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_ea54d] ==> ignore
+          arg [cmTC_62911] ==> ignore
           arg [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o]
           arg [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o]
           arg [/usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o]
@@ -1037,7 +1135,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1049,7 +1147,7 @@ events:
           arg [/usr/lib/gcc/x86_64-redhat-linux/16/crtend.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/16/crtend.o]
           arg [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o] ==> obj [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o]
         ignore line: [collect2 version 16.2.1 20260819 (Red Hat 16.2.1-2)]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccEVe0Fk.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_ea54d /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_ea54d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-redhat-linux/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-redhat-linux/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccXXFcNy.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --no-add-needed --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62911 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib/gcc/x86_64-redhat-linux/16/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_62911.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o] ==> [/usr/lib64/crt1.o]
         collapse obj [/usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
@@ -1097,6 +1195,8 @@ events:
       - "GL/gl.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1104,7 +1204,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1122,6 +1221,8 @@ events:
       - "/opt/graphics/OpenGL/include/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GL/gl.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GL/gl.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GL/gl.h"
       - "/home/gdurrett/.local/bin/GL/gl.h"
       - "/home/gdurrett/bin/GL/gl.h"
       - "/usr/local/bin/GL/gl.h"
@@ -1129,12 +1230,15 @@ events:
       - "/bin/GL/gl.h"
       - "/var/lib/snapd/snap/bin/GL/gl.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GL/gl.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GL/gl.h"
       - "/usr/local/include/GL/gl.h"
       - "/usr/local/GL/gl.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1143,7 +1247,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1176,6 +1280,8 @@ events:
       - "GL/glx.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1183,7 +1289,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1198,6 +1303,8 @@ events:
       - "/usr/include/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GL/glx.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GL/glx.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GL/glx.h"
       - "/home/gdurrett/.local/bin/GL/glx.h"
       - "/home/gdurrett/bin/GL/glx.h"
       - "/usr/local/bin/GL/glx.h"
@@ -1205,12 +1312,15 @@ events:
       - "/bin/GL/glx.h"
       - "/var/lib/snapd/snap/bin/GL/glx.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GL/glx.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GL/glx.h"
       - "/usr/local/include/GL/glx.h"
       - "/usr/local/GL/glx.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1219,7 +1329,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1252,6 +1362,8 @@ events:
       - "EGL/egl.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1259,7 +1371,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1274,6 +1385,8 @@ events:
       - "/usr/include/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/EGL/egl.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/EGL/egl.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/EGL/egl.h"
       - "/home/gdurrett/.local/bin/EGL/egl.h"
       - "/home/gdurrett/bin/EGL/egl.h"
       - "/usr/local/bin/EGL/egl.h"
@@ -1281,12 +1394,15 @@ events:
       - "/bin/EGL/egl.h"
       - "/var/lib/snapd/snap/bin/EGL/egl.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/EGL/egl.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/EGL/egl.h"
       - "/usr/local/include/EGL/egl.h"
       - "/usr/local/EGL/egl.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1295,7 +1411,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1328,6 +1444,8 @@ events:
       - "GLES2/gl2.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1335,7 +1453,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1350,6 +1467,8 @@ events:
       - "/usr/include/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GLES2/gl2.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GLES2/gl2.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GLES2/gl2.h"
       - "/home/gdurrett/.local/bin/GLES2/gl2.h"
       - "/home/gdurrett/bin/GLES2/gl2.h"
       - "/usr/local/bin/GLES2/gl2.h"
@@ -1357,12 +1476,15 @@ events:
       - "/bin/GLES2/gl2.h"
       - "/var/lib/snapd/snap/bin/GLES2/gl2.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GLES2/gl2.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GLES2/gl2.h"
       - "/usr/local/include/GLES2/gl2.h"
       - "/usr/local/GLES2/gl2.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1371,7 +1493,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1404,6 +1526,8 @@ events:
       - "GLES3/gl3.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1411,7 +1535,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1426,6 +1549,8 @@ events:
       - "/usr/include/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GLES3/gl3.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GLES3/gl3.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GLES3/gl3.h"
       - "/home/gdurrett/.local/bin/GLES3/gl3.h"
       - "/home/gdurrett/bin/GLES3/gl3.h"
       - "/usr/local/bin/GLES3/gl3.h"
@@ -1433,12 +1558,15 @@ events:
       - "/bin/GLES3/gl3.h"
       - "/var/lib/snapd/snap/bin/GLES3/gl3.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GLES3/gl3.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GLES3/gl3.h"
       - "/usr/local/include/GLES3/gl3.h"
       - "/usr/local/GLES3/gl3.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1447,7 +1575,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1480,6 +1608,8 @@ events:
       - "GL/xmesa.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1487,7 +1617,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1505,6 +1634,8 @@ events:
       - "/opt/graphics/OpenGL/include/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GL/xmesa.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GL/xmesa.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GL/xmesa.h"
       - "/home/gdurrett/.local/bin/GL/xmesa.h"
       - "/home/gdurrett/bin/GL/xmesa.h"
       - "/usr/local/bin/GL/xmesa.h"
@@ -1512,7 +1643,6 @@ events:
       - "/bin/GL/xmesa.h"
       - "/var/lib/snapd/snap/bin/GL/xmesa.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GL/xmesa.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GL/xmesa.h"
       - "/usr/local/include/GL/xmesa.h"
       - "/usr/local/GL/xmesa.h"
       - "/usr/include/GL/xmesa.h"
@@ -1532,6 +1662,10 @@ events:
     search_context:
       ENV{PATH}:
         - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
         - "/usr/local/bin"
@@ -1539,7 +1673,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1572,6 +1706,8 @@ events:
       - "GL/glu.h"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/home/gdurrett/bin/"
       - "/usr/local/bin/"
@@ -1579,7 +1715,6 @@ events:
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/include/"
       - "/usr/local/"
       - "/usr/include/"
@@ -1594,6 +1729,8 @@ events:
       - "/usr/include/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/GL/glu.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/GL/glu.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/GL/glu.h"
       - "/home/gdurrett/.local/bin/GL/glu.h"
       - "/home/gdurrett/bin/GL/glu.h"
       - "/usr/local/bin/GL/glu.h"
@@ -1601,12 +1738,15 @@ events:
       - "/bin/GL/glu.h"
       - "/var/lib/snapd/snap/bin/GL/glu.h"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/GL/glu.h"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/GL/glu.h"
       - "/usr/local/include/GL/glu.h"
       - "/usr/local/GL/glu.h"
     found: "/usr/include/"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1615,7 +1755,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1648,13 +1788,14 @@ events:
       - "OpenGL"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1667,19 +1808,24 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libOpenGL.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1688,7 +1834,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1721,13 +1867,14 @@ events:
       - "GLX"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1740,19 +1887,24 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libGLX.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1761,7 +1913,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1794,13 +1946,14 @@ events:
       - "EGL"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1813,19 +1966,24 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libEGL.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1834,7 +1992,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1867,13 +2025,14 @@ events:
       - "GLESv2"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1886,19 +2045,24 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libGLESv2.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1907,7 +2071,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -1941,13 +2105,14 @@ events:
       - "GLESv2"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1960,13 +2125,14 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -1978,19 +2144,24 @@ events:
       - "/opt/"
       - "/usr/lib64/X11/"
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libGLESv2.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -1999,7 +2170,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -2033,13 +2204,14 @@ events:
       - "MesaGLU"
     candidate_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
@@ -2052,19 +2224,24 @@ events:
       - "/usr/lib64/X11/"
     searched_directories:
       - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
       - "/home/gdurrett/.local/bin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
       - "/bin/"
       - "/var/lib/snapd/snap/bin/"
       - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
-      - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
       - "/usr/local/lib64/"
       - "/usr/local/lib/"
       - "/usr/local/"
     found: "/usr/lib64/libGLU.so"
     search_context:
       ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
@@ -2073,7 +2250,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -2100,8 +2277,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh"
-      binary: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh"
+      source: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK"
+      binary: "/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -2111,17 +2288,17 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh'
+        Change Dir: '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2f0d0/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_2f0d0.dir/build.make CMakeFiles/cmTC_2f0d0.dir/build
-        gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh'
-        Building CXX object CMakeFiles/cmTC_2f0d0.dir/src.cxx.o
-        /usr/bin/c++ -DCMAKE_HAVE_LIBC_PTHREAD  -std=c++17 -o CMakeFiles/cmTC_2f0d0.dir/src.cxx.o -c /home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh/src.cxx
-        Linking CXX executable cmTC_2f0d0
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2f0d0.dir/link.txt --verbose=1
-        /usr/bin/c++ CMakeFiles/cmTC_2f0d0.dir/src.cxx.o -o cmTC_2f0d0
-        gmake[1]: Leaving directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-T1Qfnh'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_81032/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_81032.dir/build.make CMakeFiles/cmTC_81032.dir/build
+        gmake[1]: Entering directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK'
+        Building CXX object CMakeFiles/cmTC_81032.dir/src.cxx.o
+        /usr/bin/c++ -DCMAKE_HAVE_LIBC_PTHREAD  -std=c++17 -o CMakeFiles/cmTC_81032.dir/src.cxx.o -c /home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK/src.cxx
+        Linking CXX executable cmTC_81032
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_81032.dir/link.txt --verbose=1
+        /usr/bin/c++ CMakeFiles/cmTC_81032.dir/src.cxx.o -o cmTC_81032
+        gmake[1]: Leaving directory '/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles/CMakeScratch/TryCompile-5oZAOK'
         
       exitCode: 0
   -
@@ -2202,6 +2379,46 @@ events:
         reason: "no_exist"
       -
         path: "/home/gdurrett/.krew/share/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/lib64/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/lib/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/share/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/lib64/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/lib/cps/glfw3.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/share/cps/glfw3.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -2291,6 +2508,10 @@ events:
     search_context:
       ENV{PATH}:
         - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
         - "/usr/local/bin"
@@ -2298,7 +2519,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -2309,10 +2530,6 @@ events:
         - "/usr/X11R6"
         - "/usr/pkg"
         - "/opt"
-...
-
----
-events:
   -
     kind: "find_package-v1"
     backtrace:
@@ -2389,6 +2606,46 @@ events:
         reason: "no_exist"
       -
         path: "/home/gdurrett/.krew/share/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/glmConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/glm-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/lib64/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/lib/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/share/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/glmConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/glm-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/lib64/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/lib/cps/glm.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/share/cps/glm.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -2478,6 +2735,10 @@ events:
     search_context:
       ENV{PATH}:
         - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
         - "/home/gdurrett/.local/bin"
         - "/home/gdurrett/bin"
         - "/usr/local/bin"
@@ -2485,7 +2746,7 @@ events:
         - "/bin"
         - "/var/lib/snapd/snap/bin"
         - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
-        - "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
       CMAKE_INSTALL_PREFIX: "/usr/local"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "/usr/local"
@@ -2496,4 +2757,592 @@ events:
         - "/usr/X11R6"
         - "/usr/pkg"
         - "/opt"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindJPEG.cmake:92 (find_path)"
+      - "CMakeLists.txt:12 (find_package)"
+    mode: "path"
+    variable: "JPEG_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "jpeglib.h"
+    candidate_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/home/gdurrett/.krew/bin/jpeglib.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/jpeglib.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/jpeglib.h"
+      - "/home/gdurrett/.local/bin/jpeglib.h"
+      - "/home/gdurrett/bin/jpeglib.h"
+      - "/usr/local/bin/jpeglib.h"
+      - "/usr/bin/jpeglib.h"
+      - "/bin/jpeglib.h"
+      - "/var/lib/snapd/snap/bin/jpeglib.h"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/jpeglib.h"
+      - "/usr/local/include/jpeglib.h"
+      - "/usr/local/jpeglib.h"
+      - "/usr/include/jpeglib.h"
+      - "/usr/jpeglib.h"
+      - "/include/jpeglib.h"
+      - "/usr/X11R6/include/jpeglib.h"
+      - "/usr/X11R6/jpeglib.h"
+      - "/usr/pkg/include/jpeglib.h"
+      - "/usr/pkg/jpeglib.h"
+      - "/opt/include/jpeglib.h"
+      - "/opt/jpeglib.h"
+      - "/usr/include/X11/jpeglib.h"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.local/bin"
+        - "/home/gdurrett/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindJPEG.cmake:100 (find_library)"
+      - "CMakeLists.txt:12 (find_package)"
+    mode: "library"
+    variable: "JPEG_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "jpeg"
+      - "jpeg-static"
+      - "libjpeg"
+      - "libjpeg-static"
+    candidate_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+    searched_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.local/bin"
+        - "/home/gdurrett/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindJPEG.cmake:101 (find_library)"
+      - "CMakeLists.txt:12 (find_package)"
+    mode: "library"
+    variable: "JPEG_LIBRARY_DEBUG"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "jpegd"
+      - "jpeg-staticd"
+      - "libjpegd"
+      - "libjpeg-staticd"
+    candidate_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+    searched_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib64/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/lib/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+      - "/usr/lib64/X11/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.local/bin"
+        - "/home/gdurrett/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindJPEG.cmake:92 (find_path)"
+      - "CMakeLists.txt:12 (find_package)"
+    mode: "path"
+    variable: "JPEG_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "jpeglib.h"
+    candidate_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+    searched_directories:
+      - "/home/gdurrett/.krew/bin/jpeglib.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/jpeglib.h"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/jpeglib.h"
+      - "/home/gdurrett/.local/bin/jpeglib.h"
+      - "/home/gdurrett/bin/jpeglib.h"
+      - "/usr/local/bin/jpeglib.h"
+      - "/usr/bin/jpeglib.h"
+      - "/bin/jpeglib.h"
+      - "/var/lib/snapd/snap/bin/jpeglib.h"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/jpeglib.h"
+      - "/usr/local/include/jpeglib.h"
+      - "/usr/local/jpeglib.h"
+    found: "/usr/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.local/bin"
+        - "/home/gdurrett/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindJPEG.cmake:100 (find_library)"
+      - "CMakeLists.txt:12 (find_package)"
+    mode: "library"
+    variable: "JPEG_LIBRARY_RELEASE"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "jpeg"
+      - "jpeg-static"
+      - "libjpeg"
+      - "libjpeg-static"
+    candidate_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+    searched_directories:
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.krew/bin/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/home/gdurrett/.local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/var/lib/snapd/snap/bin/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+      - "/usr/local/"
+    found: "/usr/lib64/libjpeg.so"
+    search_context:
+      ENV{PATH}:
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/gdurrett/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.krew/bin"
+        - "/home/gdurrett/.local/bin"
+        - "/home/gdurrett/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/var/lib/snapd/snap/bin"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/gdurrett/.local/share/JetBrains/Toolbox/scripts"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
 ...

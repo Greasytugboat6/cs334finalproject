@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/obj_phong.dir/link.d"
+  "CMakeFiles/obj_phong.dir/src/config.cpp.o"
+  "CMakeFiles/obj_phong.dir/src/config.cpp.o.d"
   "CMakeFiles/obj_phong.dir/src/layout.cpp.o"
   "CMakeFiles/obj_phong.dir/src/layout.cpp.o.d"
   "CMakeFiles/obj_phong.dir/src/main.cpp.o"

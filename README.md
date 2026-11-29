@@ -24,23 +24,41 @@ polygons, into Voronoi regions.
 - A C++17 compiler
 - OpenGL development libraries
 - GLFW 3.3 or newer
+- GLM
+- JPEG development libraries
 
 On Debian/Ubuntu, install the dependencies with:
 
 ```sh
-sudo apt install build-essential cmake libgl1-mesa-dev libglfw3-dev
+sudo apt install build-essential cmake libgl1-mesa-dev libglfw3-dev libglm-dev libjpeg-dev
+```
+
+On Fedora, install the development packages (the JPEG runtime package alone
+does not include the headers or linker file required to build):
+
+```sh
+sudo dnf install gcc-c++ cmake mesa-libGL-devel glfw-devel glm-devel libjpeg-turbo-devel
 ```
 
 ## Build and run
 
 ```sh
-cmake -S . -B build
-cmake --build build
-./build/obj_phong config.toml
+./run.sh
 ```
 
-The configuration file must define `base_model` as a string filepath and
-`model_scale` as a positive scale applied to the loaded model's coordinates, and
+The script configures and builds the project, then runs it with `config.toml`.
+To use a different configuration file, pass its path to the script:
+
+```sh
+./run.sh path/to/config.toml
+```
+
+Paths in the configuration file are resolved relative to that file. Runtime
+assets and shaders are loaded from the project directory.
+
+The configuration file must define `base_model` as a string filepath,
+`base_material` as an index into the material list, and `model_scale` as a
+positive scale applied to the loaded model's coordinates, and
 `face_count` as the number of largest model polygons to generate layouts for.
 `voronoi_density` scales the default Voronoi region budget:
 
@@ -49,6 +67,21 @@ base_model = "assets/cube.obj"
 model_scale = 1.0
 face_count = 6
 voronoi_density = 1.0
+base_material = 0
+
+[[materials]]
+color = "#FFFFFF"
+ambient = 0.16
+diffuse = 0.78
+specular = 0.35
+shininess = 32.0
+
+[[materials]]
+color = "#B87845"
+ambient = 0.16
+diffuse = 0.78
+specular = 0.35
+shininess = 32.0
 
 [layout]
 object_range = 5.0
@@ -59,7 +92,25 @@ max_footprint_size = 0.6
 min_height = 0.02
 max_height = 0.56
 rotation_mode = "individual"
+prism_material_indices = [1, 0]
+prism_material_weights = [0.8, 0.2]
 ```
+
+Define each material as a `[[materials]]` table. `color` uses `#RRGGBB`;
+`ambient`, `diffuse`, and `specular` are Phong coefficients, while `shininess`
+is the Phong exponent. Indices are zero-based. The base model uses the single
+`base_material` index. Rectangular prisms use the weighted choices in
+`[layout]`; each `[[layout.objects]]` table has its own `material_indices` and
+matching `material_weights` arrays. For example:
+
+```toml
+material_indices = [0, 1]
+material_weights = [0.25, 0.75]
+```
+
+Each generated prism or object placement independently samples its material
+from the corresponding weighted list. Indices and weights must have matching
+lengths, and weights must be non-negative with at least one positive value.
 
 Relative model paths are resolved relative to the configuration file. Copy
 `config.toml` and update `base_model` to load a different OBJ model. The model
@@ -85,7 +136,10 @@ OpenGL upload and unloading remain on the main thread.
 When a region upgrades from prism-only to full detail, it reuses its existing
 prism placements as the object-placement starting point and keeps the current
 GPU layout visible until the upgraded mesh is ready, avoiding a blank flicker
-while objects are generated.
+while objects are generated. Object placement attempts that overlap a prism
+may place the object on that prism instead, but only when the full rotated
+footprint fits inside the prism's top face and does not overlap another object
+at that height.
 `min_footprint_size` and `max_footprint_size` bound both footprint dimensions
 (width and depth) in model units; `min_height` and `max_height` separately bound
 box height. `rotation_mode` accepts `"individual"` (random angle per box),
@@ -118,8 +172,11 @@ share the layout's polygon containment and overlap checks.
 Use **W/A/S/D** to move horizontally, **Shift/Ctrl** to move up/down, and the
 **arrow keys** to look around. Press Escape to close the window. Movement speed
 is frame-rate independent. The light direction and material color are defined
-in `shaders/fragment.glsl`. The vertex and fragment shaders are copied into the
-build directory by CMake and loaded from `shaders/` at runtime.
+in `shaders/fragment.glsl`.
+The skybox uses `assets/background.jpg`, expected to be a 3-by-4 cubemap
+cross with square faces: +Y above the three side faces, -Y below +Z, and -Z
+at the bottom. Each face is oriented while loading to match OpenGL's cubemap
+face coordinate convention.
 Press **V** to toggle the deterministic, uniquely colored Voronoi split view.
 The requested region budget is distributed across detected polygons in
 proportion to their area. The split view uses flat colors without Phong lighting.
@@ -128,4 +185,4 @@ proportion to their area. The split view uses flat colors without Phong lighting
 Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
 Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
 Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
-
+Background: https://www.pinterest.com/psp12101/skybox_cubemap/

@@ -1,3 +1,4 @@
+#include "config.hpp"
 #include "gl_api.hpp"
 #include "layout.hpp"
 #include "obj.hpp"
@@ -7,439 +8,190 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
-#include <charconv>
+#include <csetjmp>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <exception>
-#include <iomanip>
 #include <iostream>
 #include <iterator>
 #include <limits>
 #include <memory>
 #include <random>
-#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <thread>
 #include <vector>
 
+extern "C" {
+#include <jpeglib.h>
+}
+
 namespace {
 
-std::string trim(const std::string& value)
-{
-    const std::size_t first = value.find_first_not_of(" \t\r\n");
-    if (first == std::string::npos) {
-        return {};
-    }
-    const std::size_t last = value.find_last_not_of(" \t\r\n");
-    return value.substr(first, last - first + 1);
-}
-
-std::string parseTomlString(const std::string& value,
-                            const std::string& context,
-                            const std::string& key)
-{
-    if (value.empty() || (value.front() != '"' && value.front() != '\'')) {
-        throw std::runtime_error(context + ": " + key + " must be a string");
-    }
-    if (value.front() == '"') {
-        std::istringstream parser(value);
-        std::string result;
-        parser >> std::quoted(result);
-        parser >> std::ws;
-        if (!parser || !parser.eof()) {
-            throw std::runtime_error(context + ": invalid " + key + " string");
-        }
-        return result;
-    }
-
-    const std::size_t closingQuote = value.find('\'', 1);
-    if (closingQuote == std::string::npos ||
-        !trim(value.substr(closingQuote + 1)).empty()) {
-        throw std::runtime_error(context + ": invalid " + key + " string");
-    }
-    return value.substr(1, closingQuote - 1);
-}
-
-RotationMode parseRotationMode(const std::string& value, const std::string& context)
-{
-    const std::string mode = parseTomlString(value, context, "rotation_mode");
-    if (mode == "individual") {
-        return RotationMode::Individual;
-    }
-    if (mode == "quarter_turn") {
-        return RotationMode::QuarterTurn;
-    }
-    if (mode == "layout") {
-        return RotationMode::Layout;
-    }
-    if (mode == "constant") {
-        return RotationMode::Constant;
-    }
-    throw std::runtime_error(
-        context + ": rotation_mode must be individual, quarter_turn, layout, or constant");
-}
-
-struct Config {
-    std::string baseModel;
-    float modelScale{1.0f};
-    std::size_t faceCount{};
-    double voronoiDensity{1.0};
-    LayoutConfig layout;
+struct JpegErrorState {
+    jpeg_error_mgr manager{};
+    std::jmp_buf jumpBuffer;
+    char message[JMSG_LENGTH_MAX]{};
 };
 
-Config readConfig(const std::string& configPath)
+struct JpegLoadState {
+    jpeg_decompress_struct decoder{};
+    JpegErrorState error{};
+    std::FILE* file{};
+    unsigned char* pixels{};
+    bool decoderCreated{};
+};
+
+void jpegErrorExit(j_common_ptr common)
 {
-    std::ifstream config(configPath);
-    if (!config) {
-        throw std::runtime_error("could not open configuration file: " + configPath);
-    }
-
-    Config result;
-    bool foundBaseModel = false;
-    bool foundModelScale = false;
-    bool foundFaceCount = false;
-    bool foundVoronoiDensity = false;
-    bool foundObjectRange = false;
-    bool foundPrismRange = false;
-    bool foundAttemptsPerArea = false;
-    bool foundMinFootprintSize = false;
-    bool foundMaxFootprintSize = false;
-    bool foundMinHeight = false;
-    bool foundMaxHeight = false;
-    bool foundRotationMode = false;
-    bool foundRotationDegrees = false;
-    struct ObjectFields {
-        bool path{};
-        bool weight{};
-        bool minScale{};
-        bool maxScale{};
-        bool rotationMode{};
-    };
-    std::vector<ObjectFields> objectFields;
-    std::string section;
-    std::string line;
-    std::size_t lineNumber = 0;
-    while (std::getline(config, line)) {
-        ++lineNumber;
-        char quote = '\0';
-        bool escaped = false;
-        std::size_t contentEnd = line.size();
-        for (std::size_t i = 0; i < line.size(); ++i) {
-            const char character = line[i];
-            if (quote != '\0') {
-                if (quote == '"' && character == '\\' && !escaped) {
-                    escaped = true;
-                    continue;
-                }
-                if (character == quote && !escaped) {
-                    quote = '\0';
-                }
-                escaped = false;
-            } else if (character == '"' || character == '\'') {
-                quote = character;
-            } else if (character == '#') {
-                contentEnd = i;
-                break;
-            }
-        }
-
-        const std::string content = trim(line.substr(0, contentEnd));
-        if (content.empty()) {
-            continue;
-        }
-        if (content.front() == '[') {
-            if (content == "[layout]") {
-                section = "layout";
-            } else if (content == "[[layout.objects]]") {
-                section = "layout.objects";
-                result.layout.objects.emplace_back();
-                objectFields.emplace_back();
-            } else {
-                section = "other";
-            }
-            continue;
-        }
-
-        const std::size_t assignment = content.find('=');
-        if (assignment == std::string::npos) {
-            continue;
-        }
-        const std::string key = trim(content.substr(0, assignment));
-        const std::string context = configPath + ":" + std::to_string(lineNumber);
-        const std::string value = trim(content.substr(assignment + 1));
-        if (section.empty() &&
-            (key == "base_model" || key == "face_count" ||
-             key == "voronoi_density" || key == "model_scale")) {
-            if (key == "base_model") {
-                if (foundBaseModel) {
-                    throw std::runtime_error(context + ": duplicate base_model attribute");
-                }
-                if (value.empty() || (value.front() != '"' && value.front() != '\'')) {
-                    throw std::runtime_error(context + ": base_model must be a TOML string");
-                }
-                if (value.front() == '"') {
-                    std::istringstream parser(value);
-                    parser >> std::quoted(result.baseModel);
-                    parser >> std::ws;
-                    if (!parser || !parser.eof()) {
-                        throw std::runtime_error(context + ": invalid base_model string");
-                    }
-                } else {
-                    const std::size_t closingQuote = value.find('\'', 1);
-                    if (closingQuote == std::string::npos ||
-                        !trim(value.substr(closingQuote + 1)).empty()) {
-                        throw std::runtime_error(context + ": invalid base_model string");
-                    }
-                    result.baseModel = value.substr(1, closingQuote - 1);
-                }
-                if (result.baseModel.empty()) {
-                    throw std::runtime_error(
-                        context + ": base_model filepath must not be empty");
-                }
-                foundBaseModel = true;
-            } else if (key == "model_scale") {
-                if (foundModelScale) {
-                    throw std::runtime_error(context + ": duplicate model_scale attribute");
-                }
-                double scale = 0.0;
-                std::istringstream parser(value);
-                parser >> scale;
-                if (parser.fail()) {
-                    throw std::runtime_error(context + ": model_scale must be a positive number");
-                }
-                parser >> std::ws;
-                if (!parser.eof() || !std::isfinite(scale) || scale <= 0.0 ||
-                    scale > std::numeric_limits<float>::max()) {
-                    throw std::runtime_error(
-                        context + ": model_scale must be a positive finite number");
-                }
-                result.modelScale = static_cast<float>(scale);
-                foundModelScale = true;
-            } else if (key == "face_count") {
-                if (foundFaceCount) {
-                    throw std::runtime_error(context + ": duplicate face_count attribute");
-                }
-                const char* begin = value.data();
-                const char* end = begin + value.size();
-                const auto parsed = std::from_chars(begin, end, result.faceCount);
-                if (value.empty() || parsed.ec != std::errc{} || parsed.ptr != end) {
-                    throw std::runtime_error(
-                        context + ": face_count must be a non-negative integer");
-                }
-                foundFaceCount = true;
-            } else {
-                if (foundVoronoiDensity) {
-                    throw std::runtime_error(
-                        context + ": duplicate voronoi_density attribute");
-                }
-                std::istringstream parser(value);
-                parser >> result.voronoiDensity;
-                if (parser.fail()) {
-                    throw std::runtime_error(
-                        context + ": voronoi_density must be a positive finite number");
-                }
-                parser >> std::ws;
-                if (!parser.eof() || !std::isfinite(result.voronoiDensity) ||
-                    result.voronoiDensity <= 0.0) {
-                    throw std::runtime_error(
-                        context + ": voronoi_density must be a positive finite number");
-                }
-                foundVoronoiDensity = true;
-            }
-        } else if (section == "layout") {
-            const auto parseLayoutNumber = [&](double& destination, bool& found,
-                                               bool allowZero) {
-                if (found) {
-                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
-                }
-                std::istringstream parser(value);
-                parser >> destination;
-                if (parser.fail()) {
-                    throw std::runtime_error(context + ": " + key + " must be a number");
-                }
-                parser >> std::ws;
-                if (!parser.eof() || !std::isfinite(destination) ||
-                    (allowZero ? destination < 0.0 : destination <= 0.0)) {
-                    throw std::runtime_error(context + ": invalid value for " + key);
-                }
-                found = true;
-            };
-            if (key == "object_range") {
-                parseLayoutNumber(result.layout.objectRange, foundObjectRange, true);
-            } else if (key == "prism_range") {
-                parseLayoutNumber(result.layout.prismRange, foundPrismRange, true);
-            } else if (key == "attempts_per_area") {
-                parseLayoutNumber(result.layout.attemptsPerArea,
-                                  foundAttemptsPerArea, true);
-            } else if (key == "min_footprint_size") {
-                parseLayoutNumber(result.layout.minFootprintSize,
-                                  foundMinFootprintSize, false);
-            } else if (key == "max_footprint_size") {
-                parseLayoutNumber(result.layout.maxFootprintSize,
-                                  foundMaxFootprintSize, false);
-            } else if (key == "min_height") {
-                parseLayoutNumber(result.layout.minHeight, foundMinHeight, false);
-            } else if (key == "max_height") {
-                parseLayoutNumber(result.layout.maxHeight, foundMaxHeight, false);
-            } else if (key == "rotation_mode") {
-                if (foundRotationMode) {
-                    throw std::runtime_error(context + ": duplicate rotation_mode attribute");
-                }
-                result.layout.rotationMode = parseRotationMode(value, context);
-                foundRotationMode = true;
-            } else if (key == "rotation_degrees") {
-                if (foundRotationDegrees) {
-                    throw std::runtime_error(context + ": duplicate rotation_degrees attribute");
-                }
-                double degrees = 0.0;
-                std::istringstream parser(value);
-                parser >> degrees;
-                if (parser.fail()) {
-                    throw std::runtime_error(context + ": rotation_degrees must be a number");
-                }
-                parser >> std::ws;
-                if (!parser.eof() || !std::isfinite(degrees) ||
-                    std::abs(degrees) > std::numeric_limits<float>::max()) {
-                    throw std::runtime_error(context + ": invalid rotation_degrees value");
-                }
-                foundRotationDegrees = true;
-                result.layout.constantRotationRadians =
-                    glm::radians(static_cast<float>(degrees));
-            }
-        } else if (section == "layout.objects") {
-            LayoutObjectConfig& object = result.layout.objects.back();
-            ObjectFields& fields = objectFields.back();
-            const auto parseObjectNumber = [&](double& destination, bool& found,
-                                               bool positive) {
-                if (found) {
-                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
-                }
-                std::istringstream parser(value);
-                parser >> destination;
-                if (parser.fail()) {
-                    throw std::runtime_error(context + ": " + key + " must be a number");
-                }
-                parser >> std::ws;
-                if (!parser.eof() || !std::isfinite(destination) ||
-                    (positive ? destination <= 0.0 : destination < 0.0)) {
-                    throw std::runtime_error(context + ": invalid value for " + key);
-                }
-                found = true;
-            };
-            if (key == "path") {
-                if (fields.path) {
-                    throw std::runtime_error(context + ": duplicate path attribute");
-                }
-                object.path = parseTomlString(value, context, "path");
-                if (object.path.empty()) {
-                    throw std::runtime_error(context + ": object path must not be empty");
-                }
-                fields.path = true;
-            } else if (key == "weight") {
-                parseObjectNumber(object.weight, fields.weight, true);
-            } else if (key == "min_scale") {
-                parseObjectNumber(object.minScale, fields.minScale, true);
-            } else if (key == "max_scale") {
-                parseObjectNumber(object.maxScale, fields.maxScale, true);
-            } else if (key == "rotation_mode") {
-                if (fields.rotationMode) {
-                    throw std::runtime_error(context + ": duplicate rotation_mode attribute");
-                }
-                object.rotationMode = parseRotationMode(value, context);
-                fields.rotationMode = true;
-            } else {
-                throw std::runtime_error(context + ": unknown layout object setting '" + key + "'");
-            }
-        } else if (section == "other" &&
-                   (key == "base_model" || key == "model_scale" ||
-                    key == "face_count" ||
-                    key == "voronoi_density" || key == "attempts_per_area" ||
-                    key == "object_range" || key == "prism_range" ||
-                    key == "min_footprint_size" || key == "max_footprint_size" ||
-                    key == "min_height" || key == "max_height" ||
-                    key == "rotation_mode" || key == "rotation_degrees")) {
-            throw std::runtime_error(context + ": " + key + " is in the wrong TOML section");
-        } else if (section == "layout.objects" &&
-                   (key == "base_model" || key == "model_scale" ||
-                    key == "face_count" || key == "voronoi_density" ||
-                    key == "attempts_per_area" || key == "min_footprint_size" ||
-                    key == "object_range" || key == "prism_range" ||
-                    key == "max_footprint_size" || key == "min_height" ||
-                    key == "max_height" || key == "rotation_degrees")) {
-            throw std::runtime_error(context + ": " + key + " is in the wrong TOML section");
-        }
-    }
-
-    if (!foundBaseModel) {
-        throw std::runtime_error(configPath + ": missing top-level base_model string");
-    }
-    if (!foundModelScale) {
-        throw std::runtime_error(configPath + ": missing top-level model_scale number");
-    }
-    if (!foundFaceCount) {
-        throw std::runtime_error(configPath + ": missing top-level face_count integer");
-    }
-    if (!foundVoronoiDensity) {
-        throw std::runtime_error(configPath + ": missing top-level voronoi_density number");
-    }
-    if (!foundAttemptsPerArea || !foundMinFootprintSize || !foundMaxFootprintSize ||
-        !foundMinHeight || !foundMaxHeight || !foundRotationMode) {
-        throw std::runtime_error(configPath +
-                                 ": [layout] must define attempts_per_area, "
-                                 "min_footprint_size, max_footprint_size, min_height, "
-                                 "max_height, and rotation_mode");
-    }
-    if (result.layout.objectRange > result.layout.prismRange) {
-        throw std::runtime_error(
-            configPath + ": [layout] object_range cannot exceed prism_range");
-    }
-    if (result.layout.minFootprintSize > result.layout.maxFootprintSize) {
-        throw std::runtime_error(configPath +
-                                 ": min_footprint_size cannot exceed max_footprint_size");
-    }
-    if (result.layout.minHeight > result.layout.maxHeight) {
-        throw std::runtime_error(configPath + ": min_height cannot exceed max_height");
-    }
-    if ((result.layout.rotationMode == RotationMode::Constant ||
-         result.layout.rotationMode == RotationMode::QuarterTurn) &&
-        !foundRotationDegrees) {
-        throw std::runtime_error(
-            configPath +
-            ": [layout] rotation_mode = \"constant\" or \"quarter_turn\" requires "
-            "rotation_degrees");
-    }
-    for (std::size_t i = 0; i < result.layout.objects.size(); ++i) {
-        const LayoutObjectConfig& object = result.layout.objects[i];
-        const ObjectFields& fields = objectFields[i];
-        if (!fields.path || !fields.weight || !fields.minScale ||
-            !fields.maxScale || !fields.rotationMode) {
-            throw std::runtime_error(configPath +
-                                     ": each [[layout.objects]] entry must define path, "
-                                     "weight, min_scale, max_scale, and rotation_mode");
-        }
-        if (object.minScale > object.maxScale) {
-            throw std::runtime_error(configPath +
-                                     ": object min_scale cannot exceed max_scale");
-        }
-        if (object.maxScale > std::numeric_limits<float>::max() * 0.5) {
-            throw std::runtime_error(configPath +
-                                     ": object max_scale is too large for model coordinates");
-        }
-        if ((object.rotationMode == RotationMode::Constant ||
-             object.rotationMode == RotationMode::QuarterTurn) &&
-            !foundRotationDegrees) {
-            throw std::runtime_error(
-                configPath +
-                ": object constant or quarter_turn rotation requires layout rotation_degrees");
-        }
-    }
-    return result;
+    auto* error = reinterpret_cast<JpegErrorState*>(common->err);
+    (*common->err->format_message)(common, error->message);
+    std::longjmp(error->jumpBuffer, 1);
 }
+
+struct RgbImage {
+    unsigned int width{};
+    unsigned int height{};
+    std::vector<unsigned char> pixels;
+};
+
+RgbImage loadJpeg(const std::string& path)
+{
+    std::unique_ptr<JpegLoadState> state = std::make_unique<JpegLoadState>();
+    state->file = std::fopen(path.c_str(), "rb");
+    if (state->file == nullptr) {
+        throw std::runtime_error("could not open background image: " + path);
+    }
+
+    state->decoder.err = jpeg_std_error(&state->error.manager);
+    state->error.manager.error_exit = jpegErrorExit;
+    if (setjmp(state->error.jumpBuffer) != 0) {
+        if (state->decoderCreated) {
+            jpeg_destroy_decompress(&state->decoder);
+        }
+        std::fclose(state->file);
+        std::free(state->pixels);
+        throw std::runtime_error("could not decode background image " + path + ": " +
+                                 state->error.message);
+    }
+
+    jpeg_create_decompress(&state->decoder);
+    state->decoderCreated = true;
+    jpeg_stdio_src(&state->decoder, state->file);
+    jpeg_read_header(&state->decoder, TRUE);
+    state->decoder.out_color_space = JCS_RGB;
+    jpeg_start_decompress(&state->decoder);
+    if (state->decoder.output_components != 3 ||
+        state->decoder.output_width == 0 || state->decoder.output_height == 0) {
+        jpeg_destroy_decompress(&state->decoder);
+        state->decoderCreated = false;
+        std::fclose(state->file);
+        throw std::runtime_error("background image must decode to RGB pixels: " + path);
+    }
+
+    const std::size_t width = state->decoder.output_width;
+    const std::size_t height = state->decoder.output_height;
+    if (width > std::numeric_limits<std::size_t>::max() / 3 ||
+        height > std::numeric_limits<std::size_t>::max() / (width * 3)) {
+        jpeg_destroy_decompress(&state->decoder);
+        state->decoderCreated = false;
+        std::fclose(state->file);
+        throw std::runtime_error("background image dimensions are too large: " + path);
+    }
+    const std::size_t rowSize = width * 3;
+    const std::size_t imageSize = rowSize * height;
+    state->pixels = static_cast<unsigned char*>(std::malloc(imageSize));
+    if (state->pixels == nullptr) {
+        jpeg_destroy_decompress(&state->decoder);
+        state->decoderCreated = false;
+        std::fclose(state->file);
+        throw std::bad_alloc();
+    }
+    while (state->decoder.output_scanline < state->decoder.output_height) {
+        JSAMPROW row = state->pixels +
+            static_cast<std::size_t>(state->decoder.output_scanline) * rowSize;
+        jpeg_read_scanlines(&state->decoder, &row, 1);
+    }
+    jpeg_finish_decompress(&state->decoder);
+    jpeg_destroy_decompress(&state->decoder);
+    state->decoderCreated = false;
+    std::fclose(state->file);
+    state->file = nullptr;
+
+    RgbImage image;
+    image.width = static_cast<unsigned int>(width);
+    image.height = static_cast<unsigned int>(height);
+    image.pixels.assign(state->pixels, state->pixels + imageSize);
+    std::free(state->pixels);
+    state->pixels = nullptr;
+    return image;
+}
+
+GLuint createCubemapFromCross(const std::string& path)
+{
+    const RgbImage image = loadJpeg(path);
+    if (image.width % 3 != 0 || image.height % 4 != 0 ||
+        image.width / 3 != image.height / 4) {
+        throw std::runtime_error(
+            "background image must be a 3-by-4 cubemap cross with square faces: " + path);
+    }
+
+    const unsigned int faceSize = image.width / 3;
+    struct FaceSource {
+        GLenum target;
+        unsigned int column;
+        unsigned int row;
+        bool flipX;
+        bool flipY;
+    };
+    const FaceSource faces[] = {
+        {GL_TEXTURE_CUBE_MAP_POSITIVE_X, 2, 1, false, true},
+        {GL_TEXTURE_CUBE_MAP_NEGATIVE_X, 0, 1, false, true},
+        {GL_TEXTURE_CUBE_MAP_POSITIVE_Y, 1, 0, false, true},
+        {GL_TEXTURE_CUBE_MAP_NEGATIVE_Y, 1, 2, false, true},
+        {GL_TEXTURE_CUBE_MAP_POSITIVE_Z, 1, 1, false, true},
+        {GL_TEXTURE_CUBE_MAP_NEGATIVE_Z, 1, 3, true, false}
+    };
+    std::vector<unsigned char> facePixels(
+        static_cast<std::size_t>(faceSize) * faceSize * 3);
+    GLuint cubemap = 0;
+    gl.GenTextures(1, &cubemap);
+    gl.BindTexture(GL_TEXTURE_CUBE_MAP, cubemap);
+    for (const FaceSource& face : faces) {
+        for (unsigned int y = 0; y < faceSize; ++y) {
+            const unsigned int sourceY = face.row * faceSize +
+                (face.flipY ? y : faceSize - 1 - y);
+            for (unsigned int x = 0; x < faceSize; ++x) {
+                const unsigned int sourceX = face.column * faceSize +
+                    (face.flipX ? faceSize - 1 - x : x);
+                const std::size_t sourceOffset =
+                    (static_cast<std::size_t>(sourceY) * image.width + sourceX) * 3;
+                const std::size_t destinationOffset =
+                    (static_cast<std::size_t>(y) * faceSize + x) * 3;
+                std::copy_n(image.pixels.data() + sourceOffset, 3,
+                            facePixels.data() + destinationOffset);
+            }
+        }
+        gl.TexImage2D(face.target, 0, GL_RGB8, static_cast<GLsizei>(faceSize),
+                      static_cast<GLsizei>(faceSize), 0, GL_RGB, GL_UNSIGNED_BYTE,
+                      facePixels.data());
+    }
+    gl.TexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    gl.TexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    gl.TexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    gl.TexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    gl.TexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
+    gl.BindTexture(GL_TEXTURE_CUBE_MAP, 0);
+    return cubemap;
+}
+
 
 struct Camera {
     glm::vec3 position{2.8f, 2.1f, 3.8f};
@@ -492,6 +244,7 @@ struct RenderVertex {
     glm::vec3 position;
     glm::vec3 normal;
     glm::vec3 color;
+    glm::vec4 phong;
 };
 
 struct SplitMesh {
@@ -680,7 +433,7 @@ SplitMesh buildSplitMesh(const std::vector<Polygon>& regions)
         const glm::vec3 color = polygonColor(colorIndex++);
         const std::uint32_t firstVertex = static_cast<std::uint32_t>(mesh.vertices.size());
         for (const auto& point : points) {
-            mesh.vertices.push_back({point, region.normal(), color});
+            mesh.vertices.push_back({point, region.normal(), color, glm::vec4{0.0f}});
         }
         for (std::size_t point = 1; point + 1 < points.size(); ++point) {
             mesh.indices.push_back(firstVertex);
@@ -713,6 +466,7 @@ glm::vec3 layoutBasisU(const glm::vec3& normal)
 SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
                                 const Polygon& region,
                                 const LayoutConfig& config,
+                                const std::vector<Material>& materials,
                                 const std::vector<LayoutObjectModel>& objectModels,
                                 bool includeObjects,
                                 const std::vector<Layout::Placement>* initialPrisms,
@@ -773,6 +527,11 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
         const glm::vec3& offset = std::get<0>(placement);
         const float rotation = std::get<1>(placement);
         const Layout::PlacementObject& placementObject = std::get<2>(placement);
+        const std::size_t materialIndex = std::get<3>(placement);
+        if (materialIndex >= materials.size()) {
+            throw std::runtime_error("layout placement references an invalid material");
+        }
+        const Material& material = materials[materialIndex];
         const Obj* object = nullptr;
         double objectScale = 1.0;
         float objectMinimumY = 0.0f;
@@ -815,8 +574,11 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
             const glm::vec3 worldNormal = glm::normalize(
                 basisU * rotatedNormal.x + basisV * rotatedNormal.z +
                 normal * rotatedNormal.y);
-            mesh.vertices.push_back({worldPosition, worldNormal,
-                                     glm::vec3{0.72f, 0.48f, 0.28f}});
+            mesh.vertices.push_back({
+                worldPosition, worldNormal, material.color,
+                {material.ambient, material.diffuse, material.specular,
+                 material.shininess}
+            });
         }
         for (const Obj::Triangle& triangle : object->triangles()) {
             for (std::uint32_t index : triangle) {
@@ -994,9 +756,49 @@ int main(int argc, char** argv)
         }
         glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
         gl.Enable(GL_DEPTH_TEST);
+        gl.Enable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
         const GLuint program = createProgram("shaders/vertex.glsl",
                                              "shaders/fragment.glsl");
+        const GLuint backgroundProgram = createProgram(
+            "shaders/background_vertex.glsl",
+            "shaders/background_fragment.glsl");
+        const GLuint backgroundCubemap =
+            createCubemapFromCross("assets/background.jpg");
+        const GLint backgroundViewLocation =
+            gl.GetUniformLocation(backgroundProgram, "uView");
+        const GLint backgroundProjectionLocation =
+            gl.GetUniformLocation(backgroundProgram, "uProjection");
+        const GLint backgroundSamplerLocation =
+            gl.GetUniformLocation(backgroundProgram, "uBackground");
+        constexpr std::array<float, 108> backgroundCubeVertices{
+            -1.0f,  1.0f, -1.0f, -1.0f, -1.0f, -1.0f,  1.0f, -1.0f, -1.0f,
+             1.0f, -1.0f, -1.0f,  1.0f,  1.0f, -1.0f, -1.0f,  1.0f, -1.0f,
+            -1.0f, -1.0f,  1.0f, -1.0f, -1.0f, -1.0f, -1.0f,  1.0f, -1.0f,
+            -1.0f,  1.0f, -1.0f, -1.0f,  1.0f,  1.0f, -1.0f, -1.0f,  1.0f,
+             1.0f, -1.0f, -1.0f,  1.0f, -1.0f,  1.0f,  1.0f,  1.0f,  1.0f,
+             1.0f,  1.0f,  1.0f,  1.0f,  1.0f, -1.0f,  1.0f, -1.0f, -1.0f,
+            -1.0f, -1.0f,  1.0f, -1.0f,  1.0f,  1.0f,  1.0f,  1.0f,  1.0f,
+             1.0f,  1.0f,  1.0f,  1.0f, -1.0f,  1.0f, -1.0f, -1.0f,  1.0f,
+            -1.0f,  1.0f, -1.0f,  1.0f,  1.0f, -1.0f,  1.0f,  1.0f,  1.0f,
+             1.0f,  1.0f,  1.0f, -1.0f,  1.0f,  1.0f, -1.0f,  1.0f, -1.0f,
+            -1.0f, -1.0f, -1.0f, -1.0f, -1.0f,  1.0f,  1.0f, -1.0f, -1.0f,
+             1.0f, -1.0f, -1.0f, -1.0f, -1.0f,  1.0f,  1.0f, -1.0f,  1.0f
+        };
+        GLuint backgroundVertexArray = 0;
+        GLuint backgroundVertexBuffer = 0;
+        gl.GenVertexArrays(1, &backgroundVertexArray);
+        gl.GenBuffers(1, &backgroundVertexBuffer);
+        gl.BindVertexArray(backgroundVertexArray);
+        gl.BindBuffer(GL_ARRAY_BUFFER, backgroundVertexBuffer);
+        gl.BufferData(GL_ARRAY_BUFFER, sizeof(backgroundCubeVertices),
+                      backgroundCubeVertices.data(), GL_STATIC_DRAW);
+        gl.VertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+        gl.EnableVertexAttribArray(0);
+        gl.BindVertexArray(0);
+        gl.UseProgram(backgroundProgram);
+        gl.Uniform1i(backgroundSamplerLocation, 0);
+
         auto createMesh = [](const std::vector<RenderVertex>& meshVertices,
                              const std::vector<std::uint32_t>& meshIndices,
                              GLuint& vertexArray,
@@ -1019,6 +821,9 @@ int main(int argc, char** argv)
             gl.VertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, sizeof(RenderVertex),
                                    reinterpret_cast<void*>(offsetof(RenderVertex, color)));
             gl.EnableVertexAttribArray(2);
+            gl.VertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(RenderVertex),
+                                   reinterpret_cast<void*>(offsetof(RenderVertex, phong)));
+            gl.EnableVertexAttribArray(3);
             gl.BindBuffer(GL_ELEMENT_ARRAY_BUFFER, elementBuffer);
             gl.BufferData(GL_ELEMENT_ARRAY_BUFFER,
                           static_cast<GLsizeiptr>(meshIndices.size() * sizeof(std::uint32_t)),
@@ -1027,10 +832,13 @@ int main(int argc, char** argv)
 
         std::vector<RenderVertex> modelVertices;
         modelVertices.reserve(vertices.size());
+        const Material& baseMaterial = config.materials[config.baseMaterial];
         for (const Obj::Vertex& vertex : vertices) {
             modelVertices.push_back({glm::vec3{vertex.position[0], vertex.position[1], vertex.position[2]},
                                      glm::vec3{vertex.normal[0], vertex.normal[1], vertex.normal[2]},
-                                     glm::vec3{1.0f, 1.0f, 1.0f}});
+                                     baseMaterial.color,
+                                     {baseMaterial.ambient, baseMaterial.diffuse,
+                                      baseMaterial.specular, baseMaterial.shininess}});
         }
         std::vector<std::uint32_t> modelIndices;
         modelIndices.reserve(triangles.size() * 3);
@@ -1094,7 +902,8 @@ int main(int argc, char** argv)
                         layoutState->generatedPrismPlacements.clear();
                         layoutState->mesh = buildRegionLayoutMesh(
                             *layoutState->polygon, *layoutState->region, config.layout,
-                            layoutObjectModels, lod == LayoutLod::Full,
+                            config.materials, layoutObjectModels,
+                            lod == LayoutLod::Full,
                             initialPrisms,
                             layoutState->generatedPrismPlacements,
                             layoutState->cancelRequested);
@@ -1266,6 +1075,21 @@ int main(int argc, char** argv)
             const glm::mat4 view = glm::lookAt(camera.position,
                                                camera.position + camera.forward(),
                                                glm::vec3{0.0f, 1.0f, 0.0f});
+            gl.UseProgram(backgroundProgram);
+            gl.UniformMatrix4fv(backgroundViewLocation, 1, GL_FALSE,
+                                glm::value_ptr(glm::mat4{glm::mat3{view}}));
+            gl.UniformMatrix4fv(backgroundProjectionLocation, 1, GL_FALSE,
+                                glm::value_ptr(projection));
+            gl.DepthFunc(GL_LEQUAL);
+            gl.DepthMask(GL_FALSE);
+            gl.ActiveTexture(GL_TEXTURE0);
+            gl.BindTexture(GL_TEXTURE_CUBE_MAP, backgroundCubemap);
+            gl.BindVertexArray(backgroundVertexArray);
+            gl.DrawArrays(GL_TRIANGLES, 0, 36);
+            gl.DepthMask(GL_TRUE);
+            gl.DepthFunc(GL_LESS);
+
+            gl.UseProgram(program);
             gl.UniformMatrix4fv(modelLocation, 1, GL_FALSE, glm::value_ptr(model));
             gl.UniformMatrix4fv(viewLocation, 1, GL_FALSE, glm::value_ptr(view));
             gl.UniformMatrix4fv(projectionLocation, 1, GL_FALSE,
@@ -1307,6 +1131,10 @@ int main(int argc, char** argv)
         gl.DeleteBuffers(1, &splitElementBuffer);
         gl.DeleteBuffers(1, &splitVertexBuffer);
         gl.DeleteVertexArrays(1, &splitVertexArray);
+        gl.DeleteBuffers(1, &backgroundVertexBuffer);
+        gl.DeleteVertexArrays(1, &backgroundVertexArray);
+        gl.DeleteTextures(1, &backgroundCubemap);
+        gl.DeleteProgram(backgroundProgram);
         gl.DeleteProgram(program);
         glfwDestroyWindow(window);
         glfwTerminate();

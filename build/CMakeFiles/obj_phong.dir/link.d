@@ -2,11 +2,13 @@ obj_phong: \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o \
+  CMakeFiles/obj_phong.dir/src/config.cpp.o \
   CMakeFiles/obj_phong.dir/src/main.cpp.o \
   CMakeFiles/obj_phong.dir/src/obj.cpp.o \
   CMakeFiles/obj_phong.dir/src/polygon.cpp.o \
   CMakeFiles/obj_phong.dir/src/layout.cpp.o \
   /usr/lib64/libglfw.so.3.4 \
+  /usr/lib64/libjpeg.so \
   /usr/lib64/libGLX.so \
   /usr/lib64/libOpenGL.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
@@ -55,6 +57,8 @@ obj_phong: \
 
 /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o:
 
+CMakeFiles/obj_phong.dir/src/config.cpp.o:
+
 CMakeFiles/obj_phong.dir/src/main.cpp.o:
 
 CMakeFiles/obj_phong.dir/src/obj.cpp.o:
@@ -64,6 +68,8 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.o:
 CMakeFiles/obj_phong.dir/src/layout.cpp.o:
 
 /usr/lib64/libglfw.so.3.4:
+
+/usr/lib64/libjpeg.so:
 
 /usr/lib64/libGLX.so:
 

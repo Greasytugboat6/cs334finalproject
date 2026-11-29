@@ -22,6 +22,12 @@ struct GLApi {
     PFNGLUNIFORMMATRIX4FVPROC UniformMatrix4fv{};
     PFNGLUNIFORM3FPROC Uniform3f{};
     PFNGLUNIFORM1IPROC Uniform1i{};
+    PFNGLGENTEXTURESPROC GenTextures{};
+    PFNGLBINDTEXTUREPROC BindTexture{};
+    PFNGLDELETETEXTURESPROC DeleteTextures{};
+    PFNGLTEXIMAGE2DPROC TexImage2D{};
+    PFNGLTEXPARAMETERIPROC TexParameteri{};
+    PFNGLACTIVETEXTUREPROC ActiveTexture{};
     PFNGLGENVERTEXARRAYSPROC GenVertexArrays{};
     PFNGLBINDVERTEXARRAYPROC BindVertexArray{};
     PFNGLDELETEVERTEXARRAYSPROC DeleteVertexArrays{};
@@ -32,6 +38,8 @@ struct GLApi {
     PFNGLVERTEXATTRIBPOINTERPROC VertexAttribPointer{};
     PFNGLENABLEVERTEXATTRIBARRAYPROC EnableVertexAttribArray{};
     PFNGLENABLEPROC Enable{};
+    PFNGLDEPTHMASKPROC DepthMask{};
+    PFNGLDEPTHFUNCPROC DepthFunc{};
     PFNGLVIEWPORTPROC Viewport{};
     PFNGLCLEARCOLORPROC ClearColor{};
     PFNGLCLEARPROC Clear{};
@@ -60,6 +68,12 @@ struct GLApi {
         LOAD_GL(UniformMatrix4fv, UNIFORMMATRIX4FV, UniformMatrix4fv);
         LOAD_GL(Uniform3f, UNIFORM3F, Uniform3f);
         LOAD_GL(Uniform1i, UNIFORM1I, Uniform1i);
+        LOAD_GL(GenTextures, GENTEXTURES, GenTextures);
+        LOAD_GL(BindTexture, BINDTEXTURE, BindTexture);
+        LOAD_GL(DeleteTextures, DELETETEXTURES, DeleteTextures);
+        LOAD_GL(TexImage2D, TEXIMAGE2D, TexImage2D);
+        LOAD_GL(TexParameteri, TEXPARAMETERI, TexParameteri);
+        LOAD_GL(ActiveTexture, ACTIVETEXTURE, ActiveTexture);
         LOAD_GL(GenVertexArrays, GENVERTEXARRAYS, GenVertexArrays);
         LOAD_GL(BindVertexArray, BINDVERTEXARRAY, BindVertexArray);
         LOAD_GL(DeleteVertexArrays, DELETEVERTEXARRAYS, DeleteVertexArrays);
@@ -70,6 +84,8 @@ struct GLApi {
         LOAD_GL(VertexAttribPointer, VERTEXATTRIBPOINTER, VertexAttribPointer);
         LOAD_GL(EnableVertexAttribArray, ENABLEVERTEXATTRIBARRAY, EnableVertexAttribArray);
         LOAD_GL(Enable, ENABLE, Enable);
+        LOAD_GL(DepthMask, DEPTHMASK, DepthMask);
+        LOAD_GL(DepthFunc, DEPTHFUNC, DepthFunc);
         LOAD_GL(Viewport, VIEWPORT, Viewport);
         LOAD_GL(ClearColor, CLEARCOLOR, ClearColor);
         LOAD_GL(Clear, CLEAR, Clear);

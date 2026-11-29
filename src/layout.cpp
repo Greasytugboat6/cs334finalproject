@@ -72,6 +72,37 @@ bool rectanglesOverlap(const glm::dvec2& aCenter, double aWidth, double aDepth,
     return true;
 }
 
+bool rectangleFitsOnTop(const glm::dvec2& center,
+                        double width,
+                        double depth,
+                        double rotation,
+                        const glm::dvec2& supportCenter,
+                        double supportWidth,
+                        double supportDepth,
+                        double supportRotation)
+{
+    constexpr double epsilon = 1.0e-8;
+    const glm::dvec2 supportAxes[] = {
+        {std::cos(supportRotation), std::sin(supportRotation)},
+        {-std::sin(supportRotation), std::cos(supportRotation)}
+    };
+    const glm::dvec2 objectAxes[] = {
+        {std::cos(rotation), std::sin(rotation)},
+        {-std::sin(rotation), std::cos(rotation)}
+    };
+    const glm::dvec2 centerDifference = center - supportCenter;
+    for (std::size_t i = 0; i < 2; ++i) {
+        const double objectRadius =
+            width * 0.5 * std::abs(glm::dot(supportAxes[i], objectAxes[0])) +
+            depth * 0.5 * std::abs(glm::dot(supportAxes[i], objectAxes[1]));
+        if (std::abs(glm::dot(centerDifference, supportAxes[i])) + objectRadius >
+            (i == 0 ? supportWidth : supportDepth) * 0.5 - epsilon) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool fitsPolygon(const glm::dvec2& center,
                  double width,
                  double depth,
@@ -115,9 +146,18 @@ bool overlapsPlaced(const glm::dvec2& center,
                     double rotation,
                     const std::vector<glm::dvec2>& placedCenters,
                     const std::vector<glm::dvec2>& placedDimensions,
-                    const std::vector<double>& placedRotations)
+                    const std::vector<double>& placedRotations,
+                    const std::vector<double>& placedBaseHeights,
+                    const std::vector<double>& placedHeights,
+                    double baseHeight,
+                    double height)
 {
     for (std::size_t i = 0; i < placedCenters.size(); ++i) {
+        constexpr double epsilon = 1.0e-8;
+        if (baseHeight >= placedBaseHeights[i] + placedHeights[i] - epsilon ||
+            baseHeight + height <= placedBaseHeights[i] + epsilon) {
+            continue;
+        }
         if (rectanglesOverlap(center, width, depth, rotation, placedCenters[i],
                               placedDimensions[i].x, placedDimensions[i].y,
                               placedRotations[i])) {
@@ -237,16 +277,39 @@ Layout::Layout(const Polygon& polygon,
     std::uniform_real_distribution<double> aspectDistribution(0.65, 1.55);
     std::uniform_real_distribution<float> rotationDistribution(
         0.0f, 2.0f * 3.14159265358979323846f);
+    const auto makeMaterialDistribution = [](const std::vector<MaterialChoice>& choices) {
+        if (choices.empty()) {
+            throw std::invalid_argument("material choices must not be empty");
+        }
+        std::vector<double> weights;
+        weights.reserve(choices.size());
+        for (const MaterialChoice& choice : choices) {
+            weights.push_back(choice.weight);
+        }
+        return std::discrete_distribution<std::size_t>(weights.begin(), weights.end());
+    };
+    auto prismMaterialDistribution = makeMaterialDistribution(config.prismMaterials);
+    std::vector<std::discrete_distribution<std::size_t>> objectMaterialDistributions;
+    objectMaterialDistributions.reserve(config.objects.size());
+    for (const LayoutObjectConfig& object : config.objects) {
+        objectMaterialDistributions.push_back(makeMaterialDistribution(object.materials));
+    }
 
     std::vector<glm::dvec2> placedCenters;
     std::vector<glm::dvec2> placedDimensions;
     std::vector<double> placedRotations;
+    std::vector<double> placedBaseHeights;
+    std::vector<double> placedHeights;
+    std::vector<bool> placedPrisms;
     constexpr std::size_t desiredCount = 32;
     if (initialPrisms != nullptr) {
         placements_ = *initialPrisms;
         placedCenters.reserve(initialPrisms->size());
         placedDimensions.reserve(initialPrisms->size());
         placedRotations.reserve(initialPrisms->size());
+        placedBaseHeights.reserve(initialPrisms->size());
+        placedHeights.reserve(initialPrisms->size());
+        placedPrisms.reserve(initialPrisms->size());
         for (const Placement& placement : *initialPrisms) {
             const Obj* prism = std::get_if<Obj>(&std::get<2>(placement));
             if (prism == nullptr || prism->vertices().empty()) {
@@ -266,6 +329,9 @@ Layout::Layout(const Polygon& polygon,
             placedDimensions.push_back({maximum.x - minimum.x,
                                         maximum.z - minimum.z});
             placedRotations.push_back(std::get<1>(placement));
+            placedBaseHeights.push_back(0.0);
+            placedHeights.push_back(maximum.y - minimum.y);
+            placedPrisms.push_back(true);
         }
     }
     const double area = std::abs(polygon.area());
@@ -317,19 +383,26 @@ Layout::Layout(const Polygon& polygon,
             const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
             if (!fitsPolygon(center, width, depth, rotation, localPolygon) ||
                 overlapsPlaced(center, width, depth, rotation,
-                               placedCenters, placedDimensions, placedRotations)) {
+                               placedCenters, placedDimensions, placedRotations,
+                               placedBaseHeights, placedHeights, 0.0, height)) {
                 continue;
             }
 
             placedCenters.push_back(center);
             placedDimensions.push_back({width, depth});
             placedRotations.push_back(rotation);
+            placedBaseHeights.push_back(0.0);
+            placedHeights.push_back(height);
+            placedPrisms.push_back(true);
 
             const glm::vec3 worldPosition = origin +
                 basisU * static_cast<float>(center.x) +
                 basisV * static_cast<float>(center.y);
             Obj prism = makePrism(width, depth, height);
-            placements_.push_back({worldPosition - origin, rotation, std::move(prism)});
+            const std::size_t materialChoice =
+                prismMaterialDistribution(generator);
+            placements_.push_back({worldPosition - origin, rotation, std::move(prism),
+                                   config.prismMaterials[materialChoice].index});
         }
     }
 
@@ -381,23 +454,72 @@ Layout::Layout(const Polygon& polygon,
             rotation = objectLayoutRotation;
         }
         const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
-        if (!fitsPolygon(center, width, depth, rotation, localPolygon) ||
-            overlapsPlaced(center, width, depth, rotation,
-                           placedCenters, placedDimensions, placedRotations)) {
+        if (!fitsPolygon(center, width, depth, rotation, localPolygon)) {
+            continue;
+        }
+
+        const double objectHeight = extent.y * scale;
+        const bool collidesWithPrism = [&] {
+            for (std::size_t i = 0; i < placedCenters.size(); ++i) {
+                if (placedPrisms[i] &&
+                    rectanglesOverlap(center, width, depth, rotation,
+                                      placedCenters[i], placedDimensions[i].x,
+                                      placedDimensions[i].y, placedRotations[i])) {
+                    return true;
+                }
+            }
+            return false;
+        }();
+
+        double baseHeight = 0.0;
+        if (collidesWithPrism) {
+            bool foundSupport = false;
+            for (std::size_t i = 0; i < placedCenters.size(); ++i) {
+                if (!placedPrisms[i] ||
+                    !rectangleFitsOnTop(center, width, depth, rotation,
+                                        placedCenters[i], placedDimensions[i].x,
+                                        placedDimensions[i].y, placedRotations[i])) {
+                    continue;
+                }
+
+                const double candidateBaseHeight =
+                    placedBaseHeights[i] + placedHeights[i];
+                if (overlapsPlaced(center, width, depth, rotation,
+                                   placedCenters, placedDimensions, placedRotations,
+                                   placedBaseHeights, placedHeights,
+                                   candidateBaseHeight, objectHeight)) {
+                    continue;
+                }
+                baseHeight = candidateBaseHeight;
+                foundSupport = true;
+                break;
+            }
+            if (!foundSupport) {
+                continue;
+            }
+        } else if (overlapsPlaced(center, width, depth, rotation,
+                                  placedCenters, placedDimensions, placedRotations,
+                                  placedBaseHeights, placedHeights,
+                                  0.0, objectHeight)) {
             continue;
         }
 
         placedCenters.push_back(center);
         placedDimensions.push_back({width, depth});
         placedRotations.push_back(rotation);
+        placedBaseHeights.push_back(baseHeight);
+        placedHeights.push_back(objectHeight);
+        placedPrisms.push_back(false);
 
         const glm::vec3 worldPosition = origin +
             basisU * static_cast<float>(center.x) +
-            basisV * static_cast<float>(center.y);
+            basisV * static_cast<float>(center.y) +
+            normal * static_cast<float>(baseHeight);
         placements_.push_back({
             worldPosition - origin,
             rotation,
-            ObjectInstance{&sourceObject.model, scale, sourceObject.minimum.y}
+            ObjectInstance{&sourceObject.model, scale, sourceObject.minimum.y},
+            objectConfig.materials[objectMaterialDistributions[objectIndex](generator)].index
         });
         ++placedObjectCount;
         ++objectPlacementCount_;

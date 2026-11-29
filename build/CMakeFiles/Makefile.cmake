@@ -8,11 +8,8 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
   "/home/gdurrett/Documents/school/CS334/FinalProject/CMakeLists.txt"
-  "/home/gdurrett/Documents/school/CS334/FinalProject/assets/cube.obj"
   "CMakeFiles/4.3.0/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeSystem.cmake"
-  "/home/gdurrett/Documents/school/CS334/FinalProject/shaders/fragment.glsl"
-  "/home/gdurrett/Documents/school/CS334/FinalProject/shaders/vertex.glsl"
   "/usr/lib64/cmake/glfw3/glfw3Config.cmake"
   "/usr/lib64/cmake/glfw3/glfw3ConfigVersion.cmake"
   "/usr/lib64/cmake/glfw3/glfw3Targets-noconfig.cmake"
@@ -31,6 +28,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
   "/usr/share/cmake/Modules/Compiler/GNU-CXX.cmake"
   "/usr/share/cmake/Modules/Compiler/GNU.cmake"
+  "/usr/share/cmake/Modules/FindJPEG.cmake"
   "/usr/share/cmake/Modules/FindOpenGL.cmake"
   "/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake"
   "/usr/share/cmake/Modules/FindPackageMessage.cmake"
@@ -48,6 +46,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake/Modules/Platform/Linux-Initialize.cmake"
   "/usr/share/cmake/Modules/Platform/Linux.cmake"
   "/usr/share/cmake/Modules/Platform/UnixPaths.cmake"
+  "/usr/share/cmake/Modules/SelectLibraryConfigurations.cmake"
   "/usr/share/cmake/glm/glmConfig.cmake"
   "/usr/share/cmake/glm/glmConfigVersion.cmake"
   )
@@ -60,9 +59,6 @@ set(CMAKE_MAKEFILE_OUTPUTS
 
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
-  "assets/cube.obj"
-  "shaders/vertex.glsl"
-  "shaders/fragment.glsl"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 

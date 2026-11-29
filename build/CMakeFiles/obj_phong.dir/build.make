@@ -72,10 +72,24 @@ include CMakeFiles/obj_phong.dir/flags.make
 CMakeFiles/obj_phong.dir/codegen:
 .PHONY : CMakeFiles/obj_phong.dir/codegen
 
+CMakeFiles/obj_phong.dir/src/config.cpp.o: CMakeFiles/obj_phong.dir/flags.make
+CMakeFiles/obj_phong.dir/src/config.cpp.o: /home/gdurrett/Documents/school/CS334/FinalProject/src/config.cpp
+CMakeFiles/obj_phong.dir/src/config.cpp.o: CMakeFiles/obj_phong.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/obj_phong.dir/src/config.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/obj_phong.dir/src/config.cpp.o -MF CMakeFiles/obj_phong.dir/src/config.cpp.o.d -o CMakeFiles/obj_phong.dir/src/config.cpp.o -c /home/gdurrett/Documents/school/CS334/FinalProject/src/config.cpp
+
+CMakeFiles/obj_phong.dir/src/config.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/obj_phong.dir/src/config.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gdurrett/Documents/school/CS334/FinalProject/src/config.cpp > CMakeFiles/obj_phong.dir/src/config.cpp.i
+
+CMakeFiles/obj_phong.dir/src/config.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/obj_phong.dir/src/config.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gdurrett/Documents/school/CS334/FinalProject/src/config.cpp -o CMakeFiles/obj_phong.dir/src/config.cpp.s
+
 CMakeFiles/obj_phong.dir/src/main.cpp.o: CMakeFiles/obj_phong.dir/flags.make
 CMakeFiles/obj_phong.dir/src/main.cpp.o: /home/gdurrett/Documents/school/CS334/FinalProject/src/main.cpp
 CMakeFiles/obj_phong.dir/src/main.cpp.o: CMakeFiles/obj_phong.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/obj_phong.dir/src/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/obj_phong.dir/src/main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/obj_phong.dir/src/main.cpp.o -MF CMakeFiles/obj_phong.dir/src/main.cpp.o.d -o CMakeFiles/obj_phong.dir/src/main.cpp.o -c /home/gdurrett/Documents/school/CS334/FinalProject/src/main.cpp
 
 CMakeFiles/obj_phong.dir/src/main.cpp.i: cmake_force
@@ -89,7 +103,7 @@ CMakeFiles/obj_phong.dir/src/main.cpp.s: cmake_force
 CMakeFiles/obj_phong.dir/src/obj.cpp.o: CMakeFiles/obj_phong.dir/flags.make
 CMakeFiles/obj_phong.dir/src/obj.cpp.o: /home/gdurrett/Documents/school/CS334/FinalProject/src/obj.cpp
 CMakeFiles/obj_phong.dir/src/obj.cpp.o: CMakeFiles/obj_phong.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/obj_phong.dir/src/obj.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/obj_phong.dir/src/obj.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/obj_phong.dir/src/obj.cpp.o -MF CMakeFiles/obj_phong.dir/src/obj.cpp.o.d -o CMakeFiles/obj_phong.dir/src/obj.cpp.o -c /home/gdurrett/Documents/school/CS334/FinalProject/src/obj.cpp
 
 CMakeFiles/obj_phong.dir/src/obj.cpp.i: cmake_force
@@ -103,7 +117,7 @@ CMakeFiles/obj_phong.dir/src/obj.cpp.s: cmake_force
 CMakeFiles/obj_phong.dir/src/polygon.cpp.o: CMakeFiles/obj_phong.dir/flags.make
 CMakeFiles/obj_phong.dir/src/polygon.cpp.o: /home/gdurrett/Documents/school/CS334/FinalProject/src/polygon.cpp
 CMakeFiles/obj_phong.dir/src/polygon.cpp.o: CMakeFiles/obj_phong.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/obj_phong.dir/src/polygon.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/obj_phong.dir/src/polygon.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/obj_phong.dir/src/polygon.cpp.o -MF CMakeFiles/obj_phong.dir/src/polygon.cpp.o.d -o CMakeFiles/obj_phong.dir/src/polygon.cpp.o -c /home/gdurrett/Documents/school/CS334/FinalProject/src/polygon.cpp
 
 CMakeFiles/obj_phong.dir/src/polygon.cpp.i: cmake_force
@@ -117,7 +131,7 @@ CMakeFiles/obj_phong.dir/src/polygon.cpp.s: cmake_force
 CMakeFiles/obj_phong.dir/src/layout.cpp.o: CMakeFiles/obj_phong.dir/flags.make
 CMakeFiles/obj_phong.dir/src/layout.cpp.o: /home/gdurrett/Documents/school/CS334/FinalProject/src/layout.cpp
 CMakeFiles/obj_phong.dir/src/layout.cpp.o: CMakeFiles/obj_phong.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/obj_phong.dir/src/layout.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/obj_phong.dir/src/layout.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/obj_phong.dir/src/layout.cpp.o -MF CMakeFiles/obj_phong.dir/src/layout.cpp.o.d -o CMakeFiles/obj_phong.dir/src/layout.cpp.o -c /home/gdurrett/Documents/school/CS334/FinalProject/src/layout.cpp
 
 CMakeFiles/obj_phong.dir/src/layout.cpp.i: cmake_force
@@ -130,6 +144,7 @@ CMakeFiles/obj_phong.dir/src/layout.cpp.s: cmake_force
 
 # Object files for target obj_phong
 obj_phong_OBJECTS = \
+"CMakeFiles/obj_phong.dir/src/config.cpp.o" \
 "CMakeFiles/obj_phong.dir/src/main.cpp.o" \
 "CMakeFiles/obj_phong.dir/src/obj.cpp.o" \
 "CMakeFiles/obj_phong.dir/src/polygon.cpp.o" \
@@ -138,6 +153,7 @@ obj_phong_OBJECTS = \
 # External object files for target obj_phong
 obj_phong_EXTERNAL_OBJECTS =
 
+obj_phong: CMakeFiles/obj_phong.dir/src/config.cpp.o
 obj_phong: CMakeFiles/obj_phong.dir/src/main.cpp.o
 obj_phong: CMakeFiles/obj_phong.dir/src/obj.cpp.o
 obj_phong: CMakeFiles/obj_phong.dir/src/polygon.cpp.o
@@ -145,10 +161,11 @@ obj_phong: CMakeFiles/obj_phong.dir/src/layout.cpp.o
 obj_phong: CMakeFiles/obj_phong.dir/build.make
 obj_phong: CMakeFiles/obj_phong.dir/compiler_depend.ts
 obj_phong: /usr/lib64/libglfw.so.3.4
+obj_phong: /usr/lib64/libjpeg.so
 obj_phong: /usr/lib64/libGLX.so
 obj_phong: /usr/lib64/libOpenGL.so
 obj_phong: CMakeFiles/obj_phong.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable obj_phong"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/gdurrett/Documents/school/CS334/FinalProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable obj_phong"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/obj_phong.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

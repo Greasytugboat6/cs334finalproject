@@ -1,6 +1,7 @@
 #pragma once
 
 #include "obj.hpp"
+#include "material.hpp"
 
 #include <glm/glm.hpp>
 
@@ -35,6 +36,7 @@ struct LayoutObjectConfig {
     double minScale{0.1};
     double maxScale{0.2};
     RotationMode rotationMode{RotationMode::Individual};
+    std::vector<MaterialChoice> materials;
 };
 
 struct LayoutConfig {
@@ -47,6 +49,7 @@ struct LayoutConfig {
     double maxHeight{0.56};
     RotationMode rotationMode{RotationMode::Individual};
     float constantRotationRadians{};
+    std::vector<MaterialChoice> prismMaterials;
     std::vector<LayoutObjectConfig> objects;
 };
 
@@ -59,7 +62,7 @@ public:
     };
 
     using PlacementObject = std::variant<Obj, ObjectInstance>;
-    using Placement = std::tuple<glm::vec3, float, PlacementObject>;
+    using Placement = std::tuple<glm::vec3, float, PlacementObject, std::size_t>;
     Layout(const Polygon& polygon,
            const LayoutConfig& config,
            const glm::vec3& basisU,
