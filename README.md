@@ -8,6 +8,11 @@ view. OBJ position and normal indices may be positive or negative; polygon
 faces are triangulated. When normals are absent, smooth normals are generated
 from adjacent faces. Texture coordinates and material files are currently
 ignored.
+The renderer uses a 4096-pixel directional shadow map when supported by the
+graphics device. Bilinear percentage-closer filtering compares four nearby
+depth texels and interpolates their visibility, with an additional weighted
+3-by-3 filter for softer edges. It also uses depth-based screen-space ambient
+occlusion to add contact shadows and local shading around geometry.
 The `Obj` class in `src/obj.hpp` and `src/obj.cpp` owns each loaded mesh's
 vertices and indexed triangles; UV coordinates are not stored.
 Its `polygons()` method returns exterior boundary points and a normal for each

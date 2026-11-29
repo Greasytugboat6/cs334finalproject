@@ -19,15 +19,25 @@ struct GLApi {
     PFNGLDELETEPROGRAMPROC DeleteProgram{};
     PFNGLUSEPROGRAMPROC UseProgram{};
     PFNGLGETUNIFORMLOCATIONPROC GetUniformLocation{};
+    PFNGLGETINTEGERVPROC GetIntegerv{};
     PFNGLUNIFORMMATRIX4FVPROC UniformMatrix4fv{};
     PFNGLUNIFORM3FPROC Uniform3f{};
     PFNGLUNIFORM1IPROC Uniform1i{};
+    PFNGLUNIFORM1FPROC Uniform1f{};
+    PFNGLUNIFORM2FPROC Uniform2f{};
     PFNGLGENTEXTURESPROC GenTextures{};
     PFNGLBINDTEXTUREPROC BindTexture{};
     PFNGLDELETETEXTURESPROC DeleteTextures{};
     PFNGLTEXIMAGE2DPROC TexImage2D{};
     PFNGLTEXPARAMETERIPROC TexParameteri{};
     PFNGLACTIVETEXTUREPROC ActiveTexture{};
+    PFNGLGENFRAMEBUFFERSPROC GenFramebuffers{};
+    PFNGLBINDFRAMEBUFFERPROC BindFramebuffer{};
+    PFNGLDELETEFRAMEBUFFERSPROC DeleteFramebuffers{};
+    PFNGLFRAMEBUFFERTEXTURE2DPROC FramebufferTexture2D{};
+    PFNGLCHECKFRAMEBUFFERSTATUSPROC CheckFramebufferStatus{};
+    PFNGLDRAWBUFFERPROC DrawBuffer{};
+    PFNGLREADBUFFERPROC ReadBuffer{};
     PFNGLGENVERTEXARRAYSPROC GenVertexArrays{};
     PFNGLBINDVERTEXARRAYPROC BindVertexArray{};
     PFNGLDELETEVERTEXARRAYSPROC DeleteVertexArrays{};
@@ -43,6 +53,7 @@ struct GLApi {
     PFNGLVIEWPORTPROC Viewport{};
     PFNGLCLEARCOLORPROC ClearColor{};
     PFNGLCLEARPROC Clear{};
+    PFNGLCLEARDEPTHPROC ClearDepth{};
     PFNGLDRAWARRAYSPROC DrawArrays{};
     PFNGLDRAWELEMENTSPROC DrawElements{};
 
@@ -65,15 +76,25 @@ struct GLApi {
         LOAD_GL(DeleteProgram, DELETEPROGRAM, DeleteProgram);
         LOAD_GL(UseProgram, USEPROGRAM, UseProgram);
         LOAD_GL(GetUniformLocation, GETUNIFORMLOCATION, GetUniformLocation);
+        LOAD_GL(GetIntegerv, GETINTEGERV, GetIntegerv);
         LOAD_GL(UniformMatrix4fv, UNIFORMMATRIX4FV, UniformMatrix4fv);
         LOAD_GL(Uniform3f, UNIFORM3F, Uniform3f);
         LOAD_GL(Uniform1i, UNIFORM1I, Uniform1i);
+        LOAD_GL(Uniform1f, UNIFORM1F, Uniform1f);
+        LOAD_GL(Uniform2f, UNIFORM2F, Uniform2f);
         LOAD_GL(GenTextures, GENTEXTURES, GenTextures);
         LOAD_GL(BindTexture, BINDTEXTURE, BindTexture);
         LOAD_GL(DeleteTextures, DELETETEXTURES, DeleteTextures);
         LOAD_GL(TexImage2D, TEXIMAGE2D, TexImage2D);
         LOAD_GL(TexParameteri, TEXPARAMETERI, TexParameteri);
         LOAD_GL(ActiveTexture, ACTIVETEXTURE, ActiveTexture);
+        LOAD_GL(GenFramebuffers, GENFRAMEBUFFERS, GenFramebuffers);
+        LOAD_GL(BindFramebuffer, BINDFRAMEBUFFER, BindFramebuffer);
+        LOAD_GL(DeleteFramebuffers, DELETEFRAMEBUFFERS, DeleteFramebuffers);
+        LOAD_GL(FramebufferTexture2D, FRAMEBUFFERTEXTURE2D, FramebufferTexture2D);
+        LOAD_GL(CheckFramebufferStatus, CHECKFRAMEBUFFERSTATUS, CheckFramebufferStatus);
+        LOAD_GL(DrawBuffer, DRAWBUFFER, DrawBuffer);
+        LOAD_GL(ReadBuffer, READBUFFER, ReadBuffer);
         LOAD_GL(GenVertexArrays, GENVERTEXARRAYS, GenVertexArrays);
         LOAD_GL(BindVertexArray, BINDVERTEXARRAY, BindVertexArray);
         LOAD_GL(DeleteVertexArrays, DELETEVERTEXARRAYS, DeleteVertexArrays);
@@ -89,6 +110,7 @@ struct GLApi {
         LOAD_GL(Viewport, VIEWPORT, Viewport);
         LOAD_GL(ClearColor, CLEARCOLOR, ClearColor);
         LOAD_GL(Clear, CLEAR, Clear);
+        LOAD_GL(ClearDepth, CLEARDEPTH, ClearDepth);
         LOAD_GL(DrawArrays, DRAWARRAYS, DrawArrays);
         LOAD_GL(DrawElements, DRAWELEMENTS, DrawElements);
 #undef LOAD_GL

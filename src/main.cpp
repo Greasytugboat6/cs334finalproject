@@ -780,6 +780,9 @@ int main(int argc, char** argv)
         const GLuint backgroundProgram = createProgram(
             "shaders/background_vertex.glsl",
             "shaders/background_fragment.glsl");
+        const GLuint depthProgram = createProgram(
+            "shaders/depth_vertex.glsl",
+            "shaders/depth_fragment.glsl");
         const GLuint backgroundCubemap =
             createCubemapFromCross("assets/background.jpg");
         const GLint backgroundViewLocation =
@@ -788,6 +791,73 @@ int main(int argc, char** argv)
             gl.GetUniformLocation(backgroundProgram, "uProjection");
         const GLint backgroundSamplerLocation =
             gl.GetUniformLocation(backgroundProgram, "uBackground");
+
+        constexpr GLsizei requestedShadowMapSize = 4096;
+        GLint maximumTextureSize = 0;
+        gl.GetIntegerv(GL_MAX_TEXTURE_SIZE, &maximumTextureSize);
+        if (maximumTextureSize < 1) {
+            throw std::runtime_error("could not determine the maximum texture size");
+        }
+        const GLsizei shadowMapSize =
+            std::min(requestedShadowMapSize, static_cast<GLsizei>(maximumTextureSize));
+        if (shadowMapSize < requestedShadowMapSize) {
+            std::cout << "Shadow map limited to " << shadowMapSize
+                      << "x" << shadowMapSize
+                      << " by the graphics device.\n";
+        }
+        constexpr GLsizei sceneDepthWidth = 1024;
+        constexpr GLsizei sceneDepthHeight = 768;
+        GLuint shadowFramebuffer = 0;
+        GLuint shadowDepthTexture = 0;
+        GLuint sceneDepthFramebuffer = 0;
+        GLuint sceneDepthTexture = 0;
+        gl.GenTextures(1, &shadowDepthTexture);
+        gl.BindTexture(GL_TEXTURE_2D, shadowDepthTexture);
+        gl.TexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24,
+                      shadowMapSize, shadowMapSize, 0,
+                      GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+        gl.GenFramebuffers(1, &shadowFramebuffer);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, shadowFramebuffer);
+        gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
+                                GL_TEXTURE_2D, shadowDepthTexture, 0);
+        gl.DrawBuffer(GL_NONE);
+        gl.ReadBuffer(GL_NONE);
+        if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+            throw std::runtime_error("could not create the shadow-map framebuffer");
+        }
+
+        const auto createDepthTarget = [](GLsizei width, GLsizei height,
+                                          GLuint& framebuffer, GLuint& texture) {
+            gl.GenTextures(1, &texture);
+            gl.BindTexture(GL_TEXTURE_2D, texture);
+            gl.TexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, width, height,
+                          0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+            gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+            gl.GenFramebuffers(1, &framebuffer);
+            gl.BindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
+                                    GL_TEXTURE_2D, texture, 0);
+            gl.DrawBuffer(GL_NONE);
+            gl.ReadBuffer(GL_NONE);
+            if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+                throw std::runtime_error("could not create a depth-only framebuffer");
+            }
+        };
+        createDepthTarget(shadowMapSize, shadowMapSize,
+                          shadowFramebuffer, shadowDepthTexture);
+        createDepthTarget(sceneDepthWidth, sceneDepthHeight,
+                          sceneDepthFramebuffer, sceneDepthTexture);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
+        gl.BindTexture(GL_TEXTURE_2D, 0);
         constexpr std::array<float, 108> backgroundCubeVertices{
             -1.0f,  1.0f, -1.0f, -1.0f, -1.0f, -1.0f,  1.0f, -1.0f, -1.0f,
              1.0f, -1.0f, -1.0f,  1.0f,  1.0f, -1.0f, -1.0f,  1.0f, -1.0f,
@@ -879,7 +949,69 @@ int main(int argc, char** argv)
         const GLint lightLocation = gl.GetUniformLocation(program, "uLightDirection");
         const GLint cameraLocation = gl.GetUniformLocation(program, "uViewPosition");
         const GLint polygonColorsLocation = gl.GetUniformLocation(program, "uUsePolygonColors");
+        const GLint lightViewProjectionLocation =
+            gl.GetUniformLocation(program, "uLightViewProjection");
+        const GLint shadowSamplerLocation = gl.GetUniformLocation(program, "uShadowMap");
+        const GLint sceneDepthSamplerLocation =
+            gl.GetUniformLocation(program, "uSceneDepth");
+        const GLint viewportSizeLocation = gl.GetUniformLocation(program, "uViewportSize");
+        const GLint nearPlaneLocation = gl.GetUniformLocation(program, "uNearPlane");
+        const GLint farPlaneLocation = gl.GetUniformLocation(program, "uFarPlane");
+        const GLint aoStrengthLocation =
+            gl.GetUniformLocation(program, "uAmbientOcclusionStrength");
+        const GLint depthModelLocationForRender =
+            gl.GetUniformLocation(depthProgram, "uModel");
+        const GLint depthViewProjectionLocationForRender =
+            gl.GetUniformLocation(depthProgram, "uViewProjection");
         const glm::mat4 model{1.0f};
+        bool layoutsEnabled = true;
+        gl.UseProgram(program);
+        gl.Uniform1i(shadowSamplerLocation, 2);
+        gl.Uniform1i(sceneDepthSamplerLocation, 1);
+        gl.Uniform1f(aoStrengthLocation, 0.85f);
+        const glm::vec3 lightDirection =
+            glm::normalize(glm::vec3{0.5f, 1.0f, 0.4f});
+        float shadowRadius = config.layout.prismRange + 2.0f;
+        for (const Obj::Vertex& vertex : vertices) {
+            shadowRadius = std::max(
+                shadowRadius,
+                static_cast<float>(
+                    glm::length(glm::vec3{vertex.position[0], vertex.position[1],
+                                          vertex.position[2]}) +
+                    config.layout.prismRange + 2.0));
+        }
+        constexpr float nearPlane = 0.1f;
+        constexpr float farPlane = 100.0f;
+        const glm::mat4 lightView = glm::lookAt(
+            lightDirection * shadowRadius * 2.0f,
+            glm::vec3{0.0f},
+            glm::vec3{0.0f, 1.0f, 0.0f});
+        const glm::mat4 lightProjection = glm::ortho(
+            -shadowRadius, shadowRadius, -shadowRadius, shadowRadius,
+            nearPlane, shadowRadius * 4.0f);
+        const glm::mat4 lightViewProjection = lightProjection * lightView;
+        const auto drawDepthScene = [&](const glm::mat4& viewProjection,
+                                        bool useSplitMesh) {
+            gl.UseProgram(depthProgram);
+            gl.UniformMatrix4fv(depthViewProjectionLocationForRender, 1, GL_FALSE,
+                                glm::value_ptr(viewProjection));
+            gl.UniformMatrix4fv(depthModelLocationForRender, 1, GL_FALSE,
+                                glm::value_ptr(model));
+            gl.BindVertexArray(useSplitMesh ? splitVertexArray : modelVertexArray);
+            gl.DrawElements(GL_TRIANGLES,
+                            static_cast<GLsizei>(useSplitMesh
+                                ? splitMesh.indices.size() : modelIndices.size()),
+                            GL_UNSIGNED_INT, nullptr);
+            if (layoutsEnabled) {
+                for (const std::unique_ptr<DynamicLayout>& layout : dynamicLayouts) {
+                    if (layout->uploaded && layout->indexCount > 0) {
+                        gl.BindVertexArray(layout->vertexArray);
+                        gl.DrawElements(GL_TRIANGLES, layout->indexCount,
+                                        GL_UNSIGNED_INT, nullptr);
+                    }
+                }
+            }
+        };
         Camera camera;
         int framebufferWidth = 1000;
         int framebufferHeight = 720;
@@ -888,7 +1020,6 @@ int main(int argc, char** argv)
         double previousFrameTime = glfwGetTime();
         bool splitViewEnabled = false;
         bool vKeyWasPressed = false;
-        bool layoutsEnabled = true;
         bool lKeyWasPressed = false;
         const auto releaseLayoutGpu = [](DynamicLayout& layout) {
             if (!layout.uploaded) {
@@ -1083,9 +1214,6 @@ int main(int argc, char** argv)
                 }
             }
 
-            gl.ClearColor(0.08f, 0.10f, 0.14f, 1.0f);
-            gl.Clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-            gl.UseProgram(program);
             glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
             const glm::mat4 projection = glm::perspective(
                 glm::radians(45.0f),
@@ -1095,6 +1223,24 @@ int main(int argc, char** argv)
             const glm::mat4 view = glm::lookAt(camera.position,
                                                camera.position + camera.forward(),
                                                glm::vec3{0.0f, 1.0f, 0.0f});
+            const bool useSplitMesh = splitViewEnabled;
+
+            gl.BindFramebuffer(GL_FRAMEBUFFER, shadowFramebuffer);
+            gl.Viewport(0, 0, shadowMapSize, shadowMapSize);
+            gl.ClearDepth(1.0);
+            gl.Clear(GL_DEPTH_BUFFER_BIT);
+            drawDepthScene(lightViewProjection, useSplitMesh);
+
+            gl.BindFramebuffer(GL_FRAMEBUFFER, sceneDepthFramebuffer);
+            gl.Viewport(0, 0, sceneDepthWidth, sceneDepthHeight);
+            gl.ClearDepth(1.0);
+            gl.Clear(GL_DEPTH_BUFFER_BIT);
+            drawDepthScene(projection * view, useSplitMesh);
+
+            gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
+            gl.Viewport(0, 0, framebufferWidth, framebufferHeight);
+            gl.ClearColor(0.08f, 0.10f, 0.14f, 1.0f);
+            gl.Clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             gl.UseProgram(backgroundProgram);
             gl.UniformMatrix4fv(backgroundViewLocation, 1, GL_FALSE,
                                 glm::value_ptr(glm::mat4{glm::mat3{view}}));
@@ -1114,10 +1260,22 @@ int main(int argc, char** argv)
             gl.UniformMatrix4fv(viewLocation, 1, GL_FALSE, glm::value_ptr(view));
             gl.UniformMatrix4fv(projectionLocation, 1, GL_FALSE,
                                 glm::value_ptr(projection));
-            gl.Uniform3f(lightLocation, -0.5f, -1.0f, -0.4f);
+            gl.UniformMatrix4fv(lightViewProjectionLocation, 1, GL_FALSE,
+                                glm::value_ptr(lightViewProjection));
+            gl.Uniform3f(lightLocation, -lightDirection.x, -lightDirection.y,
+                         -lightDirection.z);
             gl.Uniform3f(cameraLocation, camera.position.x, camera.position.y,
                          camera.position.z);
+            gl.Uniform2f(viewportSizeLocation,
+                         static_cast<float>(std::max(framebufferWidth, 1)),
+                         static_cast<float>(std::max(framebufferHeight, 1)));
+            gl.Uniform1f(nearPlaneLocation, nearPlane);
+            gl.Uniform1f(farPlaneLocation, farPlane);
             gl.Uniform1i(polygonColorsLocation, splitViewEnabled ? 1 : 0);
+            gl.ActiveTexture(GL_TEXTURE1);
+            gl.BindTexture(GL_TEXTURE_2D, sceneDepthTexture);
+            gl.ActiveTexture(GL_TEXTURE2);
+            gl.BindTexture(GL_TEXTURE_2D, shadowDepthTexture);
             gl.BindVertexArray(splitViewEnabled ? splitVertexArray : modelVertexArray);
             gl.DrawElements(GL_TRIANGLES,
                             static_cast<GLsizei>(splitViewEnabled
@@ -1154,6 +1312,11 @@ int main(int argc, char** argv)
         gl.DeleteBuffers(1, &backgroundVertexBuffer);
         gl.DeleteVertexArrays(1, &backgroundVertexArray);
         gl.DeleteTextures(1, &backgroundCubemap);
+        gl.DeleteTextures(1, &shadowDepthTexture);
+        gl.DeleteFramebuffers(1, &shadowFramebuffer);
+        gl.DeleteTextures(1, &sceneDepthTexture);
+        gl.DeleteFramebuffers(1, &sceneDepthFramebuffer);
+        gl.DeleteProgram(depthProgram);
         gl.DeleteProgram(backgroundProgram);
         gl.DeleteProgram(program);
         glfwDestroyWindow(window);
