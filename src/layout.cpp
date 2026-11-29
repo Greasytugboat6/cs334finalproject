@@ -215,6 +215,7 @@ Layout::Layout(const Polygon& polygon,
                float layoutRotation,
                float objectLayoutRotation,
                const std::vector<LayoutObjectModel>& objectModels,
+               const LayoutObjectModel* boundaryObjectModel,
                bool includeObjects,
                const std::vector<Placement>* initialPrisms,
                const std::atomic<bool>& cancelRequested)
@@ -251,6 +252,11 @@ Layout::Layout(const Polygon& polygon,
     for (const glm::vec3& point : exterior) {
         const glm::vec3 relative = point - origin;
         localPolygon.push_back({glm::dot(relative, basisU), glm::dot(relative, basisV)});
+    }
+    double localPolygonAreaTwice = 0.0;
+    for (std::size_t edge = 0; edge < localPolygon.size(); ++edge) {
+        localPolygonAreaTwice += cross2(localPolygon[edge],
+                                       localPolygon[(edge + 1) % localPolygon.size()]);
     }
 
     double minU = std::numeric_limits<double>::max();
@@ -302,8 +308,142 @@ Layout::Layout(const Polygon& polygon,
     std::vector<double> placedHeights;
     std::vector<bool> placedPrisms;
     constexpr std::size_t desiredCount = 32;
+    std::size_t prismCount = initialPrisms == nullptr ? 0 : initialPrisms->size();
+    if (config.boundaryObject && boundaryObjectModel != nullptr) {
+        const BoundaryObjectConfig& boundaryConfig = *config.boundaryObject;
+        const glm::vec3 extent =
+            boundaryObjectModel->maximum - boundaryObjectModel->minimum;
+        const bool longitudinalX = extent.x >= extent.z;
+        const double modelLength = longitudinalX ? extent.x : extent.z;
+        const double transverseExtent = longitudinalX ? extent.z : extent.x;
+        if (modelLength > std::numeric_limits<float>::epsilon()) {
+            std::vector<double> materialWeights;
+            materialWeights.reserve(boundaryConfig.materials.size());
+            for (const MaterialChoice& choice : boundaryConfig.materials) {
+                materialWeights.push_back(choice.weight);
+            }
+            std::discrete_distribution<std::size_t> materialDistribution(
+                materialWeights.begin(), materialWeights.end());
+            std::uniform_real_distribution<double> scaleDistribution(
+                boundaryConfig.minScale, boundaryConfig.maxScale);
+            for (std::size_t edge = 0; edge < exterior.size(); ++edge) {
+                if (cancelRequested.load(std::memory_order_relaxed)) {
+                    return;
+                }
+                const bool external = polygon.externalSegments()[edge];
+                if (external && !boundaryConfig.includeExternal) {
+                    continue;
+                }
+                const glm::vec3 start = exterior[edge];
+                const glm::vec3 end = exterior[(edge + 1) % exterior.size()];
+                const glm::vec3 edgeVector = end - start;
+                const double segmentLength = glm::length(edgeVector);
+                if (segmentLength <= std::numeric_limits<double>::epsilon()) {
+                    continue;
+                }
+                if (!external) {
+                    const double localX = glm::dot(edgeVector, basisU);
+                    const double localY = glm::dot(edgeVector, basisV);
+                    constexpr double directionEpsilon = 1.0e-8;
+                    const bool facesPositive =
+                        localY > directionEpsilon ||
+                        (std::abs(localY) <= directionEpsilon &&
+                         localX > directionEpsilon);
+                    if (!facesPositive) {
+                        continue;
+                    }
+                }
+
+                const double baseScale = scaleDistribution(generator);
+                const double objectLength = modelLength * baseScale;
+                if (objectLength <= std::numeric_limits<double>::epsilon()) {
+                    continue;
+                }
+                const double requestedCount =
+                    boundaryConfig.stretchToFit
+                        ? std::max(1.0, std::round(segmentLength / objectLength))
+                        : std::floor(segmentLength / objectLength);
+                if (!std::isfinite(requestedCount) ||
+                    requestedCount >
+                        static_cast<double>(std::numeric_limits<std::size_t>::max())) {
+                    throw std::runtime_error(
+                        "boundary object count is too large for a polygon edge");
+                }
+                std::size_t count = static_cast<std::size_t>(requestedCount);
+                if (!boundaryConfig.stretchToFit) {
+                    if (count == 0) {
+                        continue;
+                    }
+                }
+                const double fittedLength =
+                    boundaryConfig.stretchToFit ? segmentLength / count : objectLength;
+                const double longitudinalScale = fittedLength / modelLength;
+                const double transverseScale = baseScale;
+                const glm::vec3 instanceScale = longitudinalX
+                    ? glm::vec3{static_cast<float>(longitudinalScale),
+                                static_cast<float>(baseScale),
+                                static_cast<float>(transverseScale)}
+                    : glm::vec3{static_cast<float>(transverseScale),
+                                static_cast<float>(baseScale),
+                                static_cast<float>(longitudinalScale)};
+                const glm::vec3 direction = glm::normalize(edgeVector);
+                const double localX = glm::dot(direction, basisU);
+                const double localZ = glm::dot(direction, basisV);
+                const float rotation = longitudinalX
+                    ? static_cast<float>(std::atan2(localZ, localX))
+                    : static_cast<float>(std::atan2(-localX, localZ));
+                const double width = longitudinalX
+                    ? fittedLength : extent.x * transverseScale;
+                const double depth = longitudinalX
+                    ? transverseExtent * transverseScale : fittedLength;
+                glm::dvec2 inward{};
+                if (external) {
+                    const glm::dvec2 edgeDirection{localX, localZ};
+                    inward = localPolygonAreaTwice > 0.0
+                        ? glm::dvec2{-edgeDirection.y, edgeDirection.x}
+                        : glm::dvec2{edgeDirection.y, -edgeDirection.x};
+                    inward = glm::normalize(inward) *
+                        ((longitudinalX ? transverseExtent : extent.x) *
+                         transverseScale * 0.5);
+                }
+                const std::size_t materialIndex =
+                    boundaryConfig.materials[materialDistribution(generator)].index;
+                for (std::size_t copy = 0; copy < count; ++copy) {
+                    const double along = segmentLength *
+                        (static_cast<double>(copy) + 0.5) / count;
+                    const glm::vec3 worldPosition = start +
+                        direction * static_cast<float>(along) +
+                        basisU * static_cast<float>(inward.x) +
+                        basisV * static_cast<float>(inward.y);
+                    const glm::vec3 offset = worldPosition - origin;
+                    const glm::dvec2 center{glm::dot(offset, basisU),
+                                            glm::dot(offset, basisV)};
+                    const double objectHeight = extent.y * baseScale;
+                    placedCenters.push_back(center);
+                    placedDimensions.push_back({width, depth});
+                    placedRotations.push_back(rotation);
+                    placedBaseHeights.push_back(0.0);
+                    placedHeights.push_back(objectHeight);
+                    placedPrisms.push_back(false);
+                    if (includeObjects) {
+                        placements_.push_back({
+                            offset, rotation,
+                            ObjectInstance{&boundaryObjectModel->model, instanceScale,
+                                           boundaryObjectModel->minimum.y},
+                            materialIndex
+                        });
+                    }
+                }
+            }
+        }
+    } else if (config.boundaryObject) {
+        throw std::invalid_argument(
+            "boundary object configuration requires a loaded boundary model");
+    }
+
     if (initialPrisms != nullptr) {
-        placements_ = *initialPrisms;
+        placements_.insert(placements_.end(), initialPrisms->begin(),
+                           initialPrisms->end());
         placedCenters.reserve(initialPrisms->size());
         placedDimensions.reserve(initialPrisms->size());
         placedRotations.reserve(initialPrisms->size());
@@ -342,7 +482,7 @@ Layout::Layout(const Polygon& polygon,
     }
     const std::size_t attemptCount = static_cast<std::size_t>(attemptsPerStep);
     for (int sizeStep = 0;
-         initialPrisms == nullptr && sizeStep < 5 && placements_.size() < desiredCount;
+         initialPrisms == nullptr && sizeStep < 5 && prismCount < desiredCount;
          ++sizeStep) {
         const double sizeFactor = 1.0 - sizeStep * 0.16;
         const double maxWidth = std::min(config.maxFootprintSize,
@@ -358,7 +498,7 @@ Layout::Layout(const Polygon& polygon,
         }
 
         for (std::size_t attempt = 0;
-             attempt < attemptCount && placements_.size() < desiredCount;
+             attempt < attemptCount && prismCount < desiredCount;
              ++attempt) {
             if (cancelRequested.load(std::memory_order_relaxed)) {
                 return;
@@ -403,6 +543,7 @@ Layout::Layout(const Polygon& polygon,
                 prismMaterialDistribution(generator);
             placements_.push_back({worldPosition - origin, rotation, std::move(prism),
                                    config.prismMaterials[materialChoice].index});
+            ++prismCount;
         }
     }
 
@@ -518,7 +659,8 @@ Layout::Layout(const Polygon& polygon,
         placements_.push_back({
             worldPosition - origin,
             rotation,
-            ObjectInstance{&sourceObject.model, scale, sourceObject.minimum.y},
+            ObjectInstance{&sourceObject.model, glm::vec3{static_cast<float>(scale)},
+                           sourceObject.minimum.y},
             objectConfig.materials[objectMaterialDistributions[objectIndex](generator)].index
         });
         ++placedObjectCount;

@@ -9,9 +9,13 @@
 
 class Polygon {
 public:
-    Polygon(std::vector<glm::vec3> exteriorPoints, glm::vec3 normal, std::size_t triangleCount);
+    Polygon(std::vector<glm::vec3> exteriorPoints,
+            glm::vec3 normal,
+            std::size_t triangleCount,
+            std::vector<bool> externalSegments = {});
 
     const std::vector<glm::vec3>& exteriorPoints() const;
+    const std::vector<bool>& externalSegments() const;
     const glm::vec3& normal() const;
     std::size_t triangleCount() const;
     double area() const;
@@ -20,6 +24,7 @@ public:
 
 private:
     std::vector<glm::vec3> exteriorPoints_;
+    std::vector<bool> externalSegments_;
     glm::vec3 normal_;
     std::size_t triangleCount_;
     double area_;

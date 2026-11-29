@@ -239,17 +239,31 @@ double calculateArea(const std::vector<glm::vec3>& points)
 
 } // namespace
 
-Polygon::Polygon(std::vector<glm::vec3> exteriorPoints, glm::vec3 normal, std::size_t triangleCount)
+Polygon::Polygon(std::vector<glm::vec3> exteriorPoints,
+                 glm::vec3 normal,
+                 std::size_t triangleCount,
+                 std::vector<bool> externalSegments)
     : exteriorPoints_(std::move(exteriorPoints)),
+      externalSegments_(std::move(externalSegments)),
       normal_(normal),
       triangleCount_(triangleCount),
       area_(calculateArea(exteriorPoints_))
 {
+    if (externalSegments_.empty()) {
+        externalSegments_.assign(exteriorPoints_.size(), true);
+    } else if (externalSegments_.size() != exteriorPoints_.size()) {
+        throw std::invalid_argument("polygon external-segment flags must match its edges");
+    }
 }
 
 const std::vector<glm::vec3>& Polygon::exteriorPoints() const
 {
     return exteriorPoints_;
+}
+
+const std::vector<bool>& Polygon::externalSegments() const
+{
+    return externalSegments_;
 }
 
 const glm::vec3& Polygon::normal() const
@@ -443,7 +457,9 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
             }
 
             std::vector<glm::vec3> exterior;
+            std::vector<bool> externalSegments;
             exterior.reserve(loop.size());
+            externalSegments.reserve(loop.size());
             for (glm::dvec2 point : loop) {
                 const glm::dvec3 world = {
                     origin[0] + unitU[0] * point.x + unitV[0] * point.y,
@@ -454,8 +470,51 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                                     static_cast<float>(world[1]),
                                     static_cast<float>(world[2])});
             }
+            const auto liesOnSegment = [pointQuantum, coordinateScale](
+                const glm::dvec2& point,
+                const glm::dvec2& start,
+                const glm::dvec2& end) {
+                const glm::dvec2 edge = end - start;
+                const double edgeLength = glm::length(edge);
+                if (edgeLength <= pointQuantum) {
+                    return false;
+                }
+                const double crossDistance =
+                    std::abs(cross2(edge, point - start)) / edgeLength;
+                const double along = glm::dot(point - start, edge) /
+                                     glm::dot(edge, edge);
+                const double epsilon = coordinateScale * 1.0e-8;
+                return crossDistance <= epsilon && along >= -epsilon &&
+                       along <= 1.0 + epsilon;
+            };
+            for (std::size_t edge = 0; edge < loop.size(); ++edge) {
+                bool isExternal = false;
+                const glm::dvec2& edgeStart = loop[edge];
+                const glm::dvec2& edgeEnd = loop[(edge + 1) % loop.size()];
+                for (std::size_t sourceEdge = 0;
+                     sourceEdge < exteriorPoints_.size(); ++sourceEdge) {
+                    if (!externalSegments_[sourceEdge]) {
+                        continue;
+                    }
+                    const glm::dvec3 relativeStart =
+                        toDvec3(exteriorPoints_[sourceEdge]) - origin;
+                    const glm::dvec3 relativeEnd =
+                        toDvec3(exteriorPoints_[(sourceEdge + 1) %
+                                                exteriorPoints_.size()]) - origin;
+                    const glm::dvec2 sourceStart{glm::dot(relativeStart, unitU),
+                                                 glm::dot(relativeStart, unitV)};
+                    const glm::dvec2 sourceEnd{glm::dot(relativeEnd, unitU),
+                                               glm::dot(relativeEnd, unitV)};
+                    if (liesOnSegment(edgeStart, sourceStart, sourceEnd) &&
+                        liesOnSegment(edgeEnd, sourceStart, sourceEnd)) {
+                        isExternal = true;
+                        break;
+                    }
+                }
+                externalSegments.push_back(isExternal);
+            }
             regions.emplace_back(std::move(exterior), normal_,
-                                 loop.size() - 2);
+                                 loop.size() - 2, std::move(externalSegments));
         }
     }
     return regions;

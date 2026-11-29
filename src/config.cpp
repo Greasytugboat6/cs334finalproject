@@ -199,6 +199,17 @@ Config readConfig(const std::string& configPath)
         std::vector<double> materialIndexValues;
         std::vector<double> materialWeightValues;
     };
+    struct BoundaryObjectFields {
+        bool path{};
+        bool minScale{};
+        bool maxScale{};
+        bool stretchToFit{};
+        bool includeExternal{};
+        bool materialIndices{};
+        bool materialWeights{};
+        std::vector<double> materialIndexValues;
+        std::vector<double> materialWeightValues;
+    } boundaryObjectFields;
     std::vector<ObjectFields> objectFields;
     std::string section;
     std::string line;
@@ -238,6 +249,14 @@ Config readConfig(const std::string& configPath)
                 section = "layout.objects";
                 result.layout.objects.emplace_back();
                 objectFields.emplace_back();
+            } else if (content == "[layout.boundary_object]") {
+                if (result.layout.boundaryObject) {
+                    throw std::runtime_error(configPath + ":" +
+                                             std::to_string(lineNumber) +
+                                             ": duplicate [layout.boundary_object] section");
+                }
+                section = "layout.boundary_object";
+                result.layout.boundaryObject.emplace();
             } else if (content == "[[materials]]") {
                 section = "materials";
                 result.materials.emplace_back();
@@ -475,6 +494,70 @@ Config readConfig(const std::string& configPath)
             } else {
                 throw std::runtime_error(context + ": unknown layout object setting '" + key + "'");
             }
+        } else if (section == "layout.boundary_object") {
+            BoundaryObjectConfig& object = *result.layout.boundaryObject;
+            const auto parseBoundaryNumber = [&](double& destination, bool& found) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                std::istringstream parser(value);
+                parser >> destination;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": " + key + " must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(destination) || destination <= 0.0) {
+                    throw std::runtime_error(context + ": invalid value for " + key);
+                }
+                found = true;
+            };
+            const auto parseBoundaryBool = [&](bool& destination, bool& found) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                if (value == "true") {
+                    destination = true;
+                } else if (value == "false") {
+                    destination = false;
+                } else {
+                    throw std::runtime_error(context + ": " + key + " must be true or false");
+                }
+                found = true;
+            };
+            if (key == "path") {
+                if (boundaryObjectFields.path) {
+                    throw std::runtime_error(context + ": duplicate path attribute");
+                }
+                object.path = parseTomlString(value, context, "path");
+                if (object.path.empty()) {
+                    throw std::runtime_error(context + ": boundary object path must not be empty");
+                }
+                boundaryObjectFields.path = true;
+            } else if (key == "min_scale") {
+                parseBoundaryNumber(object.minScale, boundaryObjectFields.minScale);
+            } else if (key == "max_scale") {
+                parseBoundaryNumber(object.maxScale, boundaryObjectFields.maxScale);
+            } else if (key == "stretch_to_fit") {
+                parseBoundaryBool(object.stretchToFit, boundaryObjectFields.stretchToFit);
+            } else if (key == "include_external") {
+                parseBoundaryBool(object.includeExternal,
+                                  boundaryObjectFields.includeExternal);
+            } else if (key == "material_indices") {
+                if (boundaryObjectFields.materialIndices) {
+                    throw std::runtime_error(context + ": duplicate material_indices attribute");
+                }
+                boundaryObjectFields.materialIndexValues = parseNumberArray(value, context, key);
+                boundaryObjectFields.materialIndices = true;
+            } else if (key == "material_weights") {
+                if (boundaryObjectFields.materialWeights) {
+                    throw std::runtime_error(context + ": duplicate material_weights attribute");
+                }
+                boundaryObjectFields.materialWeightValues = parseNumberArray(value, context, key);
+                boundaryObjectFields.materialWeights = true;
+            } else {
+                throw std::runtime_error(context +
+                                         ": unknown boundary object setting '" + key + "'");
+            }
         } else if (section == "materials") {
             Material& material = result.materials.back();
             MaterialFields& fields = materialFields.back();
@@ -610,6 +693,32 @@ Config readConfig(const std::string& configPath)
         }
     };
     validateChoices(result.layout.prismMaterials, configPath + ": [layout]");
+    if (result.layout.boundaryObject) {
+        BoundaryObjectConfig& object = *result.layout.boundaryObject;
+        if (!boundaryObjectFields.path || !boundaryObjectFields.minScale ||
+            !boundaryObjectFields.maxScale || !boundaryObjectFields.stretchToFit ||
+            !boundaryObjectFields.includeExternal ||
+            !boundaryObjectFields.materialIndices ||
+            !boundaryObjectFields.materialWeights) {
+            throw std::runtime_error(
+                configPath +
+                ": [layout.boundary_object] must define path, min_scale, max_scale, "
+                "stretch_to_fit, include_external, material_indices, and material_weights");
+        }
+        if (object.minScale > object.maxScale) {
+            throw std::runtime_error(
+                configPath + ": boundary object min_scale cannot exceed max_scale");
+        }
+        if (object.maxScale > std::numeric_limits<float>::max() * 0.5) {
+            throw std::runtime_error(
+                configPath + ": boundary object max_scale is too large for model coordinates");
+        }
+        object.materials = makeMaterialChoices(boundaryObjectFields.materialIndexValues,
+                                               boundaryObjectFields.materialWeightValues,
+                                               configPath + ": [layout.boundary_object]",
+                                               "materials");
+        validateChoices(object.materials, configPath + ": [layout.boundary_object]");
+    }
     for (std::size_t i = 0; i < result.layout.objects.size(); ++i) {
         LayoutObjectConfig& object = result.layout.objects[i];
         ObjectFields& fields = objectFields[i];

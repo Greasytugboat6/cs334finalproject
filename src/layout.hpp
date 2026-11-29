@@ -6,6 +6,7 @@
 #include <glm/glm.hpp>
 
 #include <atomic>
+#include <optional>
 #include <tuple>
 #include <string>
 #include <variant>
@@ -39,6 +40,15 @@ struct LayoutObjectConfig {
     std::vector<MaterialChoice> materials;
 };
 
+struct BoundaryObjectConfig {
+    std::string path;
+    double minScale{1.0};
+    double maxScale{1.0};
+    bool stretchToFit{true};
+    bool includeExternal{true};
+    std::vector<MaterialChoice> materials;
+};
+
 struct LayoutConfig {
     double objectRange{5.0};
     double prismRange{10.0};
@@ -50,6 +60,7 @@ struct LayoutConfig {
     RotationMode rotationMode{RotationMode::Individual};
     float constantRotationRadians{};
     std::vector<MaterialChoice> prismMaterials;
+    std::optional<BoundaryObjectConfig> boundaryObject;
     std::vector<LayoutObjectConfig> objects;
 };
 
@@ -57,7 +68,7 @@ class Layout {
 public:
     struct ObjectInstance {
         const Obj* model;
-        double scale;
+        glm::vec3 scale;
         float minimumY;
     };
 
@@ -69,6 +80,7 @@ public:
            float layoutRotation,
            float objectLayoutRotation,
            const std::vector<LayoutObjectModel>& objectModels,
+           const LayoutObjectModel* boundaryObjectModel,
            bool includeObjects,
            const std::vector<Placement>* initialPrisms,
            const std::atomic<bool>& cancelRequested);

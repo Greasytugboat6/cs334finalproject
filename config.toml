@@ -39,6 +39,15 @@ rotation_degrees = 0.0
 prism_material_indices = [0, 1, 2]
 prism_material_weights = [0.6, 0.3, 0.1]
 
+[layout.boundary_object]
+path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
+min_scale = 0.15
+max_scale = 0.15
+stretch_to_fit = false
+include_external = true
+material_indices = [1, 2]
+material_weights = [0.3, 0.7]
+
 [[layout.objects]]
 path = "assets/94-format/Container.obj"
 weight = 0.5
@@ -57,15 +66,6 @@ max_scale = 0.06
 rotation_mode = "quarter_turn"
 material_indices = [0, 1, 2]
 material_weights = [0.3, 0.4, 0.3]
-
-[[layout.objects]]
-path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
-weight = 0.5
-min_scale = 0.1
-max_scale = 0.2
-rotation_mode = "quarter_turn"
-material_indices = [1, 2]
-material_weights = [0.3, 0.7]
 
 [[layout.objects]]
 path = "assets/73-street-lamp/Street Lamp.obj"

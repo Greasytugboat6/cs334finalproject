@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(obj_phong_renderer LANGUAGES CXX)
+project(procedural_kitbasher LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,7 +11,7 @@ find_package(glm REQUIRED)
 find_package(Threads REQUIRED)
 find_package(JPEG REQUIRED)
 
-add_executable(obj_phong
+add_executable(procedural_kitbasher
     src/config.cpp
     src/main.cpp
     src/obj.cpp
@@ -19,7 +19,7 @@ add_executable(obj_phong
     src/layout.cpp
 )
 
-target_link_libraries(obj_phong PRIVATE glfw OpenGL::GL glm::glm Threads::Threads JPEG::JPEG)
-target_compile_options(obj_phong PRIVATE
+target_link_libraries(procedural_kitbasher PRIVATE glfw OpenGL::GL glm::glm Threads::Threads JPEG::JPEG)
+target_compile_options(procedural_kitbasher PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
 )

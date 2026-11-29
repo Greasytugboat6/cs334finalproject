@@ -1,11 +1,13 @@
-# OBJ Phong Renderer
+# Procedural Kitbasher
 
-A small C++17/OpenGL 3.3 renderer that loads a Wavefront OBJ mesh and shades it
-with a directional light using ambient, diffuse, and specular Phong terms.
-Meshes are centered and uniformly scaled to fit the view. OBJ position and
-normal indices may be positive or negative; polygon faces are triangulated.
-When normals are absent, smooth normals are generated from adjacent faces.
-Texture coordinates and material files are currently ignored.
+A C++17/OpenGL 3.3 procedural kitbasher that loads a Wavefront OBJ mesh,
+generates Voronoi-based layouts, and places configurable objects and prisms on
+selected model polygons. Materials use configurable ambient, diffuse, and
+specular Phong shading. Meshes are centered and uniformly scaled to fit the
+view. OBJ position and normal indices may be positive or negative; polygon
+faces are triangulated. When normals are absent, smooth normals are generated
+from adjacent faces. Texture coordinates and material files are currently
+ignored.
 The `Obj` class in `src/obj.hpp` and `src/obj.cpp` owns each loaded mesh's
 vertices and indexed triangles; UV coordinates are not stored.
 Its `polygons()` method returns exterior boundary points and a normal for each
@@ -140,6 +142,31 @@ while objects are generated. Object placement attempts that overlap a prism
 may place the object on that prism instead, but only when the full rotated
 footprint fits inside the prism's top face and does not overlap another object
 at that height.
+
+An optional `[layout.boundary_object]` section places repeated OBJ segments on
+Voronoi cell edges before prisms and other configured objects in full-detail
+layouts. Prism-only LOD reserves their edge footprints without meshing them.
+The OBJ is
+aligned along its longest horizontal (`x` or `z`) axis. Its `min_scale` and
+`max_scale` select the base scale for each edge; `stretch_to_fit = true`
+adjusts the length scale so an even number of copies exactly spans that edge.
+When false, copies keep their selected scale and the largest whole number that
+fits is evenly spaced along the edge. `include_external` enables placement on
+edges along the source polygon boundary; internal edges are assigned to only
+one adjoining cell using the positive local-y direction, or positive local-x
+for exactly horizontal edges. Every edge selects one material from its
+weighted lists, shared by all copies on that edge. For example:
+
+```toml
+[layout.boundary_object]
+path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
+min_scale = 0.1
+max_scale = 0.2
+stretch_to_fit = true
+include_external = true
+material_indices = [1, 2]
+material_weights = [0.3, 0.7]
+```
 `min_footprint_size` and `max_footprint_size` bound both footprint dimensions
 (width and depth) in model units; `min_height` and `max_height` separately bound
 box height. `rotation_mode` accepts `"individual"` (random angle per box),

@@ -393,12 +393,23 @@ std::vector<Polygon> Obj::polygons() const
             for (std::size_t triangleIndex : component.triangles) {
                 const Triangle& triangle = triangles_[triangleIndex];
                 std::vector<glm::vec3> trianglePoints;
+                std::vector<bool> externalSegments;
                 trianglePoints.reserve(triangle.size());
+                externalSegments.reserve(triangle.size());
                 for (std::uint32_t vertexIndex : triangle) {
                     const auto& position = vertices_[vertexIndex].position;
                     trianglePoints.emplace_back(position[0], position[1], position[2]);
                 }
-                result.emplace_back(std::move(trianglePoints), normal, 1);
+                for (std::size_t edge = 0; edge < triangle.size(); ++edge) {
+                    const PointKey start = pointKey(vertices_[triangle[edge]]);
+                    const PointKey end =
+                        pointKey(vertices_[triangle[(edge + 1) % triangle.size()]]);
+                    const auto found = component.edges.find(edgeKey(start, end));
+                    externalSegments.push_back(
+                        found != component.edges.end() && found->second.size() == 1);
+                }
+                result.emplace_back(std::move(trianglePoints), normal, 1,
+                                    std::move(externalSegments));
             }
             continue;
         }

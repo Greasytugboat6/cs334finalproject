@@ -14,4 +14,4 @@ config_path=$(realpath -- "$config_path")
 cd "$project_dir"
 cmake -S . -B build
 cmake --build build --parallel
-exec ./build/obj_phong "$config_path"
+exec ./build/procedural_kitbasher "$config_path"

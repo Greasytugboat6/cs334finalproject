@@ -468,6 +468,7 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
                                 const LayoutConfig& config,
                                 const std::vector<Material>& materials,
                                 const std::vector<LayoutObjectModel>& objectModels,
+                                const LayoutObjectModel* boundaryObjectModel,
                                 bool includeObjects,
                                 const std::vector<Layout::Placement>* initialPrisms,
                                 std::vector<Layout::Placement>& prismPlacements,
@@ -504,7 +505,8 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
     const glm::vec3 basisV = glm::normalize(glm::cross(normal, basisU));
 
     const Layout layout(region, config, referenceBasisU, layoutRotation,
-                        objectLayoutRotation, objectModels, includeObjects,
+                        objectLayoutRotation, objectModels, boundaryObjectModel,
+                        includeObjects,
                         initialPrisms,
                         cancelRequested);
     if (cancelRequested.load(std::memory_order_relaxed)) {
@@ -533,7 +535,7 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
         }
         const Material& material = materials[materialIndex];
         const Obj* object = nullptr;
-        double objectScale = 1.0;
+        glm::vec3 objectScale{1.0f};
         float objectMinimumY = 0.0f;
         if (const Obj* generatedObject = std::get_if<Obj>(&placementObject)) {
             object = generatedObject;
@@ -560,14 +562,19 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
                 return {};
             }
             const glm::vec3 localPosition{
-                static_cast<float>(vertex.position[0] * objectScale),
-                static_cast<float>((vertex.position[1] - objectMinimumY) * objectScale),
-                static_cast<float>(vertex.position[2] * objectScale)
+                static_cast<float>(vertex.position[0] * objectScale.x),
+                static_cast<float>((vertex.position[1] - objectMinimumY) * objectScale.y),
+                static_cast<float>(vertex.position[2] * objectScale.z)
             };
             const glm::vec3 localNormal{vertex.normal[0], vertex.normal[1],
                                         vertex.normal[2]};
             const glm::vec3 rotatedPosition = rotationMatrix * localPosition;
-            const glm::vec3 rotatedNormal = rotationMatrix * localNormal;
+            const glm::vec3 scaledNormal = glm::normalize(glm::vec3{
+                localNormal.x / objectScale.x,
+                localNormal.y / objectScale.y,
+                localNormal.z / objectScale.z
+            });
+            const glm::vec3 rotatedNormal = rotationMatrix * scaledNormal;
             const glm::vec3 worldPosition = center +
                 basisU * rotatedPosition.x + basisV * rotatedPosition.z +
                 normal * rotatedPosition.y;
@@ -677,6 +684,15 @@ int main(int argc, char** argv)
                 : configPath.parent_path() / objectPath;
             layoutObjectModels.emplace_back(resolvedObjectPath.lexically_normal().string());
         }
+        std::unique_ptr<LayoutObjectModel> boundaryObjectModel;
+        if (config.layout.boundaryObject) {
+            const std::filesystem::path boundaryPath(config.layout.boundaryObject->path);
+            const std::filesystem::path resolvedBoundaryPath = boundaryPath.is_absolute()
+                ? boundaryPath
+                : configPath.parent_path() / boundaryPath;
+            boundaryObjectModel = std::make_unique<LayoutObjectModel>(
+                resolvedBoundaryPath.lexically_normal().string());
+        }
         const std::vector<Polygon> polygons = obj.polygons();
         if (config.faceCount > polygons.size()) {
             throw std::runtime_error("face_count (" + std::to_string(config.faceCount) +
@@ -713,7 +729,7 @@ int main(int argc, char** argv)
             }
             firstRegion += regionCounts[faceIndex];
         }
-        std::cout << "Detected " << polygons.size() << " polygons in " << modelPath << ":\n";
+        /*std::cout << "Detected " << polygons.size() << " polygons in " << modelPath << ":\n";
         for (std::size_t i = 0; i < polygons.size(); ++i) {
             const Polygon& polygon = polygons[i];
             std::cout << "Polygon " << i << " (normal "
@@ -724,7 +740,7 @@ int main(int argc, char** argv)
                 std::cout << "  (" << point.x << ", " << point.y << ", "
                           << point.z << ")\n";
             }
-        }
+        }*/
         if (triangles.size() >
             static_cast<std::size_t>(std::numeric_limits<GLsizei>::max()) / 3) {
             throw std::runtime_error("OBJ has too many vertices for a single draw call");
@@ -741,7 +757,8 @@ int main(int argc, char** argv)
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
         glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
 
-        GLFWwindow* window = glfwCreateWindow(1000, 720, "OBJ Phong Renderer", nullptr, nullptr);
+        GLFWwindow* window = glfwCreateWindow(
+            1000, 720, "Procedural Kitbasher", nullptr, nullptr);
         if (window == nullptr) {
             glfwTerminate();
             throw std::runtime_error("could not create an OpenGL 3.3 window");
@@ -897,12 +914,15 @@ int main(int argc, char** argv)
                 const std::vector<Layout::Placement>* const initialPrisms =
                     !layout.prismPlacements.empty() ? &layout.prismPlacements : nullptr;
                 layout.worker = std::thread(
-                    [layoutState, &config, &layoutObjectModels, lod, initialPrisms] {
+                    [layoutState, &config, &layoutObjectModels,
+                     boundaryObjectModel = boundaryObjectModel.get(),
+                     lod, initialPrisms] {
                     try {
                         layoutState->generatedPrismPlacements.clear();
                         layoutState->mesh = buildRegionLayoutMesh(
                             *layoutState->polygon, *layoutState->region, config.layout,
                             config.materials, layoutObjectModels,
+                            boundaryObjectModel,
                             lod == LayoutLod::Full,
                             initialPrisms,
                             layoutState->generatedPrismPlacements,
@@ -945,7 +965,7 @@ int main(int argc, char** argv)
             if (vKeyIsPressed && !vKeyWasPressed) {
                 splitViewEnabled = !splitViewEnabled;
                 std::cout << (splitViewEnabled ? "Voronoi color view enabled\n"
-                                               : "Phong model view enabled\n");
+                                               : "Material-shaded model view enabled\n");
             }
             vKeyWasPressed = vKeyIsPressed;
             const bool lKeyIsPressed = glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS;
