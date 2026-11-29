@@ -66,3 +66,21 @@ max_scale = 0.2
 rotation_mode = "quarter_turn"
 material_indices = [1, 2]
 material_weights = [0.3, 0.7]
+
+[[layout.objects]]
+path = "assets/73-street-lamp/Street Lamp.obj"
+weight = 0.2
+min_scale = 0.1
+max_scale = 0.2
+rotation_mode = "individual"
+material_indices = [0, 2]
+material_weights = [0.3, 0.7]
+
+[[layout.objects]]
+path = "assets/StageLight-11-OBJ/StageLight_11_obj.obj"
+weight = 0.5
+min_scale = 0.04
+max_scale = 0.15
+rotation_mode = "individual"
+material_indices = [0, 1]
+material_weights = [0.3, 0.7]

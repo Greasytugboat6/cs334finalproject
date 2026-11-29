@@ -185,4 +185,7 @@ proportion to their area. The split view uses flat colors without Phong lighting
 Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
 Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
 Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
+Street Lamp: https://free3d.com/3d-model/street-lamp-419100.html
+Stage Light: https://free3d.com/3d-model/stage-light-11-507175.html
+
 Background: https://www.pinterest.com/psp12101/skybox_cubemap/
