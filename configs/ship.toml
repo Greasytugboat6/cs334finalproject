@@ -1,4 +1,4 @@
-base_model = "assets/dist/obj_mtl/ship2.obj"
+base_model = "../assets/dist/obj_mtl/ship2.obj"
 model_scale = 10.0
 face_count = 25
 voronoi_density = 1.0
@@ -40,7 +40,7 @@ prism_material_indices = [0, 1, 2]
 prism_material_weights = [0.6, 0.3, 0.1]
 
 [layout.boundary_object]
-path = "assets/castelo/castel_wall.obj"
+path = "../assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
 min_scale = 0.15
 max_scale = 0.15
 stretch_to_fit = true
@@ -49,7 +49,7 @@ material_indices = [1, 2]
 material_weights = [0.3, 0.7]
 
 [layout.vertex_object]
-path = "assets/TurretPack01/turretBase.obj"
+path = "../assets/TurretPack01/turretBase.obj"
 min_scale = 0.11
 max_scale = 0.15
 include_external = true
@@ -58,7 +58,7 @@ material_weights = [0.3, 0.7]
 rotation_mode = "individual"
 
 [[layout.objects]]
-path = "assets/94-format/Container.obj"
+path = "../assets/94-format/Container.obj"
 weight = 0.5
 min_scale = 0.1
 max_scale = 0.2
@@ -68,7 +68,7 @@ material_weights = [0.7, 0.3]
 
 
 [[layout.objects]]
-path = "assets/70-boschwasher/BOSCH_WLG.obj"
+path = "../assets/70-boschwasher/BOSCH_WLG.obj"
 weight = 0.5
 min_scale = 0.03
 max_scale = 0.06
@@ -77,7 +77,7 @@ material_indices = [0, 1, 2]
 material_weights = [0.3, 0.4, 0.3]
 
 [[layout.objects]]
-path = "assets/73-street-lamp/Street Lamp.obj"
+path = "../assets/73-street-lamp/Street Lamp.obj"
 weight = 0.2
 min_scale = 0.1
 max_scale = 0.2
@@ -86,7 +86,7 @@ material_indices = [0, 2]
 material_weights = [0.3, 0.7]
 
 [[layout.objects]]
-path = "assets/StageLight-11-OBJ/StageLight_11_obj.obj"
+path = "../assets/StageLight-11-OBJ/StageLight_11_obj.obj"
 weight = 0.5
 min_scale = 0.04
 max_scale = 0.15

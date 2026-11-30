@@ -1,4 +1,4 @@
-base_model = "assets/cube.obj"
+base_model = "../assets/cube.obj"
 model_scale = 5.0
 face_count = 6
 voronoi_density = 10.0
@@ -47,7 +47,7 @@ prism_material_indices = [0, 1, 2]
 prism_material_weights = [0.4, 0.5, 0.1]
 
 [layout.boundary_object]
-path = "assets/castelo/castel_wall.obj"
+path = "../assets/castelo/castel_wall.obj"
 min_scale = 0.15
 max_scale = 0.15
 stretch_to_fit = true
@@ -56,7 +56,7 @@ material_indices = [3]
 material_weights = [1.0]
 
 [layout.vertex_object]
-path = "assets/39-tower/towers .obj"
+path = "../assets/39-tower/towers .obj"
 min_scale = 0.15
 max_scale = 0.15
 include_external = false
@@ -65,7 +65,7 @@ material_weights = [1.0]
 rotation_mode = "individual"
 
 [[layout.objects]]
-path = "assets/31-village-house/medieval house.obj"
+path = "../assets/31-village-house/medieval house.obj"
 weight = 0.5
 min_scale = 0.07
 max_scale = 0.08
@@ -74,7 +74,7 @@ material_indices = [1, 3]
 material_weights = [0.5, 0.5]
 
 [[layout.objects]]
-path = "assets/Windmil/Windmill/Model/Windmill.obj"
+path = "../assets/Windmil/Windmill/Model/Windmill.obj"
 weight = 0.5
 min_scale = 0.07
 max_scale = 0.08
