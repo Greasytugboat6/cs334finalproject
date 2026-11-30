@@ -456,6 +456,36 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                 continue;
             }
 
+            const double collinearTolerance = pointQuantum * 2.0;
+            bool removedCollinearPoint = true;
+            while (removedCollinearPoint && loop.size() > 3) {
+                removedCollinearPoint = false;
+                for (std::size_t point = 0; point < loop.size(); ++point) {
+                    const glm::dvec2 previous =
+                        loop[(point + loop.size() - 1) % loop.size()];
+                    const glm::dvec2 current = loop[point];
+                    const glm::dvec2 next = loop[(point + 1) % loop.size()];
+                    const glm::dvec2 chord = next - previous;
+                    const double chordLength = glm::length(chord);
+                    if (chordLength <= collinearTolerance) {
+                        continue;
+                    }
+                    const double distanceFromChord =
+                        std::abs(cross2(chord, current - previous)) / chordLength;
+                    const double positionOnChord =
+                        glm::dot(current - previous, current - next);
+                    if (distanceFromChord <= collinearTolerance &&
+                        positionOnChord <= collinearTolerance * collinearTolerance) {
+                        loop.erase(loop.begin() + static_cast<std::ptrdiff_t>(point));
+                        removedCollinearPoint = true;
+                        break;
+                    }
+                }
+            }
+            if (std::abs(polygonAreaTwice(loop)) <= clippingEpsilon) {
+                continue;
+            }
+
             std::vector<glm::vec3> exterior;
             std::vector<bool> externalSegments;
             exterior.reserve(loop.size());

@@ -54,7 +54,7 @@ std::string parseTomlString(const std::string& value,
 RotationMode parseRotationMode(const std::string& value, const std::string& context)
 {
     const std::string mode = parseTomlString(value, context, "rotation_mode");
-    if (mode == "individual") {
+    if (mode == "individual" || mode == "independent") {
         return RotationMode::Individual;
     }
     if (mode == "quarter_turn") {
@@ -67,7 +67,8 @@ RotationMode parseRotationMode(const std::string& value, const std::string& cont
         return RotationMode::Constant;
     }
     throw std::runtime_error(
-        context + ": rotation_mode must be individual, quarter_turn, layout, or constant");
+        context +
+        ": rotation_mode must be individual, independent, quarter_turn, layout, or constant");
 }
 
 std::vector<double> parseNumberArray(const std::string& value,
@@ -210,6 +211,18 @@ Config readConfig(const std::string& configPath)
         std::vector<double> materialIndexValues;
         std::vector<double> materialWeightValues;
     } boundaryObjectFields;
+    struct VertexObjectFields {
+        bool path{};
+        bool minScale{};
+        bool maxScale{};
+        bool includeExternal{};
+        bool rotationMode{};
+        bool rotationDegrees{};
+        bool materialIndices{};
+        bool materialWeights{};
+        std::vector<double> materialIndexValues;
+        std::vector<double> materialWeightValues;
+    } vertexObjectFields;
     std::vector<ObjectFields> objectFields;
     std::string section;
     std::string line;
@@ -257,6 +270,14 @@ Config readConfig(const std::string& configPath)
                 }
                 section = "layout.boundary_object";
                 result.layout.boundaryObject.emplace();
+            } else if (content == "[layout.vertex_object]") {
+                if (result.layout.vertexObject) {
+                    throw std::runtime_error(configPath + ":" +
+                                             std::to_string(lineNumber) +
+                                             ": duplicate [layout.vertex_object] section");
+                }
+                section = "layout.vertex_object";
+                result.layout.vertexObject.emplace();
             } else if (content == "[[materials]]") {
                 section = "materials";
                 result.materials.emplace_back();
@@ -558,6 +579,96 @@ Config readConfig(const std::string& configPath)
                 throw std::runtime_error(context +
                                          ": unknown boundary object setting '" + key + "'");
             }
+        } else if (section == "layout.vertex_object") {
+            VertexObjectConfig& object = *result.layout.vertexObject;
+            const auto parseVertexNumber = [&](double& destination, bool& found) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                std::istringstream parser(value);
+                parser >> destination;
+                if (parser.fail()) {
+                    throw std::runtime_error(context + ": " + key + " must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(destination) || destination <= 0.0) {
+                    throw std::runtime_error(context + ": invalid value for " + key);
+                }
+                found = true;
+            };
+            const auto parseVertexBool = [&](bool& destination, bool& found) {
+                if (found) {
+                    throw std::runtime_error(context + ": duplicate " + key + " attribute");
+                }
+                if (value == "true") {
+                    destination = true;
+                } else if (value == "false") {
+                    destination = false;
+                } else {
+                    throw std::runtime_error(context + ": " + key + " must be true or false");
+                }
+                found = true;
+            };
+            if (key == "path") {
+                if (vertexObjectFields.path) {
+                    throw std::runtime_error(context + ": duplicate path attribute");
+                }
+                object.path = parseTomlString(value, context, "path");
+                if (object.path.empty()) {
+                    throw std::runtime_error(context + ": vertex object path must not be empty");
+                }
+                vertexObjectFields.path = true;
+            } else if (key == "min_scale") {
+                parseVertexNumber(object.minScale, vertexObjectFields.minScale);
+            } else if (key == "max_scale") {
+                parseVertexNumber(object.maxScale, vertexObjectFields.maxScale);
+            } else if (key == "include_external") {
+                parseVertexBool(object.includeExternal,
+                                vertexObjectFields.includeExternal);
+            } else if (key == "rotation_mode") {
+                if (vertexObjectFields.rotationMode) {
+                    throw std::runtime_error(context +
+                                             ": duplicate rotation_mode attribute");
+                }
+                object.rotationMode = parseRotationMode(value, context);
+                vertexObjectFields.rotationMode = true;
+            } else if (key == "rotation_degrees") {
+                if (vertexObjectFields.rotationDegrees) {
+                    throw std::runtime_error(context +
+                                             ": duplicate rotation_degrees attribute");
+                }
+                double degrees = 0.0;
+                std::istringstream parser(value);
+                parser >> degrees;
+                if (parser.fail()) {
+                    throw std::runtime_error(
+                        context + ": rotation_degrees must be a number");
+                }
+                parser >> std::ws;
+                if (!parser.eof() || !std::isfinite(degrees) ||
+                    std::abs(degrees) > std::numeric_limits<float>::max()) {
+                    throw std::runtime_error(context +
+                                             ": invalid rotation_degrees value");
+                }
+                object.rotationRadians =
+                    glm::radians(static_cast<float>(degrees));
+                vertexObjectFields.rotationDegrees = true;
+            } else if (key == "material_indices") {
+                if (vertexObjectFields.materialIndices) {
+                    throw std::runtime_error(context + ": duplicate material_indices attribute");
+                }
+                vertexObjectFields.materialIndexValues = parseNumberArray(value, context, key);
+                vertexObjectFields.materialIndices = true;
+            } else if (key == "material_weights") {
+                if (vertexObjectFields.materialWeights) {
+                    throw std::runtime_error(context + ": duplicate material_weights attribute");
+                }
+                vertexObjectFields.materialWeightValues = parseNumberArray(value, context, key);
+                vertexObjectFields.materialWeights = true;
+            } else {
+                throw std::runtime_error(context +
+                                         ": unknown vertex object setting '" + key + "'");
+            }
         } else if (section == "materials") {
             Material& material = result.materials.back();
             MaterialFields& fields = materialFields.back();
@@ -718,6 +829,39 @@ Config readConfig(const std::string& configPath)
                                                configPath + ": [layout.boundary_object]",
                                                "materials");
         validateChoices(object.materials, configPath + ": [layout.boundary_object]");
+    }
+    if (result.layout.vertexObject) {
+        VertexObjectConfig& object = *result.layout.vertexObject;
+        if (!vertexObjectFields.path || !vertexObjectFields.minScale ||
+            !vertexObjectFields.maxScale || !vertexObjectFields.includeExternal ||
+            !vertexObjectFields.materialIndices ||
+            !vertexObjectFields.materialWeights) {
+            throw std::runtime_error(
+                configPath +
+                ": [layout.vertex_object] must define path, min_scale, max_scale, "
+                "include_external, material_indices, and material_weights");
+        }
+        if (object.minScale > object.maxScale) {
+            throw std::runtime_error(
+                configPath + ": vertex object min_scale cannot exceed max_scale");
+        }
+        if (object.maxScale > std::numeric_limits<float>::max() * 0.5) {
+            throw std::runtime_error(
+                configPath + ": vertex object max_scale is too large for model coordinates");
+        }
+        if ((object.rotationMode == RotationMode::Constant ||
+             object.rotationMode == RotationMode::QuarterTurn) &&
+            !vertexObjectFields.rotationDegrees) {
+            throw std::runtime_error(
+                configPath +
+                ": vertex object constant or quarter_turn rotation requires "
+                "rotation_degrees");
+        }
+        object.materials = makeMaterialChoices(vertexObjectFields.materialIndexValues,
+                                               vertexObjectFields.materialWeightValues,
+                                               configPath + ": [layout.vertex_object]",
+                                               "materials");
+        validateChoices(object.materials, configPath + ": [layout.vertex_object]");
     }
     for (std::size_t i = 0; i < result.layout.objects.size(); ++i) {
         LayoutObjectConfig& object = result.layout.objects[i];

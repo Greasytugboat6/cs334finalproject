@@ -43,10 +43,19 @@ prism_material_weights = [0.6, 0.3, 0.1]
 path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
 min_scale = 0.15
 max_scale = 0.15
-stretch_to_fit = false
+stretch_to_fit = true
 include_external = true
 material_indices = [1, 2]
 material_weights = [0.3, 0.7]
+
+[layout.vertex_object]
+path = "assets/TurretPack01/turretBase.obj"
+min_scale = 0.11
+max_scale = 0.15
+include_external = true
+material_indices = [1, 2]
+material_weights = [0.3, 0.7]
+rotation_mode = "individual"
 
 [[layout.objects]]
 path = "assets/94-format/Container.obj"

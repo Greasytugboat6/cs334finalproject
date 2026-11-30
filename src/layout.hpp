@@ -49,6 +49,16 @@ struct BoundaryObjectConfig {
     std::vector<MaterialChoice> materials;
 };
 
+struct VertexObjectConfig {
+    std::string path;
+    double minScale{1.0};
+    double maxScale{1.0};
+    bool includeExternal{true};
+    RotationMode rotationMode{RotationMode::Individual};
+    float rotationRadians{};
+    std::vector<MaterialChoice> materials;
+};
+
 struct LayoutConfig {
     double objectRange{5.0};
     double prismRange{10.0};
@@ -61,6 +71,7 @@ struct LayoutConfig {
     float constantRotationRadians{};
     std::vector<MaterialChoice> prismMaterials;
     std::optional<BoundaryObjectConfig> boundaryObject;
+    std::optional<VertexObjectConfig> vertexObject;
     std::vector<LayoutObjectConfig> objects;
 };
 
@@ -81,6 +92,8 @@ public:
            float objectLayoutRotation,
            const std::vector<LayoutObjectModel>& objectModels,
            const LayoutObjectModel* boundaryObjectModel,
+           const LayoutObjectModel* vertexObjectModel,
+           const std::vector<bool>* vertexObjectOwners,
            bool includeObjects,
            const std::vector<Placement>* initialPrisms,
            const std::atomic<bool>& cancelRequested);

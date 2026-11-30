@@ -22,11 +22,13 @@
 #include <iostream>
 #include <iterator>
 #include <limits>
+#include <map>
 #include <memory>
 #include <random>
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <tuple>
 #include <vector>
 
 extern "C" {
@@ -278,6 +280,7 @@ struct DynamicLayout {
     SplitMesh mesh;
     std::vector<Layout::Placement> generatedPrismPlacements;
     std::vector<Layout::Placement> prismPlacements;
+    std::vector<bool> vertexObjectOwners;
     std::exception_ptr failure;
     LayoutLod uploadedLod{LayoutLod::None};
     GLuint vertexArray{};
@@ -469,6 +472,8 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
                                 const std::vector<Material>& materials,
                                 const std::vector<LayoutObjectModel>& objectModels,
                                 const LayoutObjectModel* boundaryObjectModel,
+                                const LayoutObjectModel* vertexObjectModel,
+                                const std::vector<bool>* vertexObjectOwners,
                                 bool includeObjects,
                                 const std::vector<Layout::Placement>* initialPrisms,
                                 std::vector<Layout::Placement>& prismPlacements,
@@ -506,6 +511,7 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
 
     const Layout layout(region, config, referenceBasisU, layoutRotation,
                         objectLayoutRotation, objectModels, boundaryObjectModel,
+                        vertexObjectModel, vertexObjectOwners,
                         includeObjects,
                         initialPrisms,
                         cancelRequested);
@@ -693,6 +699,15 @@ int main(int argc, char** argv)
             boundaryObjectModel = std::make_unique<LayoutObjectModel>(
                 resolvedBoundaryPath.lexically_normal().string());
         }
+        std::unique_ptr<LayoutObjectModel> vertexObjectModel;
+        if (config.layout.vertexObject) {
+            const std::filesystem::path vertexPath(config.layout.vertexObject->path);
+            const std::filesystem::path resolvedVertexPath = vertexPath.is_absolute()
+                ? vertexPath
+                : configPath.parent_path() / vertexPath;
+            vertexObjectModel = std::make_unique<LayoutObjectModel>(
+                resolvedVertexPath.lexically_normal().string());
+        }
         const std::vector<Polygon> polygons = obj.polygons();
         if (config.faceCount > polygons.size()) {
             throw std::runtime_error("face_count (" + std::to_string(config.faceCount) +
@@ -728,6 +743,45 @@ int main(int argc, char** argv)
                 dynamicLayouts.push_back(std::move(layout));
             }
             firstRegion += regionCounts[faceIndex];
+        }
+        if (config.layout.vertexObject) {
+            double coordinateScale = 1.0;
+            for (const std::unique_ptr<DynamicLayout>& layout : dynamicLayouts) {
+                for (const glm::vec3& point : layout->region->exteriorPoints()) {
+                    coordinateScale = std::max({
+                        coordinateScale, std::abs(static_cast<double>(point.x)),
+                        std::abs(static_cast<double>(point.y)),
+                        std::abs(static_cast<double>(point.z))});
+                }
+            }
+            const double pointQuantum = coordinateScale * 1.0e-6;
+            using VertexPointKey = std::tuple<std::int64_t, std::int64_t, std::int64_t>;
+            std::map<VertexPointKey, std::pair<std::size_t, std::size_t>> pointOwners;
+            for (std::size_t layoutIndex = 0;
+                 layoutIndex < dynamicLayouts.size(); ++layoutIndex) {
+                const auto& points =
+                    dynamicLayouts[layoutIndex]->region->exteriorPoints();
+                dynamicLayouts[layoutIndex]->vertexObjectOwners.assign(
+                    points.size(), false);
+                for (std::size_t pointIndex = 0; pointIndex < points.size(); ++pointIndex) {
+                    const glm::vec3& point = points[pointIndex];
+                    const VertexPointKey key{
+                        static_cast<std::int64_t>(std::llround(point.x / pointQuantum)),
+                        static_cast<std::int64_t>(std::llround(point.y / pointQuantum)),
+                        static_cast<std::int64_t>(std::llround(point.z / pointQuantum))
+                    };
+                    const auto inserted = pointOwners.emplace(
+                        key, std::make_pair(layoutIndex, pointIndex));
+                    if (!inserted.second &&
+                        std::make_pair(layoutIndex, pointIndex) < inserted.first->second) {
+                        inserted.first->second = {layoutIndex, pointIndex};
+                    }
+                }
+            }
+            for (const auto& owner : pointOwners) {
+                dynamicLayouts[owner.second.first]
+                    ->vertexObjectOwners[owner.second.second] = true;
+            }
         }
         /*std::cout << "Detected " << polygons.size() << " polygons in " << modelPath << ":\n";
         for (std::size_t i = 0; i < polygons.size(); ++i) {
@@ -1047,6 +1101,8 @@ int main(int argc, char** argv)
                 layout.worker = std::thread(
                     [layoutState, &config, &layoutObjectModels,
                      boundaryObjectModel = boundaryObjectModel.get(),
+                     vertexObjectModel = vertexObjectModel.get(),
+                     vertexObjectOwners = &layout.vertexObjectOwners,
                      lod, initialPrisms] {
                     try {
                         layoutState->generatedPrismPlacements.clear();
@@ -1054,6 +1110,7 @@ int main(int argc, char** argv)
                             *layoutState->polygon, *layoutState->region, config.layout,
                             config.materials, layoutObjectModels,
                             boundaryObjectModel,
+                            vertexObjectModel, vertexObjectOwners,
                             lod == LayoutLod::Full,
                             initialPrisms,
                             layoutState->generatedPrismPlacements,

@@ -1,5 +1,7 @@
 #include "layout.hpp"
 
+#include <glm/gtc/matrix_transform.hpp>
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -216,6 +218,8 @@ Layout::Layout(const Polygon& polygon,
                float objectLayoutRotation,
                const std::vector<LayoutObjectModel>& objectModels,
                const LayoutObjectModel* boundaryObjectModel,
+               const LayoutObjectModel* vertexObjectModel,
+               const std::vector<bool>* vertexObjectOwners,
                bool includeObjects,
                const std::vector<Placement>* initialPrisms,
                const std::atomic<bool>& cancelRequested)
@@ -309,6 +313,120 @@ Layout::Layout(const Polygon& polygon,
     std::vector<bool> placedPrisms;
     constexpr std::size_t desiredCount = 32;
     std::size_t prismCount = initialPrisms == nullptr ? 0 : initialPrisms->size();
+    if (includeObjects && config.vertexObject && vertexObjectModel != nullptr) {
+        if (vertexObjectOwners == nullptr ||
+            vertexObjectOwners->size() != exterior.size()) {
+            throw std::invalid_argument(
+                "vertex object ownership does not match the polygon vertices");
+        }
+        const VertexObjectConfig& vertexConfig = *config.vertexObject;
+        std::vector<double> materialWeights;
+        materialWeights.reserve(vertexConfig.materials.size());
+        for (const MaterialChoice& choice : vertexConfig.materials) {
+            materialWeights.push_back(choice.weight);
+        }
+        std::discrete_distribution<std::size_t> materialDistribution(
+            materialWeights.begin(), materialWeights.end());
+        std::uniform_real_distribution<double> scaleDistribution(
+            vertexConfig.minScale, vertexConfig.maxScale);
+        std::uniform_real_distribution<float> rotationDistribution(
+            0.0f, 2.0f * 3.14159265358979323846f);
+        double boundaryObjectHalfWidth = 0.0;
+        if (config.boundaryObject && boundaryObjectModel != nullptr) {
+            const glm::vec3 boundaryExtent =
+                boundaryObjectModel->maximum - boundaryObjectModel->minimum;
+            const double transverseExtent =
+                std::min(boundaryExtent.x, boundaryExtent.z);
+            const double boundaryScale =
+                (config.boundaryObject->minScale + config.boundaryObject->maxScale) * 0.5;
+            boundaryObjectHalfWidth = transverseExtent * boundaryScale * 0.5;
+        }
+        for (std::size_t vertex = 0; vertex < exterior.size(); ++vertex) {
+            if (cancelRequested.load(std::memory_order_relaxed)) {
+                return;
+            }
+            if (!(*vertexObjectOwners)[vertex]) {
+                continue;
+            }
+            const std::size_t previousEdge =
+                (vertex + exterior.size() - 1) % exterior.size();
+            if (polygon.externalSegments()[previousEdge] &&
+                polygon.externalSegments()[vertex] &&
+                !vertexConfig.includeExternal) {
+                continue;
+            }
+
+            glm::dvec2 inward{};
+            const auto addExternalEdgeInward = [&](std::size_t edge) {
+                const glm::dvec2 edgeVector =
+                    localPolygon[(edge + 1) % localPolygon.size()] - localPolygon[edge];
+                const double edgeLength = glm::length(edgeVector);
+                if (edgeLength <= std::numeric_limits<double>::epsilon()) {
+                    return;
+                }
+                inward += localPolygonAreaTwice > 0.0
+                    ? glm::dvec2{-edgeVector.y, edgeVector.x} / edgeLength
+                    : glm::dvec2{edgeVector.y, -edgeVector.x} / edgeLength;
+            };
+            const bool previousEdgeIsExternal =
+                polygon.externalSegments()[previousEdge];
+            const bool nextEdgeIsExternal = polygon.externalSegments()[vertex];
+            if (previousEdgeIsExternal) {
+                addExternalEdgeInward(previousEdge);
+            }
+            if (nextEdgeIsExternal) {
+                addExternalEdgeInward(vertex);
+            }
+            const bool isExternalBoundaryVertex =
+                previousEdgeIsExternal || nextEdgeIsExternal;
+            if (isExternalBoundaryVertex &&
+                glm::length(inward) <= std::numeric_limits<double>::epsilon()) {
+                glm::dvec2 polygonCenter{};
+                for (const glm::dvec2& point : localPolygon) {
+                    polygonCenter += point;
+                }
+                polygonCenter /= static_cast<double>(localPolygon.size());
+                inward = polygonCenter - localPolygon[vertex];
+            }
+            if (glm::length(inward) > std::numeric_limits<double>::epsilon()) {
+                inward = glm::normalize(inward) * boundaryObjectHalfWidth;
+            }
+
+            const float scale = static_cast<float>(scaleDistribution(generator));
+            float rotation = vertexConfig.rotationRadians;
+            if (vertexConfig.rotationMode == RotationMode::Individual) {
+                rotation = rotationDistribution(generator);
+            } else if (vertexConfig.rotationMode == RotationMode::QuarterTurn) {
+                const int quarterTurns =
+                    std::uniform_int_distribution<int>(0, 3)(generator);
+                rotation += glm::radians(90.0f * static_cast<float>(quarterTurns));
+            }
+            const glm::mat3 rotationMatrix =
+                glm::mat3(glm::rotate(glm::mat4{1.0f}, -rotation,
+                                      glm::vec3{0.0f, 1.0f, 0.0f}));
+            const glm::vec3 vertexObjectCenter =
+                rotationMatrix *
+                ((vertexObjectModel->minimum + vertexObjectModel->maximum) * 0.5f);
+            const glm::vec3 offset = exterior[vertex] - origin +
+                basisU * static_cast<float>(inward.x) +
+                basisV * static_cast<float>(inward.y) -
+                basisU * (vertexObjectCenter.x * scale) -
+                basisV * (vertexObjectCenter.z * scale);
+            const std::size_t materialIndex =
+                vertexConfig.materials[materialDistribution(generator)].index;
+            placements_.push_back({
+                offset, rotation,
+                ObjectInstance{&vertexObjectModel->model, glm::vec3{scale},
+                               vertexObjectModel->minimum.y},
+                materialIndex
+            });
+            ++objectPlacementCount_;
+        }
+    } else if (includeObjects && config.vertexObject) {
+        throw std::invalid_argument(
+            "vertex object configuration requires a loaded vertex object model");
+    }
+
     if (config.boundaryObject && boundaryObjectModel != nullptr) {
         const BoundaryObjectConfig& boundaryConfig = *config.boundaryObject;
         const glm::vec3 extent =

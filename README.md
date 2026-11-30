@@ -172,6 +172,33 @@ include_external = true
 material_indices = [1, 2]
 material_weights = [0.3, 0.7]
 ```
+
+An optional `[layout.vertex_object]` section places one OBJ at every Voronoi
+region vertex in full-detail layouts. Shared vertices are assigned to a single
+layout so adjacent regions do not duplicate the placement. Objects are not
+checked for collisions with other placements. `include_external` controls
+vertices whose two adjoining edges both lie on the source polygon boundary.
+`min_scale` and `max_scale` choose a uniform scale per placement, and
+`material_indices` with `material_weights` select the material. Vertex objects
+on external edges are inset by half the configured boundary object's transverse
+width, when a boundary object is configured.
+support `rotation_mode = "independent"` (or `"individual"`) for a random angle,
+`"quarter_turn"` for an independent random 90-degree increment from
+`rotation_degrees`, and `"constant"` for a fixed angle. The latter two require
+`rotation_degrees`:
+
+```toml
+[layout.vertex_object]
+path = "assets/example.obj"
+min_scale = 0.1
+max_scale = 0.2
+include_external = true
+rotation_mode = "quarter_turn"
+rotation_degrees = 45.0
+material_indices = [1, 2]
+material_weights = [0.3, 0.7]
+```
+
 `min_footprint_size` and `max_footprint_size` bound both footprint dimensions
 (width and depth) in model units; `min_height` and `max_height` separately bound
 box height. `rotation_mode` accepts `"individual"` (random angle per box),
@@ -214,6 +241,7 @@ The requested region budget is distributed across detected polygons in
 proportion to their area. The split view uses flat colors without Phong lighting.
 
 ## Model sources
+Spaceships: https://mehrasaur.itch.io/3d-spaceships-pack
 Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
 Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
 Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
