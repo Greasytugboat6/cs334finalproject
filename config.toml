@@ -1,95 +1,83 @@
-base_model = "assets/dist/obj_mtl/ship2.obj"
-model_scale = 10.0
-face_count = 25
-voronoi_density = 1.0
+base_model = "assets/cube.obj"
+model_scale = 5.0
+face_count = 6
+voronoi_density = 10.0
 base_material = 0
 
 [[materials]]
-color = "#444444"
-ambient = 0.16
-diffuse = 0.78
+color = "#005a12"
+ambient = 0.30
+diffuse = 0.60
+specular = 0.10
+shininess = 40.0
+
+[[materials]]
+color = "#2d1a03"
+ambient = 0.20
+diffuse = 0.80
+specular = 0.0
+shininess = 40.0
+
+[[materials]]
+color = "#707070"
+ambient = 0.20
+diffuse = 0.60
 specular = 0.20
 shininess = 32.0
 
 [[materials]]
-color = "#909090"
-ambient = 0.16
-diffuse = 0.50
-specular = 0.40
-shininess = 40.0
-
-[[materials]]
-color = "#020202"
-ambient = 0.16
-diffuse = 0.78
+color = "#c8a55e"
+ambient = 0.20
+diffuse = 0.60
 specular = 0.20
 shininess = 32.0
 
 [layout]
-object_range = 5.0
-prism_range = 10.0
-attempts_per_area = 15.0
-min_footprint_size = 0.15
+object_range = 8.0
+prism_range = 15.0
+attempts_per_area = 8.0
+min_footprint_size = 0.3
 max_footprint_size = 1.5
 min_height = 0.02
 max_height = 0.15
 # individual, quarter_turn, constant, or layout
-rotation_mode = "constant"
+rotation_mode = "layout"
 rotation_degrees = 0.0
 prism_material_indices = [0, 1, 2]
-prism_material_weights = [0.6, 0.3, 0.1]
+prism_material_weights = [0.4, 0.5, 0.1]
 
 [layout.boundary_object]
-path = "assets/30-21-SquareTrussStraightSegment-21-OBJ/SquareTrussStraightSegment_21_Obj.obj"
+path = "assets/castelo/castel_wall.obj"
 min_scale = 0.15
 max_scale = 0.15
 stretch_to_fit = true
-include_external = true
-material_indices = [1, 2]
-material_weights = [0.3, 0.7]
+include_external = false
+material_indices = [3]
+material_weights = [1.0]
 
 [layout.vertex_object]
-path = "assets/TurretPack01/turretBase.obj"
-min_scale = 0.11
+path = "assets/39-tower/towers .obj"
+min_scale = 0.15
 max_scale = 0.15
-include_external = true
-material_indices = [1, 2]
-material_weights = [0.3, 0.7]
+include_external = false
+material_indices = [3]
+material_weights = [1.0]
 rotation_mode = "individual"
 
 [[layout.objects]]
-path = "assets/94-format/Container.obj"
+path = "assets/31-village-house/medieval house.obj"
 weight = 0.5
-min_scale = 0.1
-max_scale = 0.2
-rotation_mode = "quarter_turn"
-material_indices = [1, 2]
-material_weights = [0.7, 0.3]
-
-
-[[layout.objects]]
-path = "assets/70-boschwasher/BOSCH_WLG.obj"
-weight = 0.5
-min_scale = 0.03
-max_scale = 0.06
-rotation_mode = "quarter_turn"
-material_indices = [0, 1, 2]
-material_weights = [0.3, 0.4, 0.3]
-
-[[layout.objects]]
-path = "assets/73-street-lamp/Street Lamp.obj"
-weight = 0.2
-min_scale = 0.1
-max_scale = 0.2
+min_scale = 0.07
+max_scale = 0.08
 rotation_mode = "individual"
-material_indices = [0, 2]
-material_weights = [0.3, 0.7]
+material_indices = [1, 3]
+material_weights = [0.5, 0.5]
 
 [[layout.objects]]
-path = "assets/StageLight-11-OBJ/StageLight_11_obj.obj"
+path = "assets/Windmil/Windmill/Model/Windmill.obj"
 weight = 0.5
-min_scale = 0.04
-max_scale = 0.15
+min_scale = 0.07
+max_scale = 0.08
 rotation_mode = "individual"
-material_indices = [0, 1]
-material_weights = [0.3, 0.7]
+material_indices = [2, 3]
+material_weights = [0.5, 0.5]

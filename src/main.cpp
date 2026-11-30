@@ -493,7 +493,7 @@ SplitMesh buildRegionLayoutMesh(const Polygon& polygon,
     const glm::vec3 referenceBasisU = layoutBasisU(polygonNormal);
     std::uniform_real_distribution<float> rotationDistribution(
         0.0f, 2.0f * 3.14159265358979323846f);
-    std::mt19937_64 rotationGenerator(polygon.positionSeed());
+    std::mt19937_64 rotationGenerator(region.positionSeed());
     const float objectLayoutRotation = rotationDistribution(rotationGenerator);
     const float layoutRotation = config.rotationMode == RotationMode::Layout
         ? objectLayoutRotation : config.constantRotationRadians;

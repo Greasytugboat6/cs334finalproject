@@ -247,5 +247,9 @@ Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
 Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
 Street Lamp: https://free3d.com/3d-model/street-lamp-419100.html
 Stage Light: https://free3d.com/3d-model/stage-light-11-507175.html
-
+Turrets: https://t-allen-studios.itch.io/turret-pack-01
+Castle Tower: https://free3d.com/3d-model/castle-tower-1-801796.html 
+Castelo Wall: https://free3d.com/3d-model/castle-wall-688719.html
+Village House: https://free3d.com/3d-model/village-house-905585.html
+Windmill: https://free3d.com/3d-model/low-poly-stylized-windmill-740781.html
 Background: https://www.pinterest.com/psp12101/skybox_cubemap/
