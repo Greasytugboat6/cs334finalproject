@@ -37,6 +37,7 @@ struct DisjointSet {
         std::iota(parents.begin(), parents.end(), 0);
     }
 
+    // Finds the representative for a value using path compression.
     std::size_t find(std::size_t value)
     {
         if (parents[value] != value) {
@@ -45,6 +46,7 @@ struct DisjointSet {
         return parents[value];
     }
 
+    // Joins two sets by rank and preserves a balanced disjoint-set forest.
     void unite(std::size_t a, std::size_t b)
     {
         a = find(a);
@@ -70,6 +72,7 @@ struct ObjIndex {
     int normal{-1};
 };
 
+// Resolves a positive or negative OBJ index and validates it against a collection.
 int resolveIndex(const std::string& value, std::size_t count, const std::string& path)
 {
     if (value.empty()) {
@@ -91,6 +94,7 @@ int resolveIndex(const std::string& value, std::size_t count, const std::string&
     return static_cast<int>(resolved);
 }
 
+// Splits an OBJ face token and resolves its position and normal indices.
 ObjIndex parseFaceIndex(const std::string& token,
                         std::size_t positionCount,
                         std::size_t normalCount,
@@ -120,6 +124,7 @@ Obj::Obj(std::vector<Vertex> vertices, std::vector<Triangle> triangles)
 {
 }
 
+// Loads and normalizes an OBJ file, generating missing vertex normals and indexed triangles.
 Obj::Obj(const std::string& path, float coordinateScale)
 {
     if (!std::isfinite(coordinateScale) || coordinateScale <= 0.0f) {
@@ -130,6 +135,7 @@ Obj::Obj(const std::string& path, float coordinateScale)
         throw std::runtime_error("could not open OBJ file: " + path);
     }
 
+    // Parse all vertex records and fan polygon faces into source triangles.
     std::vector<glm::vec3> positions;
     std::vector<glm::vec3> normals;
     std::vector<std::array<ObjIndex, 3>> sourceTriangles;
@@ -176,6 +182,7 @@ Obj::Obj(const std::string& path, float coordinateScale)
         throw std::runtime_error(path + ": OBJ contains no renderable faces");
     }
 
+    // Generate face normals for positions that do not use explicit OBJ normals.
     std::vector<glm::vec3> generatedNormals(positions.size());
     for (const auto& triangle : sourceTriangles) {
         const glm::vec3 faceNormal = glm::cross(
@@ -198,6 +205,7 @@ Obj::Obj(const std::string& path, float coordinateScale)
         maximum.y = std::max(maximum.y, position.y);
         maximum.z = std::max(maximum.z, position.z);
     }
+    // Center and uniformly scale the mesh before applying the requested coordinate scale.
     const glm::vec3 center = (minimum + maximum) * 0.5f;
     const glm::vec3 extent = maximum - minimum;
     const float largestExtent = std::max({extent.x, extent.y, extent.z});
@@ -206,6 +214,7 @@ Obj::Obj(const std::string& path, float coordinateScale)
     }
     const float fitScale = 2.0f / largestExtent;
 
+    // Deduplicate position/normal pairs while emitting the final indexed vertices.
     std::map<std::pair<std::size_t, int>, std::uint32_t> vertexIndices;
     triangles_.reserve(sourceTriangles.size());
     for (const auto& sourceTriangle : sourceTriangles) {
@@ -234,6 +243,7 @@ Obj::Obj(const std::string& path, float coordinateScale)
     }
 }
 
+// Reconstructs coplanar polygon regions and their boundary edges from the mesh triangles.
 std::vector<Polygon> Obj::polygons() const
 {
     struct TriangleInfo {
@@ -246,6 +256,7 @@ std::vector<Polygon> Obj::polygons() const
         PointKey end;
     };
 
+    // Measure and index every triangle normal and shared geometric edge.
     constexpr float normalAlignmentThreshold = 0.9999f;
     std::vector<TriangleInfo> triangleInfo(triangles_.size());
     std::map<EdgeKey, std::vector<std::size_t>> edgeTriangles;
@@ -284,6 +295,7 @@ std::vector<Polygon> Obj::polygons() const
         }
     }
 
+    // Merge coplanar triangles into components and collect their directed boundary edges.
     struct ComponentData {
         glm::vec3 weightedNormal{};
         std::map<EdgeKey, std::vector<DirectedEdge>> edges;
@@ -310,6 +322,7 @@ std::vector<Polygon> Obj::polygons() const
         }
     }
 
+    // Trace each component boundary and identify its exterior loop.
     std::vector<Polygon> result;
     for (const auto& entry : componentData) {
         const ComponentData& component = entry.second;
@@ -389,6 +402,7 @@ std::vector<Polygon> Obj::polygons() const
                 return winding != 0.0f && exteriorWinding != 0.0f &&
                        std::signbit(winding) != std::signbit(exteriorWinding);
             });
+        // Preserve holed components as individually external triangles.
         if (hasHole) {
             for (std::size_t triangleIndex : component.triangles) {
                 const Triangle& triangle = triangles_[triangleIndex];
@@ -414,6 +428,7 @@ std::vector<Polygon> Obj::polygons() const
             continue;
         }
 
+        // Convert the selected exterior loop into a Polygon result.
         if (!exterior.empty()) {
             std::vector<glm::vec3> exteriorPoints;
             exteriorPoints.reserve(exterior.size());

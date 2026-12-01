@@ -19,6 +19,7 @@ public:
     const glm::vec3& normal() const;
     std::size_t triangleCount() const;
     double area() const;
+    bool pointInPolygon(const glm::dvec3& point) const;
     std::vector<Polygon> splitVoronoi(std::size_t regionCount) const;
     std::uint64_t positionSeed() const;
 

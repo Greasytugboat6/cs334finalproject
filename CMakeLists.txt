@@ -12,6 +12,7 @@ find_package(Threads REQUIRED)
 find_package(JPEG REQUIRED)
 
 add_executable(procedural_kitbasher
+    src/cubemap.cpp
     src/config.cpp
     src/main.cpp
     src/obj.cpp

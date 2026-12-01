@@ -15,22 +15,7 @@ double cross2(const glm::dvec2& a, const glm::dvec2& b)
     return a.x * b.y - a.y * b.x;
 }
 
-bool pointInPolygon(const glm::dvec2& point,
-                    const std::vector<glm::dvec2>& polygon)
-{
-    bool inside = false;
-    for (std::size_t i = 0, j = polygon.size() - 1; i < polygon.size(); j = i++) {
-        const glm::dvec2 a = polygon[j];
-        const glm::dvec2 b = polygon[i];
-        const bool crosses = ((a.y > point.y) != (b.y > point.y)) &&
-            (point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x);
-        if (crosses) {
-            inside = !inside;
-        }
-    }
-    return inside;
-}
-
+// Tests whether two line segments overlap in the polygon's 2D coordinate plane.
 bool segmentsIntersect(const glm::dvec2& a,
                        const glm::dvec2& b,
                        const glm::dvec2& c,
@@ -45,6 +30,7 @@ bool segmentsIntersect(const glm::dvec2& a,
     return t >= 0.0 && t <= 1.0 && u >= 0.0 && u <= 1.0;
 }
 
+// Uses separating axes to test overlap between two rotated rectangles.
 bool rectanglesOverlap(const glm::dvec2& aCenter, double aWidth, double aDepth,
                        double aRotation, const glm::dvec2& bCenter,
                        double bWidth, double bDepth, double bRotation)
@@ -74,6 +60,7 @@ bool rectanglesOverlap(const glm::dvec2& aCenter, double aWidth, double aDepth,
     return true;
 }
 
+// Checks whether an object's footprint fits within a support rectangle.
 bool rectangleFitsOnTop(const glm::dvec2& center,
                         double width,
                         double depth,
@@ -105,14 +92,20 @@ bool rectangleFitsOnTop(const glm::dvec2& center,
     return true;
 }
 
+// Checks that a rotated rectangle is contained in the polygon without crossing boundaries.
 bool fitsPolygon(const glm::dvec2& center,
                  double width,
                  double depth,
                  double rotation,
-                 const std::vector<glm::dvec2>& polygon)
+                 const Polygon& polygon,
+                 const glm::vec3& origin,
+                 const glm::vec3& basisU,
+                 const glm::vec3& basisV,
+                 const std::vector<glm::dvec2>& localPolygon)
 {
     const double cosine = std::cos(rotation);
     const double sine = std::sin(rotation);
+    // Rotates a rectangle-local corner into the polygon coordinate system.
     const auto rotateCorner = [&](const glm::dvec2& corner) {
         return center + glm::dvec2{corner.x * cosine - corner.y * sine,
                                    corner.x * sine + corner.y * cosine};
@@ -126,15 +119,19 @@ bool fitsPolygon(const glm::dvec2& center,
 
     const bool allCornersInside = std::all_of(
         std::begin(corners), std::end(corners),
-        [&](const glm::dvec2& corner) { return pointInPolygon(corner, polygon); });
+        [&](const glm::dvec2& corner) {
+            const glm::dvec3 worldCorner = glm::dvec3{origin} +
+                glm::dvec3{basisU} * corner.x + glm::dvec3{basisV} * corner.y;
+            return polygon.pointInPolygon(worldCorner);
+        });
     if (!allCornersInside) {
         return false;
     }
 
     for (std::size_t i = 0; i < 4; ++i) {
-        for (std::size_t j = 0; j < polygon.size(); ++j) {
+        for (std::size_t j = 0; j < localPolygon.size(); ++j) {
             if (segmentsIntersect(corners[i], corners[(i + 1) % 4],
-                                  polygon[j], polygon[(j + 1) % polygon.size()])) {
+                                  localPolygon[j], localPolygon[(j + 1) % localPolygon.size()])) {
                 return false;
             }
         }
@@ -142,6 +139,7 @@ bool fitsPolygon(const glm::dvec2& center,
     return true;
 }
 
+// Detects vertical and horizontal overlap with previously placed objects.
 bool overlapsPlaced(const glm::dvec2& center,
                     double width,
                     double depth,
@@ -169,6 +167,7 @@ bool overlapsPlaced(const glm::dvec2& center,
     return false;
 }
 
+// Creates the vertices and triangles for a rectangular prism with the given dimensions.
 Obj makePrism(double width, double depth, double height)
 {
     const float halfWidth = static_cast<float>(width * 0.5);
@@ -198,6 +197,7 @@ Obj makePrism(double width, double depth, double height)
 
 } // namespace
 
+// Loads an OBJ layout model and computes its local coordinate bounds.
 LayoutObjectModel::LayoutObjectModel(const std::string& path)
     : model(path),
       minimum(std::numeric_limits<float>::max()),
@@ -211,6 +211,7 @@ LayoutObjectModel::LayoutObjectModel(const std::string& path)
     }
 }
 
+// Generates and validates object and prism placements within a polygon region.
 Layout::Layout(const Polygon& polygon,
                const LayoutConfig& config,
                const glm::vec3& layoutBasisU,
@@ -232,6 +233,7 @@ Layout::Layout(const Polygon& polygon,
         return;
     }
 
+    // Project the polygon into local coordinates and establish a stable basis.
     glm::vec3 origin{};
     for (const glm::vec3& point : exterior) {
         origin += point;
@@ -281,12 +283,14 @@ Layout::Layout(const Polygon& polygon,
         return;
     }
 
+    // Initialize deterministic distributions and weighted material selections.
     std::mt19937_64 generator(polygon.positionSeed());
     std::uniform_real_distribution<double> uDistribution(minU, maxU);
     std::uniform_real_distribution<double> vDistribution(minV, maxV);
     std::uniform_real_distribution<double> aspectDistribution(0.65, 1.55);
     std::uniform_real_distribution<float> rotationDistribution(
         0.0f, 2.0f * 3.14159265358979323846f);
+    // Builds a discrete weighted distribution from a material-choice list.
     const auto makeMaterialDistribution = [](const std::vector<MaterialChoice>& choices) {
         if (choices.empty()) {
             throw std::invalid_argument("material choices must not be empty");
@@ -313,6 +317,7 @@ Layout::Layout(const Polygon& polygon,
     std::vector<bool> placedPrisms;
     constexpr std::size_t desiredCount = 32;
     std::size_t prismCount = initialPrisms == nullptr ? 0 : initialPrisms->size();
+    // Place configured models on polygon vertices using external-edge ownership.
     if (includeObjects && config.vertexObject && vertexObjectModel != nullptr) {
         if (vertexObjectOwners == nullptr ||
             vertexObjectOwners->size() != exterior.size()) {
@@ -357,6 +362,7 @@ Layout::Layout(const Polygon& polygon,
             }
 
             glm::dvec2 inward{};
+            // Adds the inward normal implied by an external polygon edge.
             const auto addExternalEdgeInward = [&](std::size_t edge) {
                 const glm::dvec2 edgeVector =
                     localPolygon[(edge + 1) % localPolygon.size()] - localPolygon[edge];
@@ -427,6 +433,7 @@ Layout::Layout(const Polygon& polygon,
             "vertex object configuration requires a loaded vertex object model");
     }
 
+    // Distribute boundary objects along internal and external polygon edges.
     if (config.boundaryObject && boundaryObjectModel != nullptr) {
         const BoundaryObjectConfig& boundaryConfig = *config.boundaryObject;
         const glm::vec3 extent =
@@ -598,6 +605,7 @@ Layout::Layout(const Polygon& polygon,
         attemptsPerStep >= static_cast<double>(std::numeric_limits<std::size_t>::max())) {
         throw std::runtime_error("layout attempt count is too large");
     }
+    // Select the attempt budget and begin generating stacked prism placements.
     const std::size_t attemptCount = static_cast<std::size_t>(attemptsPerStep);
     for (int sizeStep = 0;
          initialPrisms == nullptr && sizeStep < 5 && prismCount < desiredCount;
@@ -639,7 +647,8 @@ Layout::Layout(const Polygon& polygon,
             }
 
             const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
-            if (!fitsPolygon(center, width, depth, rotation, localPolygon) ||
+            if (!fitsPolygon(center, width, depth, rotation, polygon, origin,
+                             basisU, basisV, localPolygon) ||
                 overlapsPlaced(center, width, depth, rotation,
                                placedCenters, placedDimensions, placedRotations,
                                placedBaseHeights, placedHeights, 0.0, height)) {
@@ -665,6 +674,7 @@ Layout::Layout(const Polygon& polygon,
         }
     }
 
+    // Switch to random loose-object placement once prism generation is complete.
     if (!includeObjects || config.objects.empty() || attemptCount == 0) {
         return;
     }
@@ -713,7 +723,8 @@ Layout::Layout(const Polygon& polygon,
             rotation = objectLayoutRotation;
         }
         const glm::dvec2 center{uDistribution(generator), vDistribution(generator)};
-        if (!fitsPolygon(center, width, depth, rotation, localPolygon)) {
+        if (!fitsPolygon(center, width, depth, rotation, polygon, origin,
+                         basisU, basisV, localPolygon)) {
             continue;
         }
 

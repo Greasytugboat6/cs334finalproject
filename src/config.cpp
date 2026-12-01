@@ -15,6 +15,7 @@
 
 namespace {
 
+// Removes whitespace surrounding a configuration value.
 std::string trim(const std::string& value)
 {
     const std::size_t first = value.find_first_not_of(" \t\r\n");
@@ -25,6 +26,7 @@ std::string trim(const std::string& value)
     return value.substr(first, last - first + 1);
 }
 
+// Parses a TOML string value and validates that the complete value is quoted.
 std::string parseTomlString(const std::string& value,
                             const std::string& context,
                             const std::string& key)
@@ -51,6 +53,7 @@ std::string parseTomlString(const std::string& value,
     return value.substr(1, closingQuote - 1);
 }
 
+// Converts a TOML rotation-mode name into the corresponding enum value.
 RotationMode parseRotationMode(const std::string& value, const std::string& context)
 {
     const std::string mode = parseTomlString(value, context, "rotation_mode");
@@ -71,6 +74,7 @@ RotationMode parseRotationMode(const std::string& value, const std::string& cont
         ": rotation_mode must be individual, independent, quarter_turn, layout, or constant");
 }
 
+// Parses a bracketed, comma-separated array of finite numeric values.
 std::vector<double> parseNumberArray(const std::string& value,
                                      const std::string& context,
                                      const std::string& key)
@@ -104,6 +108,7 @@ std::vector<double> parseNumberArray(const std::string& value,
     return values;
 }
 
+// Builds material choices after validating indices and positive weights.
 std::vector<MaterialChoice> makeMaterialChoices(const std::vector<double>& indices,
                                                 const std::vector<double>& weights,
                                                 const std::string& context,
@@ -134,12 +139,14 @@ std::vector<MaterialChoice> makeMaterialChoices(const std::vector<double>& indic
     return choices;
 }
 
+// Parses an #RRGGBB color string into normalized RGB components.
 glm::vec3 parseHexColor(const std::string& value, const std::string& context)
 {
     const std::string color = parseTomlString(value, context, "color");
     if (color.size() != 7 || color.front() != '#') {
         throw std::runtime_error(context + ": color must use #RRGGBB format");
     }
+    // Decodes one two-digit hexadecimal channel from the color string.
     const auto parseChannel = [&](std::size_t offset) {
         unsigned int channel = 0;
         const char* begin = color.data() + offset;
@@ -155,6 +162,7 @@ glm::vec3 parseHexColor(const std::string& value, const std::string& context)
 
 }
 
+// Reads and validates all configuration sections from a TOML file.
 Config readConfig(const std::string& configPath)
 {
     std::ifstream config(configPath);
@@ -224,6 +232,7 @@ Config readConfig(const std::string& configPath)
         std::vector<double> materialWeightValues;
     } vertexObjectFields;
     std::vector<ObjectFields> objectFields;
+    // Parse TOML sections and assignments while tracking duplicate and required fields.
     std::string section;
     std::string line;
     std::size_t lineNumber = 0;
@@ -295,6 +304,7 @@ Config readConfig(const std::string& configPath)
         const std::string key = trim(content.substr(0, assignment));
         const std::string context = configPath + ":" + std::to_string(lineNumber);
         const std::string value = trim(content.substr(assignment + 1));
+        // Parse top-level model, density, and material settings.
         if (section.empty() &&
             (key == "base_model" || key == "base_material" || key == "face_count" ||
              key == "voronoi_density" || key == "model_scale")) {
@@ -386,6 +396,8 @@ Config readConfig(const std::string& configPath)
                 foundVoronoiDensity = true;
             }
         } else if (section == "layout") {
+            // Parse general layout ranges, rotation, and prism materials.
+            // Parses and validates a numeric layout setting.
             const auto parseLayoutNumber = [&](double& destination, bool& found,
                                                bool allowZero) {
                 if (found) {
@@ -460,8 +472,10 @@ Config readConfig(const std::string& configPath)
                 foundPrismMaterialWeights = true;
             }
         } else if (section == "layout.objects") {
+            // Parse one layout-object entry and its weighted materials.
             LayoutObjectConfig& object = result.layout.objects.back();
             ObjectFields& fields = objectFields.back();
+            // Parses and validates a numeric layout-object setting.
             const auto parseObjectNumber = [&](double& destination, bool& found,
                                                bool positive) {
                 if (found) {
@@ -516,7 +530,9 @@ Config readConfig(const std::string& configPath)
                 throw std::runtime_error(context + ": unknown layout object setting '" + key + "'");
             }
         } else if (section == "layout.boundary_object") {
+            // Parse boundary-object placement and scaling options.
             BoundaryObjectConfig& object = *result.layout.boundaryObject;
+            // Parses and validates a positive numeric boundary-object setting.
             const auto parseBoundaryNumber = [&](double& destination, bool& found) {
                 if (found) {
                     throw std::runtime_error(context + ": duplicate " + key + " attribute");
@@ -532,6 +548,7 @@ Config readConfig(const std::string& configPath)
                 }
                 found = true;
             };
+            // Parses and validates a boolean boundary-object setting.
             const auto parseBoundaryBool = [&](bool& destination, bool& found) {
                 if (found) {
                     throw std::runtime_error(context + ": duplicate " + key + " attribute");
@@ -580,7 +597,9 @@ Config readConfig(const std::string& configPath)
                                          ": unknown boundary object setting '" + key + "'");
             }
         } else if (section == "layout.vertex_object") {
+            // Parse vertex-object placement, rotation, and material options.
             VertexObjectConfig& object = *result.layout.vertexObject;
+            // Parses and validates a positive numeric vertex-object setting.
             const auto parseVertexNumber = [&](double& destination, bool& found) {
                 if (found) {
                     throw std::runtime_error(context + ": duplicate " + key + " attribute");
@@ -596,6 +615,7 @@ Config readConfig(const std::string& configPath)
                 }
                 found = true;
             };
+            // Parses and validates a boolean vertex-object setting.
             const auto parseVertexBool = [&](bool& destination, bool& found) {
                 if (found) {
                     throw std::runtime_error(context + ": duplicate " + key + " attribute");
@@ -788,6 +808,7 @@ Config readConfig(const std::string& configPath)
             ": [layout] rotation_mode = \"constant\" or \"quarter_turn\" requires "
             "rotation_degrees");
     }
+    // Validate required prism choices and material indices after parsing all sections.
     if (!foundPrismMaterialIndices || !foundPrismMaterialWeights) {
         throw std::runtime_error(configPath +
                                  ": [layout] must define prism_material_indices and "
@@ -795,6 +816,7 @@ Config readConfig(const std::string& configPath)
     }
     result.layout.prismMaterials = makeMaterialChoices(
         prismMaterialIndices, prismMaterialWeights, configPath, "prism_materials");
+    // Ensures every chosen material index exists in the loaded material list.
     const auto validateChoices = [&](const std::vector<MaterialChoice>& choices,
                                      const std::string& context) {
         for (const MaterialChoice& choice : choices) {
@@ -804,6 +826,7 @@ Config readConfig(const std::string& configPath)
         }
     };
     validateChoices(result.layout.prismMaterials, configPath + ": [layout]");
+    // Validate the optional boundary-object configuration and material references.
     if (result.layout.boundaryObject) {
         BoundaryObjectConfig& object = *result.layout.boundaryObject;
         if (!boundaryObjectFields.path || !boundaryObjectFields.minScale ||
@@ -830,6 +853,7 @@ Config readConfig(const std::string& configPath)
                                                "materials");
         validateChoices(object.materials, configPath + ": [layout.boundary_object]");
     }
+    // Validate optional vertex-object fields and build their weighted choices.
     if (result.layout.vertexObject) {
         VertexObjectConfig& object = *result.layout.vertexObject;
         if (!vertexObjectFields.path || !vertexObjectFields.minScale ||
@@ -863,6 +887,7 @@ Config readConfig(const std::string& configPath)
                                                "materials");
         validateChoices(object.materials, configPath + ": [layout.vertex_object]");
     }
+    // Validate every layout-object entry before constructing the final configuration.
     for (std::size_t i = 0; i < result.layout.objects.size(); ++i) {
         LayoutObjectConfig& object = result.layout.objects[i];
         ObjectFields& fields = objectFields[i];

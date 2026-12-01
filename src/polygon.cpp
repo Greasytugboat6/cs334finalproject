@@ -27,6 +27,7 @@ glm::dvec3 toDvec3(const glm::vec3& point)
             static_cast<double>(point.z)};
 }
 
+// Computes a stable hash seed from a polygon's three-dimensional coordinates.
 std::uint64_t positionSeed(const std::vector<glm::vec3>& points)
 {
     std::uint64_t seed = 14695981039346656037ull;
@@ -42,6 +43,7 @@ std::uint64_t positionSeed(const std::vector<glm::vec3>& points)
     return seed;
 }
 
+// Clips a polygon to the half-plane closer to one Voronoi site than another.
 std::vector<glm::dvec2> clipToVoronoiCell(const std::vector<glm::dvec2>& polygon,
                                       glm::dvec2 site,
                                       glm::dvec2 otherSite,
@@ -78,6 +80,7 @@ std::vector<glm::dvec2> clipToVoronoiCell(const std::vector<glm::dvec2>& polygon
     return clipped;
 }
 
+// Returns twice the signed area of a two-dimensional polygon ring.
 double polygonAreaTwice(const std::vector<glm::dvec2>& points)
 {
     double area = 0.0;
@@ -87,6 +90,7 @@ double polygonAreaTwice(const std::vector<glm::dvec2>& points)
     return area;
 }
 
+// Tests whether a point is inside a triangle using the polygon's winding orientation.
 bool pointInTriangle(glm::dvec2 point, glm::dvec2 a, glm::dvec2 b, glm::dvec2 c, double orientation,
                      double epsilon)
 {
@@ -95,12 +99,14 @@ bool pointInTriangle(glm::dvec2 point, glm::dvec2 a, glm::dvec2 b, glm::dvec2 c,
            orientation * cross2(a - c, point - c) >= -epsilon;
 }
 
+// Triangulates a polygon ring while clipping self-intersections and collinear edges.
 std::vector<std::array<std::size_t, 3>> triangulateRing(
     const std::vector<glm::dvec2>& points,
     std::vector<std::size_t> remaining,
     double orientation,
     double epsilon)
 {
+    // Split at duplicate ring points so recursive triangulation handles loops safely.
     for (std::size_t i = 0; i < remaining.size(); ++i) {
         for (std::size_t j = i + 2; j < remaining.size(); ++j) {
             if (i == 0 && j + 1 == remaining.size()) {
@@ -141,6 +147,7 @@ std::vector<std::array<std::size_t, 3>> triangulateRing(
         return {};
     }
 
+    // Remove collinear vertices before ear-clipping begins.
     bool removedCollinearPoint = true;
     while (removedCollinearPoint && remaining.size() > 3) {
         removedCollinearPoint = false;
@@ -157,6 +164,8 @@ std::vector<std::array<std::size_t, 3>> triangulateRing(
         }
     }
 
+    // Ear-clip the remaining ring, rejecting ears that contain another vertex.
+    // Ear-clip the remaining ring, rejecting ears that contain another vertex.
     std::vector<std::array<std::size_t, 3>> triangles;
     triangles.reserve(remaining.size() - 2);
     while (remaining.size() > 3) {
@@ -202,6 +211,7 @@ std::vector<std::array<std::size_t, 3>> triangulateRing(
     return triangles;
 }
 
+// Orders ring indices by winding and returns their Delaunay-style triangle indices.
 std::vector<std::array<std::size_t, 3>> triangulatePolygon(
     const std::vector<glm::dvec2>& points, double orientation, double epsilon)
 {
@@ -219,6 +229,7 @@ QuantizedPoint quantize(glm::dvec2 point, double quantum)
             static_cast<std::int64_t>(std::llround(point.y / quantum))};
 }
 
+// Calculates polygon area in 3D by summing triangle cross-product vectors.
 double calculateArea(const std::vector<glm::vec3>& points)
 {
     if (points.size() < 3) {
@@ -281,11 +292,53 @@ double Polygon::area() const
     return area_;
 }
 
+// Tests whether a 3D point lies inside the polygon's dominant projection plane.
+bool Polygon::pointInPolygon(const glm::dvec3& point) const
+{
+    if (exteriorPoints_.size() < 3) {
+        return false;
+    }
+
+    std::size_t firstAxis = 0;
+    std::size_t secondAxis = 1;
+    const glm::dvec3 normal = toDvec3(normal_);
+    if (glm::length(normal) <= std::numeric_limits<double>::epsilon()) {
+        return false;
+    }
+    const glm::dvec3 unitNormal = glm::normalize(normal);
+    if (std::abs(unitNormal.x) >= std::abs(unitNormal.y) &&
+        std::abs(unitNormal.x) >= std::abs(unitNormal.z)) {
+        firstAxis = 1;
+        secondAxis = 2;
+    } else if (std::abs(unitNormal.y) >= std::abs(unitNormal.z)) {
+        firstAxis = 0;
+        secondAxis = 2;
+    }
+
+    const auto projected = [firstAxis, secondAxis](const glm::dvec3& value) {
+        return glm::dvec2{value[firstAxis], value[secondAxis]};
+    };
+    const glm::dvec2 query = projected(point);
+    bool inside = false;
+    for (std::size_t i = 0, j = exteriorPoints_.size() - 1;
+         i < exteriorPoints_.size(); j = i++) {
+        const glm::dvec2 a = projected(toDvec3(exteriorPoints_[j]));
+        const glm::dvec2 b = projected(toDvec3(exteriorPoints_[i]));
+        const bool crosses = ((a.y > query.y) != (b.y > query.y)) &&
+            (query.x < (b.x - a.x) * (query.y - a.y) / (b.y - a.y) + a.x);
+        if (crosses) {
+            inside = !inside;
+        }
+    }
+    return inside;
+}
+
 std::uint64_t Polygon::positionSeed() const
 {
     return ::positionSeed(exteriorPoints_);
 }
 
+// Splits the polygon into seeded Voronoi regions and triangulated polygon boundaries.
 std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
 {
     if (regionCount == 0) {
@@ -295,6 +348,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
         throw std::invalid_argument("Voronoi split requires at least three exterior points");
     }
 
+    // Project the 3D polygon onto a stable 2D basis derived from its normal.
     const glm::dvec3 origin = toDvec3(exteriorPoints_.front());
     glm::dvec3 unitNormal = toDvec3(normal_);
     const double normalLength = glm::length(unitNormal);
@@ -345,6 +399,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
     const std::vector<std::array<std::size_t, 3>> sourceTriangles =
         triangulatePolygon(polygon2d, orientation, clippingEpsilon);
 
+    // Triangulate the projection and compute area-weighted sampling ranges.
     std::vector<double> triangleAreas;
     triangleAreas.reserve(sourceTriangles.size());
     double totalArea = 0.0;
@@ -380,6 +435,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                         c * (rootRandom * secondRandom));
     }
 
+    // Clip every source triangle against all sites and quantize the fragment edges.
     const double pointQuantum = coordinateScale * 1.0e-9;
     std::vector<Polygon> regions;
     regions.reserve(regionCount);
@@ -416,6 +472,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
             }
         }
 
+        // Orient boundary edges and build an adjacency graph for closed loops.
         std::map<QuantizedPoint, std::vector<QuantizedPoint>> outgoing;
         for (const auto& edge : boundaryEdges) {
             if (edge.second == 0) {
@@ -456,6 +513,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                 continue;
             }
 
+            // Clean numerically redundant vertices from each reconstructed loop.
             const double collinearTolerance = pointQuantum * 2.0;
             bool removedCollinearPoint = true;
             while (removedCollinearPoint && loop.size() > 3) {
@@ -486,6 +544,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                 continue;
             }
 
+            // Map the cleaned 2D loop back into 3D and classify original edges.
             std::vector<glm::vec3> exterior;
             std::vector<bool> externalSegments;
             exterior.reserve(loop.size());
@@ -500,6 +559,7 @@ std::vector<Polygon> Polygon::splitVoronoi(std::size_t regionCount) const
                                     static_cast<float>(world[1]),
                                     static_cast<float>(world[2])});
             }
+            // Quantizes and compares a point against a clipped boundary segment.
             const auto liesOnSegment = [pointQuantum, coordinateScale](
                 const glm::dvec2& point,
                 const glm::dvec2& start,
