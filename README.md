@@ -1,29 +1,10 @@
 # Procedural Kitbasher
 
-A C++17/OpenGL 3.3 procedural kitbasher that loads a Wavefront OBJ mesh,
-generates Voronoi-based layouts, and places configurable objects and prisms on
-selected model polygons. Materials use configurable ambient, diffuse, and
-specular Phong shading. Meshes are centered and uniformly scaled to fit the
-view. OBJ position and normal indices may be positive or negative; polygon
-faces are triangulated. When normals are absent, smooth normals are generated
-from adjacent faces. Texture coordinates and material files are currently
-ignored.
-The renderer uses a 4096-pixel directional shadow map when supported by the
-graphics device. Bilinear percentage-closer filtering compares four nearby
-depth texels and interpolates their visibility, with an additional weighted
-3-by-3 filter for softer edges. It also uses depth-based screen-space ambient
-occlusion to add contact shadows and local shading around geometry.
-The `Obj` class in `src/obj.hpp` and `src/obj.cpp` owns each loaded mesh's
-vertices and indexed triangles; UV coordinates are not stored.
-Its `polygons()` method returns exterior boundary points and a normal for each
-edge-connected, consistently oriented coplanar triangle group.
-Coplanar groups with holes are returned as their source triangles so every
-returned polygon has a single, hole-free boundary.
-Each result is a `Polygon` class instance declared in `src/polygon.hpp`, with
-read-only accessors for its exterior points, normal, and triangle count.
-`Polygon::splitVoronoi(regionCount)` deterministically generates sites from the
-polygon's vertex positions and clips a simple polygon, including concave
-polygons, into Voronoi regions.
+This program procedurally places models from a library onto other models in order to increase detail. This is done by first splitting up the existing geometry into voronoi regions, which then have a layout generated deterministically. This is done in order to allow for levels of detail to be implemented deterministically without having to generate layouts for all regions. 
+There are three main components to the layout: Firstly, rectangular prisms are placed. Then, obj files are loaded and placed, including on top of the rectangular prisms. Finally, models can be placed along the edges and vertices of the voronoi regions.
+All of these can be configured to use different materials (choice of color and phong shading constants).
+Levels of detail are implemented so that only rectangular prisms are generated in an outer range, and the full model placement is generated in an inner range.
+WARNING: Some of the models used are very high poly becuase I was too lazy to look for other models. Thus, a considerable amount of VRAM is required to get good performance.
 
 ## Requirements
 
@@ -33,6 +14,8 @@ polygons, into Voronoi regions.
 - GLFW 3.3 or newer
 - GLM
 - JPEG development libraries
+- Linux
+- A decently powerful computer with a mid to high end dedicated GPU
 
 On Debian/Ubuntu, install the dependencies with:
 
@@ -241,15 +224,15 @@ The requested region budget is distributed across detected polygons in
 proportion to their area. The split view uses flat colors without Phong lighting.
 
 ## Model sources
-Spaceships: https://mehrasaur.itch.io/3d-spaceships-pack
-Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
-Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
-Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
-Street Lamp: https://free3d.com/3d-model/street-lamp-419100.html
-Stage Light: https://free3d.com/3d-model/stage-light-11-507175.html
-Turrets: https://t-allen-studios.itch.io/turret-pack-01
-Castle Tower: https://free3d.com/3d-model/castle-tower-1-801796.html 
-Castelo Wall: https://free3d.com/3d-model/castle-wall-688719.html
-Village House: https://free3d.com/3d-model/village-house-905585.html
-Windmill: https://free3d.com/3d-model/low-poly-stylized-windmill-740781.html
-Background: https://www.pinterest.com/psp12101/skybox_cubemap/
+- Spaceships: https://mehrasaur.itch.io/3d-spaceships-pack
+- Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
+- Washing machine: https://free3d.com/3d-model/bosch-washing-machine-62754.html
+- Square Turss: https://free3d.com/3d-model/square-truss-straight-segment-21-38754.html
+- Street Lamp: https://free3d.com/3d-model/street-lamp-419100.html
+- Stage Light: https://free3d.com/3d-model/stage-light-11-507175.html
+- Turrets: https://t-allen-studios.itch.io/turret-pack-01
+- Castle Tower: https://free3d.com/3d-model/castle-tower-1-801796.html 
+- Castelo Wall: https://free3d.com/3d-model/castle-wall-688719.html
+- Village House: https://free3d.com/3d-model/village-house-905585.html
+- Windmill: https://free3d.com/3d-model/low-poly-stylized-windmill-740781.html
+- Background: https://www.pinterest.com/psp12101/skybox_cubemap/
