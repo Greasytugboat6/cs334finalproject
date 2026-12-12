@@ -43,8 +43,21 @@ To use a different configuration file, pass its path to the script:
 ./run.sh path/to/config.toml
 ```
 
+## Controls
+
+Use **W/A/S/D** to move horizontally, **Shift/Ctrl** to move up/down, and the
+**arrow keys** to look around. Press Escape to close the window. 
+Press **V** to toggle the debug voronoi view.
+
+The skybox uses `assets/background.jpg`, expected to be a 3-by-4 cubemap
+cross with square faces: +Y above the three side faces, -Y below +Z, and -Z
+at the bottom. Each face is oriented while loading to match OpenGL's cubemap
+face coordinate convention.
+
 Paths in the configuration file are resolved relative to that file. Runtime
 assets and shaders are loaded from the project directory.
+
+## AI explanation of how the config file works
 
 The configuration file must define `base_model` as a string filepath,
 `base_material` as an index into the material list, and `model_scale` as a
@@ -211,18 +224,6 @@ rotation_mode = "layout"
 Additional objects are attempted after the generated rectangular prisms and
 share the layout's polygon containment and overlap checks.
 
-Use **W/A/S/D** to move horizontally, **Shift/Ctrl** to move up/down, and the
-**arrow keys** to look around. Press Escape to close the window. Movement speed
-is frame-rate independent. The light direction and material color are defined
-in `shaders/fragment.glsl`.
-The skybox uses `assets/background.jpg`, expected to be a 3-by-4 cubemap
-cross with square faces: +Y above the three side faces, -Y below +Z, and -Z
-at the bottom. Each face is oriented while loading to match OpenGL's cubemap
-face coordinate convention.
-Press **V** to toggle the deterministic, uniquely colored Voronoi split view.
-The requested region budget is distributed across detected polygons in
-proportion to their area. The split view uses flat colors without Phong lighting.
-
 ## Model sources
 - Spaceships: https://mehrasaur.itch.io/3d-spaceships-pack
 - Container: https://free3d.com/3d-model/container-169022.html?dd_referrer=https%3A%2F%2Ffree3d.com%2F3d-models%2Fobj 
@@ -236,3 +237,5 @@ proportion to their area. The split view uses flat colors without Phong lighting
 - Village House: https://free3d.com/3d-model/village-house-905585.html
 - Windmill: https://free3d.com/3d-model/low-poly-stylized-windmill-740781.html
 - Background: https://www.pinterest.com/psp12101/skybox_cubemap/
+
+All models are intellectual property of their respective owners.

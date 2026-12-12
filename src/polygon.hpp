@@ -15,7 +15,7 @@ public:
             std::vector<bool> externalSegments = {});
 
     const std::vector<glm::vec3>& exteriorPoints() const;
-    const std::vector<bool>& externalSegments() const;
+    const std::vector<bool>& externalSegments() const; //Marks which edges of the polygon are external to the face of the model
     const glm::vec3& normal() const;
     std::size_t triangleCount() const;
     double area() const;
